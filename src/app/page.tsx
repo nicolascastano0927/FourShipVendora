@@ -1,5 +1,6 @@
 import { producto } from "@/content/producto";
-import LetraGrande from "@/components/LetraGrande";
+import Link from "next/link";
+import BarraVendora from "@/components/BarraVendora";
 import Nichos from "@/components/Nichos";
 import Precios from "@/components/Precios";
 
@@ -19,24 +20,7 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Barra de arriba */}
-      <header className="sticky top-0 z-10 flex flex-wrap items-center gap-x-4 gap-y-2 bg-[#12352B] px-[clamp(0.8em,2vw,1.2em)] py-2.5 text-white">
-        <a href="#" className="mr-auto flex items-center gap-2 text-[1.2em] font-bold">
-          <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-menta font-display font-bold text-[#12352B]">
-            V
-          </span>
-          {producto.nombre}
-        </a>
-        <nav className="flex flex-wrap gap-1" aria-label="Secciones">
-          <a href="#como-funciona" className="min-h-11 rounded-[10px] px-3.5 py-2.5 font-semibold text-[#DCEBE4] hover:bg-[#1B4A3C]">
-            Cómo funciona
-          </a>
-          <a href="#precios" className="min-h-11 rounded-[10px] px-3.5 py-2.5 font-semibold text-[#DCEBE4] hover:bg-[#1B4A3C]">
-            Precios
-          </a>
-        </nav>
-        <LetraGrande />
-      </header>
+      <BarraVendora actual="pagina" />
 
       <main className="flex-1">
         {/* Portada */}
@@ -50,9 +34,9 @@ export default function Home() {
                 <a href="#precios" className={boton}>
                   {portada.botonPrincipal}
                 </a>
-                <a href="#como-funciona" className={boton2}>
+                <Link href="/app" className={boton2}>
                   {portada.botonSecundario}
-                </a>
+                </Link>
               </div>
               <div className="mt-5 text-[0.95em] text-muted">{portada.confianza}</div>
             </div>
@@ -207,6 +191,12 @@ export default function Home() {
             >
               {cierre.boton}
             </a>
+            <Link
+              href="/app"
+              className="inline-flex min-h-[52px] items-center justify-center rounded-2xl border border-[#2F6352] bg-[#1B4A3C] px-6 font-bold text-white"
+            >
+              Ver la app
+            </Link>
           </div>
         </div>
         <div
