@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendora</title>
+<meta name="claude:search" content="Prototipo navegable de Vendora, una plataforma para negocios que venden productos: recupera clientes por WhatsApp, vende en MercadoLibre y Shopify con un solo inventario y crea guías de envío. Incluye la app con panel de dinero recuperado, clientes, cuentas con ganancias y pérdidas, mensajes, ventas en línea, envíos y conexiones, además de la página de venta con precios y el plan de negocio. Cada pantalla trae gráficas de barras y estadísticas, lo más vendido y un calendario de fechas de venta. Se ve como un software de gestión verde con menú lateral y modo de letra grande.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F5F0,#0E1613);--card:light-dark(#fff,#16211D);--card2:light-dark(#FAF8F3,#1B2823);--line:light-dark(#E4E0D6,#2B3A34);
+--ink:light-dark(#17201C,#ECF2EF);--mut:light-dark(#55605A,#A9B8B1);
+--acc:light-dark(#0E6B52,#5CC49D);--acc2:light-dark(#09503D,#7FD3B0);--onacc:light-dark(#fff,#062419);
+--side:light-dark(#12352B,#0A1D17);--sideInk:light-dark(#DCEBE4,#C9DDD4);--mint:#7FD3B0;
+--g:light-dark(#E3F1EB,#16382C);--gI:light-dark(#0B5944,#9FE3C6);
+--o:light-dark(#FBEADF,#3A2618);--oI:light-dark(#8F3E08,#F4B98C);
+--b:light-dark(#E3EDF9,#172A40);--bI:light-dark(#1F5FA8,#A6C8F2);
+--p:light-dark(#EFE6FA,#2C2140);--pI:light-dark(#5B2E91,#D2B8F2);
+--n:light-dark(#EDEBE6,#252B28);--nI:light-dark(#4A4F4C,#C3C9C6);
+--hero:light-dark(#0E6B52,#123D30);--heroIn:light-dark(#0B5944,#0E3226)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body.easy{font-size:19px}
+h1,h2,h3,.h{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.1}
+a{color:var(--acc)}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.scroll{overflow-x:auto}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1em;padding:.6em 1.2em;background:var(--side);color:#fff}
+.brand{display:flex;align-items:center;gap:.55em;margin-right:auto;font-weight:700;font-size:1.2em}
+.logo{width:2em;height:2em;border-radius:10px;background:var(--mint);color:#12352B;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700}
+.tabs{display:flex;gap:.3em;flex-wrap:wrap}
+.tab{border:0;border-radius:10px;padding:.55em .95em;min-height:44px;cursor:pointer;background:transparent;color:#DCEBE4;font-weight:600}
+.tab[aria-current=page]{background:#E3F1EB;color:#12352B}
+.easyb{border:1px solid #2F6352;border-radius:10px;padding:.55em .9em;min-height:44px;cursor:pointer;background:#1B4A3C;color:#fff;font-weight:600}
+.btn{border:0;border-radius:12px;padding:.7em 1.1em;min-height:44px;cursor:pointer;background:var(--acc);color:var(--onacc);font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--acc2)}
+.btn2{border:1px solid var(--line);border-radius:12px;padding:.7em 1.1em;min-height:44px;cursor:pointer;background:var(--card);color:var(--ink);font-weight:600;white-space:nowrap}
+.btn2:hover{background:var(--card2)}
+.btn2[aria-pressed=true]{background:var(--side);color:#fff;border-color:var(--side)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2em}
+.chip{display:inline-block;padding:.22em .7em;border-radius:999px;font-size:.82em;font-weight:600;white-space:nowrap}
+.cg{background:var(--g);color:var(--gI)}.co{background:var(--o);color:var(--oI)}.cb{background:var(--b);color:var(--bI)}.cp{background:var(--p);color:var(--pI)}.cn{background:var(--n);color:var(--nI)}
+.mut{color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:.75em;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13em,100%),1fr));gap:1em}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:clip}
+th{text-align:left;font-size:.82em;color:var(--mut);font-weight:600;padding:.8em 1em;border-bottom:1px solid var(--line);background:var(--card2)}
+td,tbody th{padding:.8em 1em;border-bottom:1px solid var(--line);vertical-align:middle;font-size:1em;color:var(--ink);background:var(--card)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tfoot td,tfoot th{font-weight:700;background:var(--card2);color:var(--ink);font-size:1em;border-top:1px solid var(--line)}
+.in{width:100%;padding:.7em .9em;border:1px solid var(--line);border-radius:10px;min-height:48px;background:var(--card);color:var(--ink);font:inherit;font-size:max(16px,1em)}
+[hidden]{display:none!important}
+/* app */
+.app{display:flex;flex-wrap:wrap;min-height:calc(100vh - 60px)}
+.side{flex:1 1 230px;background:var(--side);color:#fff;padding:1em .8em;display:flex;flex-direction:column;gap:.3em}
+.nav{display:flex;align-items:center;gap:.75em;width:100%;text-align:left;border:0;border-radius:12px;padding:.7em .85em;min-height:48px;cursor:pointer;background:transparent;color:var(--sideInk);font-weight:500}
+.nav:hover{background:#1B4A3C}
+.nav[aria-current=page]{background:#E3F1EB;color:#12352B;font-weight:700}
+.nav svg{flex:none}
+.badge{margin-left:auto;background:#E8833A;color:#1B1006;border-radius:999px;padding:0 .55em;font-size:.8em;font-weight:700}
+.plan{margin-top:auto;background:#1B4A3C;border-radius:14px;padding:1em;color:#D6EAE1;font-size:.92em}
+.main{flex:999 1 560px;padding:1.4em clamp(1em,3vw,2em) 3em;display:flex;flex-direction:column;gap:1.2em}
+.hero{background:var(--hero);color:#fff;border-radius:20px;padding:1.5em 1.7em;display:flex;flex-wrap:wrap;gap:1.4em;align-items:center}
+.hero .big{font-family:'Space Grotesk';font-size:clamp(2.2em,5vw,3em);font-weight:700;line-height:1.1}
+.mini{background:var(--heroIn);border-radius:14px;padding:.8em 1em;min-width:8em}
+.mini b{display:block;font-family:'Space Grotesk';font-size:1.5em}
+.kpi .v{font-family:'Space Grotesk';font-size:1.55em;font-weight:700}
+.todo{display:flex;flex-wrap:wrap;gap:.8em;align-items:center;padding:.9em 1em;border-radius:12px}
+.todo>div{flex:1 1 260px}
+.bar{height:8px;background:var(--n);border-radius:99px;margin-top:.5em}.bar i{display:block;height:8px;background:var(--acc);border-radius:99px}
+.phone{width:min(290px,100%);background:#12352B;border-radius:34px;padding:12px}
+.screen{background:light-dark(#ECE5DB,#1E2A25);border-radius:24px;padding:1em .9em 1.2em;min-height:360px;display:flex;flex-direction:column;gap:.7em}
+.bub{background:var(--card);border-radius:4px 14px 14px 14px;padding:.8em .9em;white-space:pre-line;font-size:.94em}
+.bub2{align-self:flex-end;background:light-dark(#D5F5DC,#1F4A33);border-radius:14px 4px 14px 14px;padding:.6em .8em;font-size:.94em}
+.buy{background:var(--acc);color:var(--onacc);border-radius:12px;padding:.7em;text-align:center;font-weight:600;font-size:.94em}
+.carrier{text-align:left;cursor:pointer;border-radius:14px;padding:1em;min-height:44px;display:flex;flex-direction:column;gap:.2em;background:var(--card);border:2px solid var(--line)}
+.carrier[aria-pressed=true]{border-color:var(--acc);background:var(--g)}
+.carrier b{font-family:'Space Grotesk';font-size:1.4em}
+.conn{display:flex;gap:.8em;align-items:center;padding:1em}
+.ini{width:2.6em;height:2.6em;flex:none;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:.9em;color:#fff}
+.note{font-size:.85em;color:var(--mut)}
+.hb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:.7em;align-items:center;padding:.4em 0;font-size:.95em}
+.hb .t{height:12px;background:var(--n);border-radius:99px;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.hb b{font-weight:600;white-space:nowrap}
+.seg{display:flex;height:20px;border-radius:99px;overflow:hidden;gap:2px;margin:.6em 0 .7em}.seg i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:.4em 1em;font-size:.88em}.leg span{display:inline-flex;align-items:center;gap:.4em}.leg span::before{content:"";width:.8em;height:.8em;border-radius:3px;background:var(--c)}
+.pl{display:flex;justify-content:space-between;gap:1em;padding:.6em 0}
+.pl.sub{padding-left:1.1em;color:var(--mut)}.pl.sub span:last-child{color:var(--ink)}
+.pl.tot{font-weight:700;border-top:1px solid var(--line)}
+.neg{color:light-dark(#B4233C,#F28B9B)!important}
+.li{display:flex;justify-content:space-between;gap:1em;padding:.4em 0}.li small{color:var(--mut);font-size:.78em;margin-left:.3em}
+.ob{height:10px;background:var(--n);border-radius:99px}.ob i{display:block;height:10px;background:#E8833A;border-radius:99px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px}.bars i{flex:1;background:light-dark(#A7EBCB,#2E7A5E);border-radius:3px 3px 0 0;min-height:2px}.bars i.today{background:var(--acc)}
+.pm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.4em,2vw,1.5em);height:200px}
+.pm>div{display:grid;grid-template-rows:1fr 1fr;text-align:center;font-size:.8em}
+.pm .up{display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1px solid var(--line)}
+.pm .dn{display:flex;flex-direction:column;justify-content:flex-start}
+.pm .up i{background:light-dark(#A7EBCB,#2E7A5E);border-radius:4px 4px 0 0}.pm .dn i{background:light-dark(#E0445E,#F07A8A);border-radius:0 0 4px 4px}
+.gl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5em 1em;padding:.7em 0;border-bottom:1px solid var(--line)}.gl:last-child{border-bottom:0}
+.cal{display:flex;gap:.8em;align-items:flex-start;padding:.5em 0}.cal .d{flex:none;width:3em;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:.2em 0;font-family:'Space Grotesk';font-weight:700;font-size:1.1em;line-height:1.1}.cal .d small{display:block;font-size:.6em;color:var(--mut);font-family:Inter;font-weight:600}
+/* landing + plan */
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(1em,3vw,1.5em)}
+.sec{padding:clamp(2.5em,6vw,4.5em) 0}
+.k{font-size:.85em;font-weight:700;color:var(--acc)}
+.lh1{font-size:clamp(2.3em,5vw,3.6em);margin:.4em 0 .5em}
+.h2{font-size:clamp(1.7em,3.5vw,2.3em);margin:.3em 0 .7em}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.4em;border-radius:14px;background:var(--acc);color:var(--onacc);font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.cta2{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.4em;border-radius:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:700;text-decoration:none;cursor:pointer}
+.dark{background:var(--side);color:#fff}.dark .mut{color:#CFE3DA}
+.mint{background:var(--g)}
+.price{border-radius:20px;padding:1.6em;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line)}
+.price.hi{background:var(--side);color:#fff;border-color:var(--side)}.price.hi .mut{color:#CFE3DA}
+.price .amt{font-family:'Space Grotesk';font-size:2.3em;font-weight:700}
+.feat{display:flex;gap:.5em;margin-top:.5em}
+.step{display:flex;flex-direction:column;gap:.5em}
+.gate{margin-top:auto;background:var(--o);color:var(--oI);border-radius:10px;padding:.6em .75em;font-size:.9em}
+.layer{border-radius:12px;padding:.65em .85em;font-weight:600;font-size:.95em}
+.cols{display:flex;flex-wrap:wrap;gap:1.5em}.cols>*{flex:1 1 380px}
+@media(max-width:900px){.side{flex-basis:100%;flex-direction:row;overflow-x:auto;padding:.5em .6em}.side>.mut,.plan{display:none}#navlist{flex-direction:row!important}.nav{width:auto;white-space:nowrap;flex:none;min-height:44px}.main{flex-basis:100%}}
+@media(max-width:600px){.top{padding:.5em .8em}.tab{padding:.5em .7em}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand"><span class="logo">V</span>Vendora</div>
+<nav class="tabs" aria-label="Vistas">
+<button class="tab" data-go="inicio" data-tab="app">La app</button>
+<button class="tab" data-go="pagina" data-tab="pagina">Página de venta</button>
+<button class="tab" data-go="plan" data-tab="plan">Plan de negocio</button>
+</nav>
+<button class="easyb" id="easy" aria-pressed="false">Letra grande: no</button>
+</header>
+
+<!-- ============ APP ============ -->
+<div class="app" id="v-app">
+<nav class="side" aria-label="Menú de la app">
+<div class="mut" style="color:#B9D6CA;font-size:.85em;padding:.2em .85em .6em">Moda Lucía · Medellín</div>
+<div id="navlist" style="display:flex;flex-direction:column;gap:.3em"></div>
+<div class="plan"><div style="color:#B9D6CA;font-size:.85em">Tu plan</div><b style="color:#fff">Crece · $199.000/mes</b><div>Este mes te devolvió 9 veces lo que pagas.</div></div>
+</nav>
+<main class="main">
+<div class="row">
+<div style="flex:1 1 260px"><h1 id="title" style="margin:0;font-size:1.75em">Buenos días, Lucía</h1><div class="mut" id="subtitle"></div></div>
+<button class="btn2">Ayuda por WhatsApp</button>
+<button class="btn" data-go="venta">+ Registrar venta</button>
+</div>
+<div class="note">Datos de ejemplo de una tienda ficticia.</div>
+
+<section data-s="inicio" style="display:flex;flex-direction:column;gap:1.2em">
+<div class="hero">
+<div style="flex:1 1 300px"><div style="color:#CDEBDD;font-weight:600">Dinero recuperado este mes</div><div class="big">$1.840.000</div><div style="color:#E3F3EC">23 clientes volvieron a comprar gracias a tus mensajes. Tu plan cuesta $199.000.</div></div>
+<div class="row"><div class="mini"><span style="font-size:.8em;color:#CDEBDD">Mensajes enviados</span><b>212</b></div><div class="mini"><span style="font-size:.8em;color:#CDEBDD">Respondieron</span><b>61</b></div><div class="mini"><span style="font-size:.8em;color:#CDEBDD">Compraron</span><b>23</b></div></div>
+</div>
+<div class="grid">
+<div class="card kpi"><div class="mut">Ventas del mes</div><div class="v">$14.296.000</div><div style="color:var(--gI);font-weight:600;font-size:.9em">+11 % frente a los mismos días del mes pasado</div></div>
+<div class="card kpi"><div class="mut">Ganancia bruta</div><div class="v">$8.064.000</div><div class="mut" style="font-size:.9em">Margen 56 %</div></div>
+<div class="card kpi"><div class="mut">Ticket promedio</div><div class="v">$230.581</div><div class="mut" style="font-size:.9em">62 ventas este mes</div></div>
+<div class="card kpi"><div class="mut">Ventas en línea</div><div class="v">41 pedidos</div><div class="mut" style="font-size:.9em">MercadoLibre 26 · Shopify 15</div></div>
+<div class="card kpi"><div class="mut">Envíos en camino</div><div class="v">6</div><div class="mut" style="font-size:.9em">Todos a tiempo</div></div>
+<div class="card kpi"><div class="mut">Meta de diciembre</div><div class="v">42 %</div><div class="bar"><i style="width:42%"></i></div></div>
+</div>
+<div class="card" style="padding:1.4em">
+<h2 style="margin:0 0 .2em;font-size:1.3em">Lo que te recomendamos hacer hoy</h2>
+<div class="mut" style="margin-bottom:.9em">Cada tarea toma menos de un minuto.</div>
+<div style="display:flex;flex-direction:column;gap:.7em">
+<div class="todo co"><div><strong>12 clientes llevan más de 60 días sin comprar.</strong> Escríbeles antes de perderlos.</div><button class="btn" data-go="clientes" data-seg="En riesgo">Ver y escribirles</button></div>
+<div class="todo cg"><div><strong>Mensaje listo para la temporada de Navidad.</strong> Le llega a 86 clientes que compraron en diciembre pasado.</div><button class="btn" data-go="mensajes">Revisar mensaje</button></div>
+<div class="todo cb"><div><strong>3 pedidos de MercadoLibre esperan envío.</strong> Crea las guías en un clic.</div><button class="btn" data-go="envios">Crear guías</button></div>
+<div class="todo cn"><div><strong>Quedan 2 unidades del jean mom talla 8.</strong> Si se agota, lo pausamos solo en línea.</div><button class="btn2" data-go="en-linea">Ver inventario</button></div>
+</div>
+</div>
+<div class="row" style="align-items:stretch;gap:1.2em">
+<div class="card" style="flex:2 1 460px"><h2 style="margin:0 0 1em;font-size:1.1em">Ventas de los últimos 30 días</h2><div class="bars" id="bars30"></div><div class="row note" style="justify-content:space-between;margin-top:.4em"><span>16 de nov</span><span>1 de dic</span><span>15 de dic</span></div></div>
+<div class="card" style="flex:1 1 280px"><h2 style="margin:0 0 .4em;font-size:1.1em">Meta del mes</h2><div class="h" style="font-size:2em;font-weight:700">42 %</div><div class="mut" style="margin-bottom:.6em">$14,3 M de $34 M</div><div class="bar"><i style="width:42%"></i></div><div class="note" style="margin-top:.7em">A este ritmo cierras el mes en <strong style="color:var(--ink)">$29,5 M</strong>; te faltarían $4,5 M.</div></div>
+</div>
+<div class="row" style="align-items:stretch;gap:1.2em">
+<div class="card" style="flex:2 1 460px"><div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:1.1em">Clientes que se están yendo</h2><button class="btn2" data-go="clientes" data-seg="En riesgo">Ver todos</button></div><div class="note" style="margin:.3em 0 .4em">Ordenados por lo que han gastado. Escríbeles antes de perderlos.</div><div id="leaving"></div></div>
+<div class="card" style="flex:1 1 280px"><h2 style="margin:0 0 .6em;font-size:1.1em">Tus clientes hoy</h2>
+<div class="li"><span class="chip cp">VIP</span><span>36</span></div><div class="li"><span class="chip cg">Frecuente</span><span>44</span></div><div class="li"><span class="chip cb">Nuevo</span><span>8</span></div><div class="li"><span class="chip co">En riesgo</span><span>22</span></div><div class="li"><span class="chip" style="background:light-dark(#FCE4E8,#40202A);color:light-dark(#A1243B,#F4A5B2)">Perdido</span><span>24</span></div><div class="li"><span class="chip cn">Ocasional</span><span>6</span></div></div>
+</div>
+<div class="row" style="align-items:stretch;gap:1.2em">
+<div class="card" style="flex:1 1 380px"><h2 style="margin:0 0 .4em;font-size:1.1em">Lo más vendido (30 días)</h2>
+<div class="gl"><div style="flex:1 1 200px"><strong>Jean wide leg negro</strong><div class="note">16 unidades · quedan 24</div><div class="bar"><i style="width:100%"></i></div></div><span>$ 2.384.000</span></div>
+<div class="gl"><div style="flex:1 1 200px"><strong>Tenis blancos urbanos</strong><div class="note">12 unidades · quedan 10</div><div class="bar"><i style="width:90%"></i></div></div><span>$ 2.148.000</span></div>
+<div class="gl"><div style="flex:1 1 200px"><strong>Chaqueta de jean</strong><div class="note">11 unidades · quedan 21</div><div class="bar"><i style="width:83%"></i></div></div><span>$ 1.969.000</span></div>
+<div class="gl"><div style="flex:1 1 200px"><strong>Botines de cuero</strong><div class="note">8 unidades · quedan 5 · <span class="neg" style="font-weight:700">reponer</span></div><div class="bar"><i style="width:80%;background:#E8833A"></i></div></div><span>$ 1.912.000</span></div>
+<div class="gl"><div style="flex:1 1 200px"><strong>Blazer oversize</strong><div class="note">8 unidades · quedan 6</div><div class="bar"><i style="width:73%"></i></div></div><span>$ 1.752.000</span></div>
+<div class="note" style="margin-top:.5em">Barras según lo vendido en pesos. Naranja: hay que reponer.</div></div>
+<div class="card" style="flex:1 1 380px"><h2 style="margin:0 0 .4em;font-size:1.1em">Calendario de ventas</h2>
+<div class="cal"><div class="d"><small>DIC</small>20</div><div><strong>Pago de prima de diciembre</strong> <span class="note">en 5 días</span><div class="note">Inicio del pico de fin de año</div></div></div>
+<div class="cal"><div class="d"><small>DIC</small>24</div><div><strong>Nochebuena</strong> <span class="note">en 9 días</span><div class="note">Vestidos de fiesta y regalos</div></div></div>
+<div class="cal"><div class="d"><small>ENE</small>15</div><div><strong>Regreso a clases</strong> <span class="note">en 31 días</span><div class="note">Básicos, tenis y bolsos</div></div></div>
+<div class="cal"><div class="d"><small>FEB</small>14</div><div><strong>San Valentín</strong> <span class="note">en 61 días</span><div class="note">Accesorios y perfumes para regalo</div></div></div></div>
+</div>
+</section>
+
+<section data-s="venta" class="row" style="align-items:flex-start;gap:1.2em">
+<form class="card" id="ventaForm" style="flex:2 1 420px;display:flex;flex-direction:column;gap:1.1em;padding:1.5em">
+<div><h3 style="margin:0;font-size:1.1em">1. ¿Quién compra?</h3>
+<div class="row" style="margin-top:.5em;align-items:flex-start"><label style="flex:1 1 200px"><span class="mut" style="font-size:.9em">Celular del cliente</span><input class="in" id="vtel" type="tel" inputmode="tel" placeholder="300 123 4567"></label><label style="flex:1 1 200px"><span class="mut" style="font-size:.9em">Nombre</span><input class="in" id="vname" type="text" placeholder="Camila Restrepo"></label></div></div>
+<div><h3 style="margin:0;font-size:1.1em">2. ¿Qué lleva?</h3>
+<div class="row" style="margin-top:.5em" id="prods"></div>
+<div id="cart" class="mut" style="margin-top:.5em">Toca un producto para agregarlo.</div></div>
+<div><h3 style="margin:0;font-size:1.1em">3. ¿Cómo paga?</h3><div class="row" style="margin-top:.5em" id="pays"></div></div>
+<label style="display:flex;gap:.7em;align-items:flex-start;background:var(--card2);border-radius:12px;padding:.9em"><input type="checkbox" style="width:22px;height:22px;margin-top:2px;flex:none" checked><span>El cliente autoriza que le escribamos por WhatsApp con novedades y promociones (Ley 1581 de datos personales).</span></label>
+<div class="row"><button class="btn" type="submit" id="saveBtn" style="font-size:1.08em;padding:.85em 1.5em">Guardar venta</button><button class="btn2" type="button">Emitir factura electrónica</button></div>
+</form>
+<div style="flex:1 1 280px;display:flex;flex-direction:column;gap:1em">
+<div class="card cg" id="ventaOk" hidden style="border-color:transparent"><h3 style="margin:0;font-size:1.2em">Venta guardada</h3><div id="ventaMsg" style="margin-top:.4em"></div></div>
+<div class="card"><strong>Así de fácil</strong><div class="mut" style="margin-top:.3em">Tres pasos, botones grandes y sin palabras técnicas. Funciona desde el celular y se instala como una app.</div></div>
+</div>
+</section>
+
+<section data-s="clientes" style="display:flex;flex-direction:column;gap:1em">
+<div class="grid">
+<div class="card kpi"><div class="mut">Clientes en total</div><div class="v">140</div><div class="mut" style="font-size:.9em">+12 nuevos este mes</div></div>
+<div class="card kpi"><div class="mut">Volvieron a comprar</div><div class="v">32</div><div class="mut" style="font-size:.9em">Este mes, con 2 o más compras</div></div>
+<div class="card kpi"><div class="mut">Gasto promedio por cliente</div><div class="v">$642.000</div><div class="mut" style="font-size:.9em">En toda su historia</div></div>
+<div class="card kpi"><div class="mut">Tasa de recompra</div><div class="v">61 %</div><div class="bar"><i style="width:61%"></i></div></div>
+</div>
+<div class="row" style="align-items:stretch;gap:1.2em">
+<div class="card" style="flex:2 1 420px"><h2 style="margin:0;font-size:1.1em">Cómo están repartidos tus clientes</h2>
+<div class="seg" aria-hidden="true"><i style="width:25.7%;background:#8E5BD0"></i><i style="width:31.4%;background:#0E6B52"></i><i style="width:5.7%;background:#3B7DD8"></i><i style="width:15.7%;background:#E8833A"></i><i style="width:17.1%;background:#D6455D"></i><i style="width:4.3%;background:#9AA29E"></i></div>
+<div class="leg"><span style="--c:#8E5BD0">VIP 36</span><span style="--c:#0E6B52">Frecuente 44</span><span style="--c:#3B7DD8">Nuevo 8</span><span style="--c:#E8833A">En riesgo 22</span><span style="--c:#D6455D">Perdido 24</span><span style="--c:#9AA29E">Ocasional 6</span></div></div>
+<div class="card" style="flex:1 1 300px"><h2 style="margin:0 0 .4em;font-size:1.1em">Clientes nuevos por mes</h2>
+<div class="hb"><span>Septiembre</span><span class="t"><i style="width:58%"></i></span><b>7</b></div>
+<div class="hb"><span>Octubre</span><span class="t"><i style="width:75%"></i></span><b>9</b></div>
+<div class="hb"><span>Noviembre</span><span class="t"><i style="width:83%"></i></span><b>10</b></div>
+<div class="hb"><span>Diciembre</span><span class="t"><i style="width:100%"></i></span><b>12</b></div></div>
+</div>
+<div class="row" style="gap:.5em" id="segs"></div>
+<div class="row" style="align-items:flex-start;gap:1.2em">
+<div class="scroll" style="flex:2 1 520px"><table style="min-width:640px"><thead><tr><th style="width:26%">Cliente</th><th style="width:14%">Grupo</th><th style="width:16%">Última compra</th><th style="width:16%">Ha comprado</th><th style="width:14%">Le gusta</th><th style="width:14%">Acción</th></tr></thead><tbody id="clist"></tbody></table></div>
+<div class="card" style="flex:1 1 300px;display:flex;flex-direction:column;gap:.8em" id="msgPanel"></div>
+</div>
+</section>
+
+<section data-s="cuentas" style="display:flex;flex-direction:column;gap:1.2em">
+<div class="row" style="align-items:stretch;gap:1.2em">
+<div class="card" style="flex:2 1 460px;padding:1.4em">
+<h2 style="margin:0 0 .6em;font-size:1.15em">Diciembre de 2026 (en curso)</h2>
+<div class="pl tot"><span>Ventas</span><span>$ 14.296.000</span></div>
+<div class="pl sub"><span>Costo de la mercancía vendida</span><span>-$ 6.232.000</span></div>
+<div class="pl tot"><span>Ganancia bruta</span><span>$ 8.064.000</span></div>
+<div class="pl sub"><span>Arriendo del local</span><span>-$ 3.200.000</span></div>
+<div class="pl sub"><span>Nómina (2 vendedoras)</span><span>-$ 4.600.000</span></div>
+<div class="pl sub"><span>Servicios e internet</span><span>-$ 620.000</span></div>
+<div class="pl sub"><span>Publicidad en redes</span><span>-$ 500.000</span></div>
+<div class="pl sub"><span>Contador externo</span><span>-$ 450.000</span></div>
+<div class="pl tot"><span>Ganancia o pérdida del mes</span><span class="neg">-$ 1.306.000</span></div>
+<div class="note" style="margin-top:.8em">Margen bruto 56 % · margen neto -9 % · 62 ventas. Los gastos fijos se cuentan completos aunque el mes no haya terminado.</div>
+</div>
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:1.2em">
+<div class="card"><h2 style="margin:0 0 .6em;font-size:1.05em">Presupuesto: meta de ventas</h2><div class="mut" style="margin-bottom:.6em">$14,3 M de $34 M</div><div class="ob"><i style="width:42%"></i></div><div class="note" style="margin-top:.7em">Para cubrir gastos fijos necesitas vender al menos <strong style="color:var(--ink)">$16,6 M</strong> al mes.</div></div>
+<div class="card"><h2 style="margin:0 0 .5em;font-size:1.05em">Ventas por canal</h2><div class="li"><span>Local</span><span>$ 10.503.000<small>73 %</small></span></div><div class="li"><span>Instagram</span><span>$ 2.501.000<small>17 %</small></span></div><div class="li"><span>MercadoLibre</span><span>$ 1.292.000<small>9 %</small></span></div></div>
+<div class="card"><h2 style="margin:0 0 .5em;font-size:1.05em">Cómo te pagan</h2><div class="li"><span>Efectivo</span><span>$ 6.424.000<small>45 %</small></span></div><div class="li"><span>Transferencia / Nequi</span><span>$ 4.125.000<small>29 %</small></span></div><div class="li"><span>Tarjeta</span><span>$ 3.747.000<small>26 %</small></span></div></div>
+</div>
+</div>
+<div class="row" style="align-items:stretch;gap:1.2em">
+<div class="card" style="flex:1 1 340px"><h2 style="margin:0 0 .5em;font-size:1.1em">¿En qué se va la plata?</h2>
+<div class="hb"><span>Costo mercancía</span><span class="t"><i style="width:100%;background:#E8833A"></i></span><b>$6,2 M</b></div>
+<div class="hb"><span>Nómina</span><span class="t"><i style="width:74%;background:#E8833A"></i></span><b>$4,6 M</b></div>
+<div class="hb"><span>Arriendo</span><span class="t"><i style="width:51%;background:#E8833A"></i></span><b>$3,2 M</b></div>
+<div class="hb"><span>Servicios</span><span class="t"><i style="width:10%;background:#E8833A"></i></span><b>$0,6 M</b></div>
+<div class="hb"><span>Publicidad</span><span class="t"><i style="width:8%;background:#E8833A"></i></span><b>$0,5 M</b></div>
+<div class="hb"><span>Contador</span><span class="t"><i style="width:7%;background:#E8833A"></i></span><b>$0,45 M</b></div>
+<div class="note" style="margin-top:.5em">Gastos fijos: $9,37 M al mes.</div></div>
+<div class="card" style="flex:1 1 340px"><h2 style="margin:0 0 .5em;font-size:1.1em">Lo más vendido y su margen</h2>
+<div class="hb"><span>Jean wide leg</span><span class="t"><i style="width:62%"></i></span><b>62 %</b></div>
+<div class="hb"><span>Tenis blancos</span><span class="t"><i style="width:48%"></i></span><b>48 %</b></div>
+<div class="hb"><span>Chaqueta de jean</span><span class="t"><i style="width:58%"></i></span><b>58 %</b></div>
+<div class="hb"><span>Botines de cuero</span><span class="t"><i style="width:44%"></i></span><b>44 %</b></div>
+<div class="hb"><span>Blazer oversize</span><span class="t"><i style="width:60%"></i></span><b>60 %</b></div>
+<div class="note" style="margin-top:.5em">Margen = lo que queda después de pagar la mercancía.</div></div>
+<div class="card" style="flex:1 1 300px"><h2 style="margin:0 0 .4em;font-size:1.1em">Fechas que mueven la caja</h2>
+<div class="cal"><div class="d"><small>DIC</small>20</div><div><strong>Pago de prima</strong> <span class="note">en 5 días</span><div class="note">Se esperan unos $8 M en 10 días</div></div></div>
+<div class="cal"><div class="d"><small>DIC</small>24</div><div><strong>Nochebuena</strong> <span class="note">en 9 días</span><div class="note">Pico de ventas del año</div></div></div>
+<div class="cal"><div class="d"><small>ENE</small>15</div><div><strong>Regreso a clases</strong> <span class="note">en 31 días</span><div class="note">Enero suele ser el mes más bajo</div></div></div></div>
+</div>
+<div class="card" style="padding:1.4em">
+<h2 style="margin:0 0 1em;font-size:1.15em">Ganancia o pérdida de los últimos 6 meses</h2>
+<div class="pm" id="pm6"></div>
+<div class="note" style="margin-top:.8em">Diciembre va en curso. Valores de ejemplo para julio a noviembre.</div>
+</div>
+</section>
+
+<section data-s="mensajes" style="display:flex;flex-direction:column;gap:1.1em">
+<div class="card row" style="gap:.5em"><strong style="margin-right:.4em">Tipo de negocio:</strong><span class="row" style="gap:.5em" id="niches"></span></div>
+<div class="row" style="align-items:flex-start;gap:1.2em">
+<div style="flex:2 1 420px;display:flex;flex-direction:column;gap:.9em" id="camps"></div>
+<div style="flex:1 1 280px;display:flex;justify-content:center"><div class="phone"><div class="screen"><div style="font-weight:700;color:light-dark(#12352B,#CFE3DA);font-size:.92em;text-align:center" id="pStore">Moda Lucía · WhatsApp</div><div class="bub" id="pMsg"></div><div class="buy">Comprar y recibir en casa</div><div class="bub2">¡Sí! Me lo envían mañana</div></div></div></div>
+</div>
+<div class="row" style="align-items:stretch;gap:1.2em">
+<div class="card" style="flex:1 1 320px"><h2 style="margin:0 0 .5em;font-size:1.1em">Del mensaje a la venta</h2>
+<div class="hb"><span>Enviados</span><span class="t"><i style="width:100%"></i></span><b>212</b></div>
+<div class="hb"><span>Respondieron</span><span class="t"><i style="width:29%"></i></span><b>61 · 29 %</b></div>
+<div class="hb"><span>Compraron</span><span class="t"><i style="width:11%"></i></span><b>23 · 11 %</b></div>
+<div class="note" style="margin-top:.5em">De cada 10 mensajes, 1 termina en una compra.</div></div>
+<div class="card" style="flex:1 1 320px"><h2 style="margin:0 0 .5em;font-size:1.1em">Ventas logradas por mensaje</h2>
+<div class="hb"><span>Navidad</span><span class="t"><i style="width:100%"></i></span><b>$982.000</b></div>
+<div class="hb"><span>Te extrañamos</span><span class="t"><i style="width:56%"></i></span><b>$548.000</b></div>
+<div class="hb"><span>Cumpleaños</span><span class="t"><i style="width:32%"></i></span><b>$310.000</b></div>
+<div class="note" style="margin-top:.5em">Costo de los 212 mensajes: unos $9.800.</div></div>
+<div class="card" style="flex:1 1 320px"><h2 style="margin:0 0 .4em;font-size:1.1em">Fechas para preparar mensajes</h2>
+<div class="cal"><div class="d"><small>DIC</small>20</div><div><strong>Pago de prima</strong> <span class="note">en 5 días</span><div class="note">Escribe el 19 a clientes VIP y frecuentes</div></div></div>
+<div class="cal"><div class="d"><small>DIC</small>24</div><div><strong>Nochebuena</strong> <span class="note">en 9 días</span><div class="note">Vestidos de fiesta y regalos</div></div></div>
+<div class="cal"><div class="d"><small>ENE</small>15</div><div><strong>Regreso a clases</strong> <span class="note">en 31 días</span><div class="note">Básicos, tenis y bolsos</div></div></div></div>
+</div>
+<h2 style="margin:.3em 0 0;font-size:1.25em">Resultados de mensajes anteriores</h2>
+<div class="scroll"><table style="min-width:620px"><thead><tr><th style="width:34%">Mensaje</th><th style="width:14%">Enviados</th><th style="width:16%">Respondieron</th><th style="width:14%">Compraron</th><th style="width:22%">Ventas logradas</th></tr></thead>
+<tbody><tr><th scope="row">Llegó la colección de Navidad</th><td>86</td><td>27</td><td>11</td><td style="font-weight:700;color:var(--gI)">$982.000</td></tr>
+<tr><th scope="row">Te extrañamos (clientes en riesgo)</th><td>64</td><td>19</td><td>7</td><td style="font-weight:700;color:var(--gI)">$548.000</td></tr>
+<tr><th scope="row">Feliz cumpleaños</th><td>62</td><td>15</td><td>5</td><td style="font-weight:700;color:var(--gI)">$310.000</td></tr></tbody>
+<tfoot><tr><th scope="row">Total</th><td>212</td><td>61</td><td>23</td><td style="color:var(--gI)">$1.840.000</td></tr></tfoot></table></div>
+</section>
+
+<section data-s="en-linea" style="display:flex;flex-direction:column;gap:1.1em">
+<div class="grid">
+<div class="card"><strong>Tienda física</strong><div class="mut" style="font-size:.9em">Ventas registradas en Vendora</div><span class="chip cg" style="margin-top:.6em">Activa</span></div>
+<div class="card"><strong>MercadoLibre</strong><div class="mut" style="font-size:.9em">48 publicaciones · reputación verde</div><span class="chip cg" style="margin-top:.6em">Conectado</span></div>
+<div class="card"><strong>Shopify</strong><div class="mut" style="font-size:.9em">Tienda en línea · 52 productos</div><span class="chip cg" style="margin-top:.6em">Conectado</span></div>
+<div class="card"><strong>Catálogo de WhatsApp e Instagram</strong><div class="mut" style="font-size:.9em">Enlace de compra en cada mensaje</div><span class="chip cg" style="margin-top:.6em">Activo</span></div>
+</div>
+<div class="card cb" style="border-color:transparent"><strong>Un solo inventario para todo.</strong> Cuando vendes en la tienda, se descuenta en MercadoLibre y Shopify al instante. Este mes evitamos 4 ventas de productos que ya no tenías.</div>
+<div class="row" style="align-items:stretch;gap:1.2em">
+<div class="card" style="flex:2 1 420px"><h2 style="margin:0 0 1em;font-size:1.1em">Pedidos en línea por semana</h2>
+<div class="bars" aria-hidden="true"><i style="height:38%"></i><i style="height:46%"></i><i style="height:42%"></i><i style="height:58%"></i><i style="height:63%"></i><i style="height:71%"></i><i style="height:83%"></i><i class="today" style="height:100%"></i></div>
+<div class="row note" style="justify-content:space-between;margin-top:.4em"><span>Hace 8 semanas · 9 pedidos</span><span>Esta semana · 24 pedidos</span></div></div>
+<div class="card" style="flex:1 1 300px"><h2 style="margin:0 0 .5em;font-size:1.1em">Pedidos en línea por canal</h2>
+<div class="hb"><span>MercadoLibre</span><span class="t"><i style="width:100%"></i></span><b>26</b></div>
+<div class="hb"><span>Shopify</span><span class="t"><i style="width:58%"></i></span><b>15</b></div><div class="note" style="margin-top:.5em">Ticket promedio en línea: $198.000.</div></div>
+</div>
+<div class="card"><h2 style="margin:0 0 .5em;font-size:1.1em">Lo más vendido en línea (30 días)</h2>
+<div class="hb"><span>Jean wide leg negro</span><span class="t"><i style="width:100%"></i></span><b>9 unidades</b></div>
+<div class="hb"><span>Tenis blancos urbanos</span><span class="t"><i style="width:78%"></i></span><b>7 unidades</b></div>
+<div class="hb"><span>Blusa de lino</span><span class="t"><i style="width:67%"></i></span><b>6 unidades</b></div>
+<div class="hb"><span>Bolso tejido</span><span class="t"><i style="width:44%"></i></span><b>4 unidades</b></div></div>
+<div class="scroll"><table style="min-width:700px"><thead><tr><th style="width:28%">Producto</th><th style="width:11%">Total</th><th style="width:11%">Tienda</th><th style="width:13%">MercadoLibre</th><th style="width:11%">Shopify</th><th style="width:12%">Precio</th><th style="width:14%">Estado</th></tr></thead><tbody>
+<tr><th scope="row">Jean mom · talla 8</th><td>2</td><td>2</td><td>2</td><td>2</td><td>$129.000</td><td><span class="chip co">Por agotarse</span></td></tr>
+<tr><th scope="row">Blusa de lino · M</th><td>14</td><td>14</td><td>14</td><td>14</td><td>$89.000</td><td><span class="chip cg">Sincronizado</span></td></tr>
+<tr><th scope="row">Vestido midi · S</th><td>6</td><td>6</td><td>6</td><td>6</td><td>$159.000</td><td><span class="chip cg">Sincronizado</span></td></tr>
+<tr><th scope="row">Chaqueta denim · L</th><td>0</td><td>0</td><td>Pausado</td><td>Pausado</td><td>$189.000</td><td><span class="chip cn">Agotado</span></td></tr>
+<tr><th scope="row">Bolso tejido</th><td>9</td><td>9</td><td>9</td><td>No publicado</td><td>$75.000</td><td><span class="chip cb">Publicar en Shopify</span></td></tr>
+</tbody></table></div>
+<div class="row"><button class="btn">Publicar productos nuevos</button><button class="btn2">Cargar productos desde Excel</button><button class="btn2">Comparar precios con la competencia</button></div>
+</section>
+
+<section data-s="envios" style="display:flex;flex-direction:column;gap:1.1em">
+<div class="card" style="display:flex;flex-direction:column;gap:.9em">
+<div class="row" style="align-items:baseline;gap:.5em"><h3 style="margin:0;font-size:1.15em">Enviar pedido #1048 · Camila Restrepo</h3><span class="mut">Laureles, Medellín → Envigado · 1 paquete pequeño</span></div>
+<div class="note">Tarifas de ejemplo. En la versión real se cotizan en vivo con el agregador de envíos.</div>
+<div class="grid" id="carriers" style="gap:.8em"></div>
+<div class="row"><button class="btn" id="guiaBtn" style="font-size:1.05em">Crear guía e imprimir</button><button class="btn2">Programar recogida en la tienda</button></div>
+<div id="guiaOk" hidden class="cg" style="border-radius:14px;padding:1em 1.1em;display:flex;flex-direction:column;gap:.6em">
+<strong id="guiaTxt"></strong>
+<div class="row" style="gap:.5em"><span class="chip" style="background:var(--acc);color:var(--onacc)">Guía creada</span><span aria-hidden="true">→</span><span class="chip cn">Recogido</span><span aria-hidden="true">→</span><span class="chip cn">En camino</span><span aria-hidden="true">→</span><span class="chip cn">Entregado</span></div>
+</div>
+</div>
+<div class="grid">
+<div class="card kpi"><div class="mut">Envíos este mes</div><div class="v">41</div><div class="mut" style="font-size:.9em">6 en camino ahora</div></div>
+<div class="card kpi"><div class="mut">Entregados a tiempo</div><div class="v">95 %</div><div class="bar"><i style="width:95%"></i></div></div>
+<div class="card kpi"><div class="mut">Costo promedio por guía</div><div class="v">$11.900</div><div class="mut" style="font-size:.9em">Ahorro de $1.400 por guía</div></div>
+<div class="card kpi"><div class="mut">Días promedio de entrega</div><div class="v">2,1</div><div class="mut" style="font-size:.9em">Medellín y área metropolitana</div></div>
+</div>
+<div class="card"><h2 style="margin:0 0 .5em;font-size:1.1em">Envíos por transportadora este mes</h2>
+<div class="hb"><span>Mercado Envíos</span><span class="t"><i style="width:100%"></i></span><b>16</b></div>
+<div class="hb"><span>Interrapidísimo</span><span class="t"><i style="width:75%"></i></span><b>12</b></div>
+<div class="hb"><span>Coordinadora</span><span class="t"><i style="width:44%"></i></span><b>7</b></div>
+<div class="hb"><span>Envía</span><span class="t"><i style="width:25%"></i></span><b>4</b></div>
+<div class="hb"><span>Servientrega</span><span class="t"><i style="width:13%"></i></span><b>2</b></div></div>
+<div class="scroll"><table style="min-width:640px"><thead><tr><th style="width:14%">Pedido</th><th style="width:22%">Cliente</th><th style="width:16%">Canal</th><th style="width:20%">Transportadora</th><th style="width:28%">Estado</th></tr></thead><tbody>
+<tr><th scope="row">#1046</th><td>Valentina Gómez</td><td>WhatsApp</td><td>Coordinadora</td><td><span class="chip cb">En camino · llega mañana</span></td></tr>
+<tr><th scope="row">#1045</th><td>Comprador de MercadoLibre</td><td>MercadoLibre</td><td>Mercado Envíos</td><td><span class="chip cb">En camino</span></td></tr>
+<tr><th scope="row">#1043</th><td>Andrés Mejía</td><td>Shopify</td><td>Interrapidísimo</td><td><span class="chip cg">Entregado</span></td></tr>
+<tr><th scope="row">#1041</th><td>Laura Ospina</td><td>WhatsApp</td><td>Envía</td><td><span class="chip cg">Entregado</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section data-s="conexiones" style="display:flex;flex-direction:column;gap:1.1em">
+<div class="card" style="background:var(--card2)">Conecta lo que ya usas. Cada conexión se activa con un botón y la puedes quitar cuando quieras. <strong id="connCount"></strong></div>
+<div id="groups" style="display:flex;flex-direction:column;gap:1.2em"></div>
+</section>
+</main>
+</div>
+
+<!-- ============ PÁGINA DE VENTA ============ -->
+<div id="v-pagina" hidden>
+<section class="sec"><div class="wrap cols" style="align-items:center;gap:3em">
+<div><div class="k">Para negocios que venden productos</div>
+<h1 class="lh1">Tus clientes vuelven. Tus ventas crecen.</h1>
+<p style="font-size:1.15em;color:var(--mut);margin:0 0 1.6em;max-width:34em">Vendora le escribe por WhatsApp a quien dejó de comprar, vende en MercadoLibre y Shopify con un solo inventario y envía tus pedidos a domicilio. Y cada mes te muestra cuánta plata recuperaste.</p>
+<div class="row"><a class="cta" href="#precios" data-scroll="precios">Probar 30 días con acompañamiento</a><button class="cta2" data-go="inicio">Ver la app</button></div>
+<div class="mut" style="margin-top:1.2em;font-size:.95em">Sin contratos de permanencia · Te lo instalamos en tu negocio · Soporte por WhatsApp</div></div>
+<div style="display:flex;flex-direction:column;gap:1em">
+<div class="hero" style="display:block"><div style="color:#CDEBDD;font-weight:600">Dinero recuperado este mes</div><div class="big">$1.840.000</div><div style="color:#E3F3EC">23 clientes volvieron · plan de $199.000</div>
+<div style="display:flex;gap:.5em;margin-top:1.2em;align-items:flex-end;height:90px" aria-hidden="true"><i style="flex:1;height:30%;background:#2E8A6E;border-radius:6px"></i><i style="flex:1;height:45%;background:#2E8A6E;border-radius:6px"></i><i style="flex:1;height:52%;background:#2E8A6E;border-radius:6px"></i><i style="flex:1;height:70%;background:#4FB08F;border-radius:6px"></i><i style="flex:1;height:100%;background:#7FD3B0;border-radius:6px"></i></div></div>
+<div class="card row" style="flex-wrap:nowrap"><span class="ini" style="background:var(--acc)">WA</span><div><strong>“Hola Camila, llegaron jeans en tu talla.”</strong><div class="mut" style="font-size:.95em">Ejemplo: respondió en minutos y compró con envío a su casa.</div></div></div>
+</div></div></section>
+
+<section class="dark"><div class="wrap row" style="padding:2em clamp(1em,3vw,1.5em);justify-content:space-between;gap:1.2em">
+<div class="h" style="font-size:1.45em;font-weight:700;flex:1 1 420px">Si en 60 días no recuperas más de lo que pagas, te devolvemos tu dinero.</div>
+<div class="mut" style="flex:1 1 280px">Lo medimos juntos en tu panel, peso por peso.</div></div></section>
+
+<section class="sec"><div class="wrap">
+<div class="k">Cómo funciona</div><h2 class="h2">Cuatro piezas que trabajan juntas, en un solo lugar</h2>
+<div class="grid" id="howGrid"></div></div></section>
+
+<section class="sec" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap cols" style="align-items:center;gap:2.5em">
+<div><div class="k">Para quién es</div><h2 class="h2">Para cualquier negocio con productos y clientes que repiten</h2>
+<p class="mut" style="margin:0 0 1.3em">Cada producto tiene su ciclo. Vendora lo aprende y escribe justo antes de que el cliente lo necesite otra vez. Escoge tu tipo de negocio:</p>
+<div class="row" style="gap:.5em" id="lniches"></div></div>
+<div style="display:flex;justify-content:center"><div class="phone" style="width:min(320px,100%)"><div class="screen"><div style="text-align:center;font-weight:700;color:light-dark(#12352B,#CFE3DA)" id="lStore"></div><div class="bub" id="lMsg"></div><div class="buy">Pedir con envío a mi casa</div><div class="note" style="text-align:center" id="lCycle"></div></div></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<div class="k">Conexiones</div><h2 class="h2" style="margin-bottom:.4em">Se conecta con lo que ya usas</h2>
+<p class="mut" style="margin:0 0 1.6em;max-width:44em">No tienes que cambiar tu sistema de facturas ni tu datáfono. Vendora se conecta con un botón y lo puedes quitar cuando quieras.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))">
+<div class="card"><h3 style="margin:0 0 .5em">Mensajes</h3><div class="mut">WhatsApp Business · Instagram</div></div>
+<div class="card"><h3 style="margin:0 0 .5em">Ventas en línea</h3><div class="mut">MercadoLibre · Shopify · Tiendanube · WooCommerce</div></div>
+<div class="card"><h3 style="margin:0 0 .5em">Envíos</h3><div class="mut">Coordinadora · Interrapidísimo · Servientrega · Envía · Mercado Envíos</div></div>
+<div class="card"><h3 style="margin:0 0 .5em">Pagos</h3><div class="mut">Wompi · Bold · Mercado Pago · Nequi · Bre-B</div></div>
+<div class="card"><h3 style="margin:0 0 .5em">Factura electrónica</h3><div class="mut">Alegra · Siigo · proveedores autorizados por la DIAN</div></div>
+<div class="card"><h3 style="margin:0 0 .5em">Tus datos</h3><div class="mut">Excel · Google Sheets · importación de contactos</div></div>
+</div></div></section>
+
+<section class="sec mint"><div class="wrap cols" style="gap:2.5em">
+<div style="flex:1 1 320px"><div class="k">Fácil para todos</div><h2 class="h2">Si sabes usar WhatsApp, sabes usar Vendora</h2><p style="margin:0">Pensado para dueños de 20 o de 70 años, y para quienes atienden en el mostrador.</p></div>
+<div class="grid" style="flex:2 1 500px">
+<div class="card"><strong>Letra grande con un botón</strong><div class="mut" style="margin-top:.3em">Todo se agranda para leer sin gafas. Pruébalo arriba.</div></div>
+<div class="card"><strong>Una venta en 3 pasos</strong><div class="mut" style="margin-top:.3em">Quién compra, qué lleva y cómo paga.</div></div>
+<div class="card"><strong>Te acompañamos en persona</strong><div class="mut" style="margin-top:.3em">La primera semana vamos a tu negocio.</div></div>
+<div class="card"><strong>Ayuda por WhatsApp</strong><div class="mut" style="margin-top:.3em">Una persona real te responde.</div></div>
+</div></div></section>
+
+<section class="sec" id="precios"><div class="wrap">
+<div class="k">Precios</div>
+<div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:1.6em"><h2 class="h2" style="margin-bottom:0">Paga menos de lo que te devuelve</h2>
+<div class="row" style="gap:.4em"><button class="btn2" data-yearly="0" aria-pressed="true">Mensual</button><button class="btn2" data-yearly="1" aria-pressed="false">Anual · 2 meses gratis</button></div></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));align-items:stretch" id="plans"></div>
+<p class="mut" style="margin:1.4em 0 0;font-size:.95em">Las guías de envío se pagan por pedido. Los mensajes masivos por la API oficial de WhatsApp se cobran al costo, sin recargo. Precios en pesos colombianos, IVA no incluido.</p>
+</div></section>
+
+<section class="sec" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap cols" style="gap:2.5em">
+<div style="flex:1 1 280px"><div class="k">Preguntas frecuentes</div><h2 class="h2">Lo que más nos preguntan</h2></div>
+<div style="flex:2 1 500px;display:flex;flex-direction:column;gap:1.2em">
+<div><strong>¿Necesito saber de tecnología?</strong><div class="mut" style="margin-top:.3em">No. Nosotros cargamos tus clientes y productos y te enseñamos en persona la primera semana.</div></div>
+<div><strong>¿Tengo que cambiar mi sistema de facturas o mi datáfono?</strong><div class="mut" style="margin-top:.3em">No. Vendora se conecta con Alegra, Siigo, Wompi, Bold y otros. Si quieres, más adelante puedes facturar desde Vendora.</div></div>
+<div><strong>¿Qué pasa con los datos de mis clientes?</strong><div class="mut" style="margin-top:.3em">Son tuyos. Pedimos la autorización de cada cliente como exige la Ley 1581 y nunca vendemos datos personales.</div></div>
+<div><strong>¿Puedo cancelar cuando quiera?</strong><div class="mut" style="margin-top:.3em">Sí, sin permanencia. Y te llevas tu información en Excel.</div></div>
+</div></div></section>
+
+<section class="dark"><div class="wrap" style="padding:3.5em clamp(1em,3vw,1.5em);text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.1em">
+<h2 style="font-size:clamp(1.9em,4vw,2.8em);margin:0;max-width:22em">Tus clientes ya te conocen. Haz que vuelvan.</h2>
+<div class="mut" style="max-width:36em">Te visitamos, cargamos tus datos y en una semana estás enviando tus primeros mensajes.</div>
+<div class="row" style="justify-content:center"><a class="cta" href="#precios" data-scroll="precios" style="background:var(--mint);color:#12352B">Quiero probar Vendora</a><button class="cta2" data-go="inicio">Ver la app</button></div>
+</div>
+<div class="wrap row" style="justify-content:space-between;padding:1.2em clamp(1em,3vw,1.5em);border-top:1px solid #2F6352;font-size:.9em;color:#B9D6CA"><span>Vendora · Medellín y Bogotá, Colombia</span><span>Política de datos (Ley 1581) · Términos · Contacto por WhatsApp</span></div>
+</section>
+</div>
+
+<!-- ============ PLAN ============ -->
+<div id="v-plan" hidden>
+<div class="wrap" style="padding-block:2.5em 4em;display:flex;flex-direction:column;gap:2.8em">
+<div class="cols" style="align-items:flex-end">
+<div style="flex:2 1 520px"><div class="k">Plan de negocio · diciembre 2026</div><h1 class="lh1" style="font-size:clamp(2.1em,4.5vw,3.2em)">Vendora: el sistema que hace que los clientes vuelvan a comprar</h1><p class="mut" style="font-size:1.12em;margin:0">Recuperar clientes por WhatsApp, vender en MercadoLibre y Shopify con un solo inventario y enviar a domicilio, desde un solo lugar. Para cualquier negocio con productos y clientes que repiten.</p></div>
+<div class="card dark" style="flex:1 1 300px;border-color:transparent"><div style="color:#B9D6CA;font-weight:600">Veredicto</div><div class="h" style="font-size:1.35em;font-weight:700;margin:.3em 0">Buena idea, riesgo controlado</div><div class="mut">Se prueba en 6 semanas con 10 negocios. Se sigue solo si 6 de 10 recuperan más de 3 veces lo que pagan y 5 renuevan.</div></div>
+</div>
+
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))">
+<div class="card"><div class="k">El problema</div><p style="margin:.5em 0 0">Los negocios pierden clientes sin darse cuenta, venden en línea con el inventario desordenado y enviar les quita tiempo.</p></div>
+<div class="card"><div class="k">La solución</div><p style="margin:.5em 0 0">Clientes agrupados solos, mensajes de WhatsApp en el momento justo, inventario conectado y guías de envío en un clic.</p></div>
+<div class="card"><div class="k">La promesa</div><p style="margin:.5em 0 0">Vendemos resultados, no software: el panel muestra en pesos cuánto recuperó el negocio cada mes.</p></div>
+<div class="card"><div class="k">La regla</div><p style="margin:.5em 0 0">Se construye para todos los nichos, pero se sale a vender a uno a la vez, empezando por mascotas y ropa o cosmética.</p></div>
+</div>
+
+<section><div class="k">Cómo gana plata</div><h2 class="h2">Fuentes de ingreso</h2>
+<div class="scroll"><table style="min-width:720px"><thead><tr><th style="width:20%">Fuente</th><th style="width:40%">Cómo funciona</th><th style="width:22%">Precio o supuesto</th><th style="width:18%">Desde</th></tr></thead><tbody>
+<tr><th scope="row">Mensualidad</th><td>Planes Empieza, Crece y Pro según funciones y tamaño</td><td>$149.000 a $299.000</td><td>Mes 1</td></tr>
+<tr><th scope="row">Envíos</th><td>Tarifa por volumen con agregadores y un margen pequeño por guía</td><td>Por validar con agregadores</td><td>Mes 3</td></tr>
+<tr><th scope="row">Mensajes masivos</th><td>API oficial de WhatsApp cobrada al costo (unos US$0,0125 por mensaje de marketing en Colombia)</td><td>Sin margen: es un servicio</td><td>Mes 3</td></tr>
+<tr><th scope="row">Punto de venta y factura</th><td>Sistema completo con factura electrónica de un proveedor autorizado</td><td>Incluido en Pro</td><td>Mes 8 a 18</td></tr>
+<tr><th scope="row">Crédito para inventario</th><td>Comisión por cada crédito que otorga un aliado financiero con el historial de ventas</td><td>Por negociar</td><td>Año 2</td></tr>
+</tbody></table></div></section>
+
+<section><div class="k">Hoja de ruta</div><h2 class="h2">Cinco fases, cada una con su filtro</h2><div class="grid" id="phases" style="grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))"></div></section>
+
+<div class="cols">
+<section><div class="k">Metas de referencia</div><h2 class="h2">Metas, no pronósticos</h2>
+<div style="display:flex;flex-direction:column;gap:.7em" id="goals"></div>
+<div class="note" style="margin-top:.8em">Barras proporcionales al ingreso mensual. Cambio aproximado de 4.000 COP por dólar.</div></section>
+<section><div class="k">Escenarios</div><h2 class="h2">¿Cuánta plata se puede ganar?</h2>
+<div class="card" style="display:flex;flex-direction:column;gap:.7em">
+<div><strong>No funciona:</strong> se sabe en 6 semanas y se pierde poco.</div>
+<div><strong>Negocio pequeño y sano:</strong> 150 a 300 clientes, 25 a 60 millones al mes. El más probable si se ejecuta bien.</div>
+<div><strong>Buen negocio:</strong> 400 a 1.000 clientes, 90 a 300 millones al mes. Necesita buen equipo comercial.</div>
+<div><strong>Empresa grande:</strong> varios nichos, crédito y otros países. Poco probable, pero existe.</div>
+</div></section>
+</div>
+
+<section><div class="k">Arquitectura técnica</div><h2 class="h2">Cómo se construye y se conecta todo</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))">
+<div class="card" style="display:flex;flex-direction:column;gap:.55em"><h3 style="margin:0">1. Lo que ve el usuario</h3><div class="layer cg">App web instalable en el celular</div><div class="layer cg">Modo letra grande y botones de 48 px</div><div class="layer cg">Funciona con internet lento: guarda la venta y la sube después</div><div class="note">Next.js 16, React 19 y Tailwind 4, como el prototipo actual.</div></div>
+<div class="card" style="display:flex;flex-direction:column;gap:.55em"><h3 style="margin:0">2. El núcleo</h3><div class="layer cb">Base de datos Postgres, una cuenta por negocio</div><div class="layer cb">Inicio de sesión con WorkOS: dueña y vendedoras</div><div class="layer cb">Tareas programadas: segmentos, ciclos de recompra, campañas</div><div class="layer cb">Cola de trabajos para sincronizar inventario sin errores</div><div class="note">Desplegado en Vercel. Cada mensaje queda registrado para medir ventas atribuidas.</div></div>
+<div class="card" style="display:flex;flex-direction:column;gap:.55em"><h3 style="margin:0">3. Conectores</h3><div class="layer co">WhatsApp Cloud API · enlaces wa.me al inicio</div><div class="layer co">MercadoLibre · Shopify · Tiendanube</div><div class="layer co">Agregador de envíos · Mercado Envíos</div><div class="layer co">Wompi · Bold · Mercado Pago · Alegra · Siigo · Excel</div><div class="note">Cada conector es un módulo aparte con la misma forma: conectar, sincronizar, desconectar.</div></div>
+</div>
+<div class="card" style="background:var(--card2);margin-top:1em"><strong>Decisión clave:</strong> los conectores se construyen uno a la vez, en el orden en que los piden los clientes. Al inicio WhatsApp se usa con enlaces gratuitos y la API oficial llega cuando haya volumen, para no arriesgar que bloqueen el número.</div>
+</section>
+
+<section><div class="k">Competencia</div><h2 class="h2">Dónde gana Vendora</h2>
+<div class="scroll"><table style="min-width:720px"><thead><tr><th style="width:24%">Competidor</th><th style="width:38%">Qué hace bien</th><th style="width:38%">Dónde gana Vendora</th></tr></thead><tbody>
+<tr><th scope="row">Alegra · Siigo</th><td>Factura electrónica, contabilidad, punto de venta</td><td>Traer clientes de vuelta; se conecta con ellos en lugar de reemplazarlos</td></tr>
+<tr><th scope="row">Bold · Wompi · Treinta</th><td>Pagos, datáfonos, crédito a tenderos</td><td>Clientes, mensajes y venta en línea; los pagos entran como conexión</td></tr>
+<tr><th scope="row">Shopify · Tiendanube</th><td>Tienda en línea y punto de venta</td><td>Recompra por WhatsApp y MercadoLibre en el mismo inventario, a precio de negocio pequeño</td></tr>
+<tr><th scope="row">Treble · Mercately · Leadsales · Kommo</th><td>Marketing y ventas por WhatsApp</td><td>Ciclos de recompra por producto, inventario y envíos en el mismo lugar</td></tr>
+</tbody></table></div></section>
+
+<div class="cols">
+<section style="flex:2 1 520px"><div class="k">Riesgos</div><h2 class="h2">Qué puede salir mal y cómo se cubre</h2>
+<div class="scroll"><table style="min-width:580px"><thead><tr><th style="width:30%">Riesgo</th><th style="width:30%">Señal de alerta</th><th style="width:40%">Cómo se cubre</th></tr></thead><tbody>
+<tr><th scope="row">No ven resultados</th><td>Menos de 3 veces lo que pagan</td><td>Medir cada venta atribuida y ajustar mensajes por nicho</td></tr>
+<tr><th scope="row">Dejan de usarlo</th><td>Más de 7 % de cancelaciones al mes</td><td>Acompañamiento en persona y tareas diarias de un minuto</td></tr>
+<tr><th scope="row">Bloquean el WhatsApp</th><td>Reportes de spam</td><td>Solo clientes con autorización y API oficial al crecer</td></tr>
+<tr><th scope="row">Datos personales</th><td>Quejas o requerimientos de la SIC</td><td>Autorización por cliente (Ley 1581) y nunca vender datos</td></tr>
+<tr><th scope="row">Se acaba la caja</th><td>Menos de 6 meses de caja</td><td>Cobrar desde el mes 1 y convocatorias públicas</td></tr>
+</tbody></table></div></section>
+<section style="flex:1 1 320px"><div class="k">Lo que no haremos</div><h2 class="h2">Fuera del plan</h2>
+<div class="card" style="display:flex;flex-direction:column;gap:.7em">
+<div><strong>Marketplace de proveedores:</strong> Frubana y Merqueo cerraron tras levantar más de US$270 millones.</div>
+<div><strong>Procesar pagos:</strong> comisiones a la baja y competencia fuerte.</div>
+<div><strong>Tiendas de barrio:</strong> no repiten por WhatsApp y no pueden pagar.</div>
+<div><strong>Buscar inversión antes de 50 clientes pagando.</strong></div>
+</div></section>
+</div>
+
+<section class="card dark" style="border-color:transparent;padding:2em" ><div class="cols">
+<div style="flex:1 1 280px"><div style="color:#CDEBDD;font-weight:700">Próximas 6 semanas</div><h2 style="font-size:1.9em;margin:.3em 0 0">Lo que hay que hacer ya</h2></div>
+<ol style="flex:2 1 480px;margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:.5em;color:#EAF6F0">
+<li>Publicar la demo y la página de venta.</li>
+<li>Visitar 50 a 80 negocios de mascotas y de ropa o cosmética en una zona con muchos negocios juntos.</li>
+<li>Cerrar 10 pilotos pagados a $150.000.</li>
+<li>Cargar sus clientes, enviar los mensajes a mano y medir cada venta recuperada.</li>
+<li>Semana 6: decidir con el filtro si se sigue, se ajusta el nicho o se para.</li>
+</ol></div></section>
+</div>
+</div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
+const store={get(k,d){try{const v=localStorage.getItem('vendora.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('vendora.'+k,JSON.stringify(v))}catch(e){}}};
+const S={seg:'Todos',sel:null,sent:{},niche:'ropa',lniche:'mascotas',pay:'Tarjeta',carrier:'inter',cart:[],yearly:false,easy:store.get('easy',false),
+ conn:store.get('conn',{whatsapp:true,instagram:true,meli:true,shopify:true,tiendanube:false,woo:false,envios:true,menvios:true,wompi:true,bold:false,mpago:false,alegra:true,siigo:false,sheets:false,credito:false})};
+
+const screens=[
+ ['inicio','Inicio','M3 11l9-8 9 8M5 10v10h14V10','Buenos días, Lucía','Esto es lo que Vendora hizo por tu negocio este mes.'],
+ ['venta','Registrar venta','M12 5v14M5 12h14','Registrar una venta','Tres pasos y listo. Sirve en el celular o en el computador.'],
+ ['clientes','Clientes','M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-2a4 4 0 0 0-3-3.9M16 2.1a4 4 0 0 1 0 7.8','Tus clientes','Agrupados solos según cuándo y cuánto compran.'],
+ ['cuentas','Cuentas','M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6','Cuentas','Ganancias y pérdidas, presupuesto y cómo te pagan.'],
+ ['mensajes','Mensajes WhatsApp','M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z','Mensajes por WhatsApp','Mensajes listos según tu tipo de negocio, con resultados en pesos.'],
+ ['en-linea','Ventas en línea','M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 20v-6h6v6','Ventas en línea','MercadoLibre, Shopify y tu tienda física con un solo inventario.'],
+ ['envios','Envíos','M1 5h13v11H1zM14 9h4l3 3v4h-7M5.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3','Envíos','Compara transportadoras, crea la guía y avisamos al cliente.'],
+ ['conexiones','Conexiones','M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4','Conexiones','Todo lo que Vendora puede conectar, en un solo lugar.']];
+const badges={clientes:'12',envios:'3'};
+$('#navlist').innerHTML=screens.map(s=>`<button class="nav" data-go="${s[0]}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${s[2]}"/></svg><span>${s[1]}</span>${badges[s[0]]?`<span class="badge">${badges[s[0]]}</span>`:''}</button>`).join('');
+
+const clients=[
+ ['Valentina Gómez','300 ••• 1245','VIP','hace 12 días',2850000,'Vestidos'],['Camila Restrepo','311 ••• 8820','En riesgo','hace 74 días',960000,'Jeans'],
+ ['Andrés Mejía','315 ••• 4410','Frecuente','hace 20 días',1420000,'Camisas'],['Laura Ospina','320 ••• 0932','En riesgo','hace 92 días',730000,'Blusas'],
+ ['Daniela Cardona','301 ••• 7781','Nuevo','hace 5 días',189000,'Accesorios'],['Juliana Vélez','318 ••• 2209','Perdido','hace 7 meses',640000,'Vestidos'],
+ ['Santiago Arango','312 ••• 5536','Frecuente','hace 31 días',1105000,'Chaquetas'],['María José Henao','304 ••• 6610','VIP','hace 8 días',3320000,'Bolsos'],
+ ['Natalia Ríos','316 ••• 3307','En riesgo','hace 68 días',515000,'Jeans'],['Sofía Zapata','300 ••• 9014','Nuevo','hace 2 días',129000,'Blusas']];
+const chipC={'VIP':'cp','Frecuente':'cg','Nuevo':'cb','En riesgo':'co','Perdido':'cn'};
+function renderClientes(){
+ $('#segs').innerHTML=['Todos','VIP','Frecuente','Nuevo','En riesgo','Perdido'].map(g=>`<button class="btn2" data-seg-pick="${g}" aria-pressed="${S.seg===g}">${g} · ${g==='Todos'?clients.length:clients.filter(c=>c[2]===g).length}</button>`).join('');
+ $('#clist').innerHTML=clients.map((c,i)=>[c,i]).filter(([c])=>S.seg==='Todos'||c[2]===S.seg).map(([c,i])=>`<tr><td><div style="font-weight:600">${c[0]}</div><div class="mut" style="font-size:.82em">${c[1]}</div></td><td><span class="chip ${chipC[c[2]]}">${c[2]}</span></td><td>${c[3]}</td><td>${fmt(c[4])}</td><td>${c[5]}</td><td><button class="${S.sent[i]?'btn2':'btn'}" data-write="${i}">${S.sent[i]?'Enviado ✓':'Escribir'}</button></td></tr>`).join('');
+ const p=$('#msgPanel');
+ if(S.sel==null){p.innerHTML=`<h3 style="margin:0;font-size:1.1em">Escoge un cliente</h3><div class="mut">Toca “Escribir” y te dejamos el mensaje listo según lo que esa persona compra. Tú solo lo envías.</div>`;return}
+ const c=clients[S.sel],f=c[0].split(' ')[0],it=c[5].toLowerCase();
+ const msg=c[2]==='VIP'?`Hola ${f}, como eres de nuestras clientas favoritas te mostramos primero lo nuevo en ${it}. Tienes 10 % de descuento esta semana.\n\nMíralo y pídelo con envío a tu casa: vendora.co/modalucia`:`Hola ${f}, ¡te extrañamos en Moda Lucía! Llegaron ${it} nuevos en tu talla.\n\nMíralos y pídelos con envío a tu casa: vendora.co/modalucia`;
+ p.innerHTML=`<h3 style="margin:0;font-size:1.15em">Mensaje para ${f}</h3><label class="mut" for="msgEdit" style="font-size:.85em">Puedes editarlo antes de enviarlo</label><textarea id="msgEdit" class="in" rows="6" style="resize:vertical;background:var(--g);border-color:transparent">${msg}</textarea><div class="note">El enlace lleva a la tienda en línea con pago y envío a domicilio.</div><div class="row"><button class="btn" data-send="${S.sel}">${S.sent[S.sel]?'Enviado ✓':'Enviar por WhatsApp'}</button><button class="btn2" data-close="1">Cerrar</button></div>`;
+}
+
+const nicheData={
+ ropa:['Ropa y calzado','Moda Lucía',[['Llegó la colección de Navidad','Para quienes compraron en diciembre pasado',86],['Tenemos tu talla','Avisa cuando vuelve a llegar lo que alguien buscó',34],['Te extrañamos','Clientes con más de 60 días sin comprar',64]],'Hola Camila, ¡llegó la colección de Navidad! Separamos 3 jeans en tu talla.\n\nMíralos aquí y te los llevamos a la casa.','Se envía cuando llega la talla que buscó'],
+ mascotas:['Mascotas','Patitas Pet Shop',[['A Max se le acaba la comida','Se envía a los 26 días de cada compra de concentrado',142],['Desparasitante del trimestre','Recordatorio cada 90 días',58],['Feliz cumpleaños a tu mascota','Con un premio de regalo',37]],'Hola Andrés, a Max se le debe estar acabando el concentrado de 8 kg.\n\n¿Te lo llevamos mañana? Toca aquí para pedirlo.','Ciclo de compra: cada 30 días'],
+ cosmetica:['Cosmética','Bella Natural',[['Hora de reponer tu crema','A los 40 días de cada compra',118],['Nuevo lanzamiento','Para quienes compran la misma marca',76],['Kit de regalo','Antes de fechas especiales',95]],'Hola Laura, tu crema hidratante debe estar por acabarse.\n\nPídela hoy y te llega mañana con una muestra de regalo.','Ciclo de compra: cada 45 días'],
+ suplementos:['Suplementos','Fit Store',[['Tu proteína se acaba en 5 días','Ciclo de 30 días por producto',88],['Combo del mes','Para clientes frecuentes',54],['Te extrañamos','Más de 45 días sin comprar',41]],'Hola Santiago, tu proteína de 2 lb se acaba en unos 5 días.\n\n¿Te la enviamos? Toca aquí y pagas en línea.','Ciclo de compra: cada 30 días'],
+ repuestos:['Repuestos de motos','MotoRepuestos El Paisa',[['Cambio de aceite','Cada 3.000 km estimados',203],['Revisión de frenos','Cada 6 meses',97],['Llantas en promoción','Para quien compró hace más de un año',64]],'Hola Juan, ya es hora del cambio de aceite de tu moto.\n\nPide el kit con envío aquí.','Ciclo: cada 3.000 km estimados'],
+ opticas:['Ópticas','Óptica Visión Clara',[['Tus lentes de contacto se acaban','Ciclo mensual por caja',73],['Control visual anual','Un año después de la última fórmula',120],['Gafas de sol','Antes de vacaciones',58]],'Hola María, tus lentes de contacto mensuales están por terminarse.\n\n¿Te enviamos la nueva caja?','Ciclo de compra: cada 30 días']};
+function renderMensajes(){
+ $('#niches').innerHTML=Object.keys(nicheData).map(k=>`<button class="btn2" data-niche="${k}" aria-pressed="${S.niche===k}">${nicheData[k][0]}</button>`).join('');
+ const d=nicheData[S.niche];
+ $('#camps').innerHTML=d[2].map((c,i)=>`<div class="card row"><div style="flex:1 1 260px"><h3 style="margin:0;font-size:1.1em">${c[0]}</h3><div class="mut">${c[1]}</div><div style="font-size:.88em;margin-top:.35em">Le llega a <strong>${c[2]} clientes</strong> · costo aprox. ${fmt(c[2]*46)}</div></div><button class="btn" data-prog="${i}">Programar envío</button></div>`).join('');
+ $('#pStore').textContent=d[1]+' · WhatsApp';$('#pMsg').textContent=d[3];
+}
+function renderLanding(){
+ $('#lniches').innerHTML=Object.keys(nicheData).map(k=>`<button class="btn2" data-lniche="${k}" aria-pressed="${S.lniche===k}">${nicheData[k][0]}</button>`).join('');
+ const d=nicheData[S.lniche];$('#lStore').textContent=d[1];$('#lMsg').textContent=d[3];$('#lCycle').textContent=d[4];
+ const plans=[['Empieza',149000,'Para recuperar clientes desde el primer mes',['Clientes agrupados solos','Mensajes de WhatsApp listos','Panel de dinero recuperado','Hasta 500 clientes'],0,''],
+  ['Crece',199000,'Para vender también en línea y enviar',['Todo lo de Empieza','MercadoLibre y Shopify con un inventario','Envíos con varias transportadoras','Hasta 3.000 clientes'],1,'El más escogido'],
+  ['Pro',299000,'Para negocios con varias sedes o vendedoras',['Todo lo de Crece','Varias sedes y vendedoras','Factura electrónica incluida','Clientes ilimitados'],0,'']];
+ $('#plans').innerHTML=plans.map(p=>`<div class="price${p[4]?' hi':''}"><div class="row" style="justify-content:space-between"><h3 style="margin:0;font-size:1.4em">${p[0]}</h3>${p[5]?`<span class="chip" style="background:var(--mint);color:#12352B">${p[5]}</span>`:''}</div><div class="mut">${p[2]}</div><div style="margin:1em 0 .1em"><span class="amt">${fmt(S.yearly?p[1]*10/12:p[1])}</span><span class="mut"> /mes</span></div><div class="mut" style="font-size:.9em">${S.yearly?'Pago anual':'Pago mes a mes'}</div>${p[3].map(f=>`<div class="feat"><span aria-hidden="true">✓</span><span>${f}</span></div>`).join('')}<div style="flex:1 0 1.4em"></div><button class="cta" data-go="inicio" style="${p[4]?'background:var(--mint);color:#12352B':''}">Empezar con ${p[0]}</button></div>`).join('');
+ $$('[data-yearly]').forEach(b=>b.setAttribute('aria-pressed',String(S.yearly===(b.dataset.yearly==='1'))));
+}
+$('#howGrid').innerHTML=[['Conoce a tus clientes','Vendora los agrupa sola: VIP, frecuentes, nuevos, en riesgo y perdidos. Sabes a quién escribirle hoy.'],['Escríbeles por WhatsApp','Mensajes listos en el momento justo: cuando se les acaba el producto, cuando llega su talla o en su cumpleaños.'],['Vende en línea sin enredos','Publica en MercadoLibre y Shopify. Un solo inventario: si lo vendes en la tienda, se descuenta en todos lados.'],['Envía en un clic','Comparamos transportadoras, creas la guía y le avisamos al cliente por WhatsApp dónde va su pedido.']].map((s,i)=>`<div class="card"><div class="h" style="font-size:2em;font-weight:700;color:var(--acc)">${i+1}</div><h3 style="margin:.3em 0 .5em;font-size:1.25em">${s[0]}</h3><p class="mut" style="margin:0">${s[1]}</p></div>`).join('');
+$('#phases').innerHTML=[['Semanas 1 a 6','Servicio manual','10 negocios de 2 nichos. Clientes y WhatsApp a mano. Cobrar desde el día uno.','6 de 10 recuperan más de 3 veces lo que pagan; 5 renuevan.'],['Meses 2 a 4','Automatizar','Segmentos solos, campañas, panel de dinero recuperado y enlace de compra con pago y envío.','50 negocios pagando y menos de 4 % de cancelaciones al mes.'],['Meses 4 a 8','Venta en línea','Inventario conectado con MercadoLibre primero, luego Shopify. Envíos con varias transportadoras.','El costo de conseguir un cliente se recupera en menos de 4 meses.'],['Meses 8 a 18','Sistema principal','Punto de venta con factura electrónica. Abrir nichos nuevos con plantillas propias.','300 negocios y unos 80 millones al mes.'],['Después','Crédito y expansión','Crédito para inventario con aliados. Perú o México con el mismo producto.','']].map(p=>`<div class="card step"><div class="h" style="font-weight:700;color:var(--acc)">${p[0]}</div><strong>${p[1]}</strong><div class="mut">${p[2]}</div>${p[3]?`<div class="gate"><strong>Filtro:</strong> ${p[3]}</div>`:`<div class="gate cg">Aquí se vuelve atractivo para inversionistas.</div>`}</div>`).join('');
+$('#goals').innerHTML=[['Mes 6',50,180000,9],['Mes 12',120,200000,24],['Mes 24',400,220000,88],['Mes 36','1.000+',300000,300]].map(g=>`<div class="card" style="padding:.9em 1.1em"><div class="row" style="justify-content:space-between"><strong>${g[0]} · ${g[1]} negocios</strong><span class="h" style="font-weight:700;font-size:1.2em">~${g[3]} M al mes</span></div><div class="bar" style="height:12px"><i style="height:12px;width:${Math.max(3,g[3]/3)}%"></i></div><div class="note" style="margin-top:.35em">~${fmt(g[2])} por negocio</div></div>`).join('');
+
+const d30=[310,580,360,560,290,540,370,310,500,280,0,410,460,90,620,350,260,630,940,480,200,30,580,400,460,450,620,880,220,110];
+const m30=Math.max(...d30);
+$('#bars30').innerHTML=d30.map((v,i)=>`<i class="${i===d30.length-1?'today':''}" style="height:${v?Math.max(2,v/m30*100):0}%" title="${fmt(v*10000)}"></i>`).join('');
+$('#leaving').innerHTML=[['Sara Ríos',67,28,'accesorios',1417000],['Mariana Castaño',64,25,'vestidos',1375000],['Verónica Vélez',67,24,'jeans',1208000],['Daniela Mejía',83,24,'chaquetas',1208000],['Diana Gómez',72,28,'chaquetas',1201000]].map(c=>`<div class="gl"><div><strong>${c[0]}</strong><div class="note">Última compra hace ${c[1]} días · solía venir cada ${c[2]} días · le gusta ${c[3]}</div></div><div class="row" style="gap:.7em"><span>${fmt(c[4])}</span><button class="btn2" style="color:var(--gI)" data-go="clientes" data-seg="En riesgo">Escribir por WhatsApp</button></div></div>`).join('');
+const p6=[['Jul',2900000],['Ago',3900000],['Sep',3600000],['Oct',2600000],['Nov',1700000],['Dic',-1306000]];
+const mx6=Math.max(...p6.map(p=>Math.abs(p[1])));
+$('#pm6').innerHTML=p6.map(p=>{const h=Math.abs(p[1])/mx6*85;const lbl=(p[1]<0?'-':'')+'$'+(Math.abs(p[1])/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+' M';return `<div><div class="up">${p[1]>=0?`<span>${lbl}</span><i style="height:${h}%"></i>`:''}</div><div class="dn">${p[1]<0?`<i style="height:${h}%"></i><span class="neg">${lbl}</span>`:''}<span class="mut" style="margin-top:auto">${p[0]}</span></div></div>`}).join('');
+
+const prods=[['Jean mom',129000],['Blusa de lino',89000],['Vestido midi',159000],['Bolso tejido',75000]];
+function renderVenta(){
+ $('#prods').innerHTML=prods.map((p,i)=>`<button type="button" class="btn2" data-prod="${i}">+ ${p[0]} · ${fmt(p[1])}</button>`).join('')+`<button type="button" class="btn2" data-clear="1">Vaciar</button>`;
+ const tot=S.cart.reduce((a,i)=>a+prods[i][1],0);
+ $('#cart').textContent=S.cart.length?S.cart.map(i=>prods[i][0]).join(', ')+' · Total '+fmt(tot):'Toca un producto para agregarlo.';
+ $('#pays').innerHTML=['Efectivo','Tarjeta','Nequi o Daviplata','Bre-B','Link de pago'].map(p=>`<button type="button" class="btn2" data-pay="${p}" aria-pressed="${S.pay===p}">${p}</button>`).join('');
+ $('#saveBtn').textContent='Guardar venta'+(tot?' · '+fmt(tot):'');
+}
+const carriers=[['coord','Coordinadora',12900,'1 a 2 días',''],['inter','Interrapidísimo',11500,'2 a 3 días','Recomendada'],['servi','Servientrega',13400,'1 a 2 días',''],['envia','Envía',10900,'3 a 4 días','La más barata']];
+function renderEnvios(){
+ $('#carriers').innerHTML=carriers.map(c=>`<button class="carrier" data-carrier="${c[0]}" aria-pressed="${S.carrier===c[0]}"><strong>${c[1]}</strong><b>${fmt(c[2])}</b><span class="mut" style="font-size:.9em">Llega en ${c[3]}</span>${c[4]?`<span class="chip cg">${c[4]}</span>`:''}</button>`).join('');
+}
+const groups=[['Mensajes y redes',[['whatsapp','WhatsApp Business','Mensajes y catálogo','WA','#0E6B52'],['instagram','Instagram','Enlace de compra en tu perfil','IG','#8A3A6B']]],
+ ['Vender en línea',[['meli','MercadoLibre','Publicar y sincronizar inventario','ML','#7A6100'],['shopify','Shopify','Tu tienda en línea','SH','#3F6B1F'],['tiendanube','Tiendanube','Tu tienda en línea','TN','#1F5FA8'],['woo','WooCommerce','Para tiendas en WordPress','WC','#5B2E91']]],
+ ['Envíos',[['envios','Agregador de transportadoras','Coordinadora, Interrapidísimo, Servientrega, Envía','EN','#12352B'],['menvios','Mercado Envíos','Para pedidos de MercadoLibre','ME','#7A6100']]],
+ ['Pagos y factura electrónica',[['wompi','Wompi','Link de pago, QR y tarjeta','WO','#1F5FA8'],['bold','Bold','Datáfono y link de pago','BO','#A3480D'],['mpago','Mercado Pago','Pagos en línea','MP','#1F5FA8'],['alegra','Alegra','Factura electrónica DIAN','AL','#0E6B52'],['siigo','Siigo','Factura electrónica DIAN','SI','#A3480D']]],
+ ['Datos y crédito',[['sheets','Excel y Google Sheets','Cargar productos y clientes','XL','#3F6B1F'],['credito','Crédito para inventario','Con aliados financieros · próximamente','CR','#4A4F4C']]]];
+function renderConn(){
+ let on=0,tot=0;
+ $('#groups').innerHTML=groups.map(g=>`<div><h2 style="margin:0 0 .5em;font-size:1.1em">${g[0]}</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(17em,100%),1fr));gap:.8em">${g[1].map(x=>{const c=!!S.conn[x[0]];tot++;if(c)on++;const soon=x[0]==='credito';return `<div class="card conn"><span class="ini" style="background:${x[4]}" aria-hidden="true">${x[3]}</span><div style="flex:1 1 auto"><strong>${x[1]}</strong><div class="mut" style="font-size:.85em">${x[2]}</div></div><button class="${c?'btn2':'btn'}" data-conn="${x[0]}" aria-pressed="${c}">${soon?(c?'Te avisaremos ✓':'Avisarme'):(c?'Conectado ✓':'Conectar')}</button></div>`}).join('')}</div></div>`).join('');
+ $('#connCount').textContent=on+' de '+tot+' conectadas.';
+}
+
+const appIds=screens.map(s=>s[0]);
+function route(){
+ let h=(location.hash||'').slice(1);
+ if(h==='precios'){h='pagina'}
+ if(!appIds.includes(h)&&h!=='pagina'&&h!=='plan')h='inicio';
+ const view=appIds.includes(h)?'app':h;
+ $('#v-app').hidden=view!=='app';$('#v-pagina').hidden=view!=='pagina';$('#v-plan').hidden=view!=='plan';
+ $$('.tab').forEach(t=>{if(t.dataset.tab===view)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+ if(view==='app'){
+  const s=screens.find(x=>x[0]===h);$('#title').textContent=s[3];$('#subtitle').textContent=s[4];
+  $$('[data-s]').forEach(sec=>sec.hidden=sec.dataset.s!==h);
+  $$('.nav').forEach(n=>{if(n.dataset.go===h)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
+ }
+}
+function go(id){if(location.hash==='#'+id)route();else location.hash=id;window.scrollTo(0,0)}
+function setEasy(){document.body.classList.toggle('easy',S.easy);$('#easy').textContent='Letra grande: '+(S.easy?'sí':'no');$('#easy').setAttribute('aria-pressed',String(S.easy))}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+ if(d.scroll){e.preventDefault();if($('#v-pagina').hidden){location.hash='pagina'}setTimeout(()=>document.getElementById(d.scroll).scrollIntoView(),30);return}
+ if(d.go){if(d.seg){S.seg=d.seg;renderClientes()}if(d.go==='venta'){$('#ventaOk').hidden=true}go(d.go);return}
+ if(d.segPick){S.seg=d.segPick;renderClientes()}
+ else if(d.write){S.sel=+d.write;renderClientes();$('#msgPanel').scrollIntoView({block:'nearest'})}
+ else if(d.send){S.sent[+d.send]=true;renderClientes()}
+ else if(d.close){S.sel=null;renderClientes()}
+ else if(d.niche){S.niche=d.niche;renderMensajes()}
+ else if(d.prog){t.textContent='Programado ✓';t.className='btn2'}
+ else if(d.lniche){S.lniche=d.lniche;renderLanding()}
+ else if(d.yearly){S.yearly=d.yearly==='1';renderLanding()}
+ else if(d.prod){S.cart.push(+d.prod);renderVenta()}
+ else if(d.clear){S.cart=[];renderVenta()}
+ else if(d.pay){S.pay=d.pay;renderVenta()}
+ else if(d.carrier){S.carrier=d.carrier;$('#guiaOk').hidden=true;renderEnvios()}
+ else if(d.conn){S.conn[d.conn]=!S.conn[d.conn];store.set('conn',S.conn);renderConn()}
+ else if(t.id==='guiaBtn'){$('#guiaTxt').textContent='Guía creada con '+carriers.find(c=>c[0]===S.carrier)[1]+'. Le avisamos a Camila por WhatsApp.';$('#guiaOk').hidden=false}
+ else if(t.id==='easy'){S.easy=!S.easy;store.set('easy',S.easy);setEasy()}
+});
+$('#ventaForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#vname').value.trim()||'El cliente';const tot=S.cart.reduce((a,i)=>a+prods[i][1],0);
+ $('#ventaMsg').textContent=n+(tot?' compró '+fmt(tot)+' con '+S.pay.toLowerCase()+'.':' quedó registrado.')+' El inventario se descontó también en MercadoLibre y Shopify, y quedó en tu lista de clientes.';
+ $('#ventaOk').hidden=false;S.cart=[];renderVenta();$('#vname').value='';$('#vtel').value=''});
+
+renderClientes();renderMensajes();renderLanding();renderVenta();renderEnvios();renderConn();setEasy();route();
+addEventListener('hashchange',route);
+}
+</script>
+</body>
+</html>
