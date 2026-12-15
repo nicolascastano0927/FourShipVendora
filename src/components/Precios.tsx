@@ -7,7 +7,17 @@ type Plan = { nombre: string; precio: number; texto: string; incluye: string[]; 
 const pesos = (n: number) => "$" + Math.round(n).toLocaleString("es-CO");
 
 // Precios con opción mensual o anual (2 meses gratis).
-export default function Precios({ titulo, planes }: { titulo: string; planes: Plan[] }) {
+export default function Precios({
+  titulo,
+  planes,
+  whatsapp,
+  mensajePrueba,
+}: {
+  titulo: string;
+  planes: Plan[];
+  whatsapp: string;
+  mensajePrueba: string;
+}) {
   const [anual, setAnual] = useState(false);
 
   return (
@@ -35,9 +45,15 @@ export default function Precios({ titulo, planes }: { titulo: string; planes: Pl
           ))}
         </div>
       </div>
-      <div className="grid items-stretch gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))]">
+      <div className="grid items-stretch gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))]">
         {planes.map((p) => {
           const alto = !!p.destacado;
+          const gratis = p.precio === 0;
+          const precioMes = anual ? (p.precio * 10) / 12 : p.precio;
+          const mensaje = gratis
+            ? mensajePrueba
+            : `Hola, quiero el plan ${p.nombre} de Vendora (${pesos(precioMes)}/mes, pago ${anual ? "anual" : "mensual"})`;
+          const enlace = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensaje)}`;
           return (
             <div
               key={p.nombre}
@@ -55,11 +71,11 @@ export default function Precios({ titulo, planes }: { titulo: string; planes: Pl
               </div>
               <div className={alto ? "text-[#CFE3DA]" : "text-muted"}>{p.texto}</div>
               <div className="mt-4">
-                <span className="font-display text-[2.3em] font-bold">{pesos(anual ? (p.precio * 10) / 12 : p.precio)}</span>
-                <span className={alto ? "text-[#CFE3DA]" : "text-muted"}> /mes</span>
+                <span className="font-display text-[2.3em] font-bold">{pesos(precioMes)}</span>
+                <span className={alto ? "text-[#CFE3DA]" : "text-muted"}>{gratis ? " por 30 días" : " /mes"}</span>
               </div>
               <div className={`text-[0.9em] ${alto ? "text-[#CFE3DA]" : "text-muted"}`}>
-                {anual ? "Pago anual" : "Pago mes a mes"}
+                {gratis ? "Sin tarjeta" : anual ? "Pago anual" : "Pago mes a mes"}
               </div>
               {p.incluye.map((f) => (
                 <div key={f} className="mt-2 flex gap-2">
@@ -69,12 +85,14 @@ export default function Precios({ titulo, planes }: { titulo: string; planes: Pl
               ))}
               <div className="min-h-6 flex-1" />
               <a
-                href="#empezar"
+                href={enlace}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`inline-flex min-h-[52px] items-center justify-center rounded-2xl px-6 font-bold ${
                   alto ? "bg-menta text-[#12352B]" : "bg-acento text-sobre-acento hover:bg-acento2"
                 }`}
               >
-                Empezar con {p.nombre}
+                {gratis ? "Probar gratis 30 días" : `Elegir ${p.nombre}`}
               </a>
             </div>
           );

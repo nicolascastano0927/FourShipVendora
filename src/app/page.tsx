@@ -14,7 +14,8 @@ const boton2 =
   "inline-flex min-h-[52px] items-center justify-center rounded-2xl border border-border bg-card px-6 font-bold text-foreground hover:bg-card2";
 
 export default function Home() {
-  const { portada, garantia, comoFunciona, paraQuien, conexiones, facil, precios, preguntas, cierre, pie } = producto;
+  const { portada, garantia, comoFunciona, paraQuien, conexiones, facil, precios, preguntas, cierre, pie, whatsapp } = producto;
+  const enlacePrueba = `https://wa.me/${whatsapp.enlace}?text=${encodeURIComponent(whatsapp.mensajePrueba)}`;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -162,8 +163,14 @@ export default function Home() {
         <section id="precios" className={`${seccion} scroll-mt-16`}>
           <div className={envoltura}>
             <div className={etiqueta}>{precios.etiqueta}</div>
-            <Precios titulo={precios.titulo} planes={precios.planes} />
-            <p className="mt-6 text-[0.95em] text-muted">{precios.nota}</p>
+            <Precios
+              titulo={precios.titulo}
+              planes={precios.planes}
+              whatsapp={whatsapp.enlace}
+              mensajePrueba={whatsapp.mensajePrueba}
+            />
+            <p className="mt-6 font-semibold">{precios.pago}</p>
+            <p className="mt-2 text-[0.95em] text-muted">{precios.nota}</p>
           </div>
         </section>
 
@@ -193,7 +200,9 @@ export default function Home() {
           <div className="max-w-[36em] text-[#CFE3DA]">{cierre.texto}</div>
           <div className="flex flex-wrap justify-center gap-3">
             <a
-              href="#precios"
+              href={enlacePrueba}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-[52px] items-center justify-center rounded-2xl bg-menta px-6 font-bold text-[#12352B]"
             >
               {cierre.boton}
