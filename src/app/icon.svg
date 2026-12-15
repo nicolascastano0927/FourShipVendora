@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Logo E1 de Vendora. Cambia solo con el modo claro u oscuro del usuario. -->
+  <style>
+    rect { fill: #12352B; }
+    .a { stroke: #7FD3B0; }
+    .b { stroke: #FFFFFF; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #0E1113; }
+      .a { stroke: #6BB89C; }
+      .b { stroke: #E9EDEB; }
+    }
+  </style>
+  <rect width="120" height="120" rx="26"/>
+  <g fill="none" stroke-width="12" stroke-linecap="round" transform="translate(6 6) scale(.9)">
+    <path class="a" d="M20 26L54 88M40 18L62 60"/>
+    <path class="b" d="M66 102L97 12"/>
+  </g>
+</svg>

@@ -12,9 +12,13 @@ export default function BarraVendora({ actual }: { actual: "app" | "pagina" | "p
   return (
     <header className="sticky top-0 z-10 flex flex-wrap items-center gap-x-4 gap-y-2 bg-[#12352B] px-[clamp(0.8em,2vw,1.2em)] py-2.5 text-white">
       <Link href="/" className="mr-auto flex items-center gap-2 text-[1.2em] font-bold text-white">
-        <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-[#7FD3B0] font-display font-bold text-[#12352B]">
-          V
-        </span>
+        {/* Logo E1 de Vendora: dos trazos menta y uno blanco que sube */}
+        <svg className="h-8 w-8 flex-none" viewBox="8 4 104 112" aria-hidden="true">
+          <g fill="none" strokeWidth="11" strokeLinecap="round">
+            <path stroke="#7FD3B0" d="M20 26L54 88M40 18L62 60" />
+            <path stroke="#FFFFFF" d="M66 102L97 12" />
+          </g>
+        </svg>
         Vendora
       </Link>
       <nav className="flex flex-wrap gap-1" aria-label="Vistas">

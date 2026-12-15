@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vendora</title>
 <meta name="claude:search" content="Vendora, una app para que el dueño de un negocio que vende productos configure y maneje todo su negocio: registra ventas, clientes, inventario, cuentas con gastos, mensajes por WhatsApp, ventas por canal y envíos. Empieza vacía con una configuración inicial y guarda los datos en el navegador. Se ve como un software de gestión verde con menú lateral y modo de letra grande.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cstyle%3Erect%7Bfill:%2312352B%7D.a%7Bstroke:%237FD3B0%7D.b%7Bstroke:%23fff%7D@media(prefers-color-scheme:dark)%7Brect%7Bfill:%230E1113%7D.a%7Bstroke:%236BB89C%7D.b%7Bstroke:%23E9EDEB%7D%7D%3C/style%3E%3Crect width='120' height='120' rx='26'/%3E%3Cg fill='none' stroke-width='12' stroke-linecap='round' transform='translate(6 6) scale(.9)'%3E%3Cpath class='a' d='M20 26L54 88M40 18L62 60'/%3E%3Cpath class='b' d='M66 102L97 12'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +16,7 @@
 --side:light-dark(#12352B,#0A0D0F);--sideInk:light-dark(#DCEBE4,#C4CCC8);--mint:#7FD3B0;
 --navOn:light-dark(#E3F1EB,#1A2723);--navOnInk:light-dark(#12352B,#F1F5F3);--navHover:light-dark(#1B4A3C,#161B1E);--navBar:light-dark(transparent,#6BB89C);
 --ctl:light-dark(#1B4A3C,#161B1E);--ctlLine:light-dark(#2F6352,#2C3338);--pressed:light-dark(#12352B,#1E7A5F);
---logoBg:light-dark(#7FD3B0,#1E7A5F);--logoInk:light-dark(#12352B,#fff);--topLine:light-dark(transparent,#22282C);
+--lgA:light-dark(#7FD3B0,#6BB89C);--lgB:light-dark(#FFFFFF,#E9EDEB);--lcA:light-dark(#0E6B52,#6BB89C);--lcB:light-dark(#12352B,#E9EDEB);--topLine:light-dark(transparent,#22282C);
 --barSoft:light-dark(#A7EBCB,#2B6553);--barNeg:light-dark(#E0445E,#B04A5C);
 --g:light-dark(#E3F1EB,#142822);--gI:light-dark(#0B5944,#86CBB0);
 --o:light-dark(#FBEADF,#33241A);--oI:light-dark(#8F3E08,#E8B48D);
@@ -36,7 +37,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .scroll{overflow-x:auto}
 .top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1em;padding:.6em 1.2em;background:var(--side);color:#fff;border-bottom:1px solid var(--topLine)}
 .brand{display:flex;align-items:center;gap:.55em;margin-right:auto;font-weight:700;font-size:1.2em}
-.logo{width:2em;height:2em;border-radius:10px;background:var(--logoBg);color:var(--logoInk);display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700}
+.logo{width:2em;height:2em;flex:none;display:block}.logo path{fill:none;stroke-width:11;stroke-linecap:round}.logo .la{stroke:var(--lgA)}.logo .lb{stroke:var(--lgB)}
+.logo.oncard .la{stroke:var(--lcA)}.logo.oncard .lb{stroke:var(--lcB)}
 .easyb{border:1px solid var(--ctlLine);border-radius:10px;padding:.55em .9em;min-height:44px;cursor:pointer;background:var(--ctl);color:#fff;font-weight:600}
 .btn{border:0;border-radius:12px;padding:.7em 1.1em;min-height:44px;cursor:pointer;background:var(--acc);color:var(--onacc);font-weight:600;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn:hover{background:var(--acc2);color:var(--onacc)}
@@ -101,7 +103,7 @@ textarea.in{min-height:7em;resize:vertical}
 </head>
 <body>
 <header class="top">
-<div class="brand"><span class="logo">V</span>Vendora</div>
+<div class="brand"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</div>
 <button class="easyb" id="easy" aria-pressed="false">Letra grande: no</button>
 </header>
 
@@ -121,7 +123,7 @@ textarea.in{min-height:7em;resize:vertical}
 
 <div class="ov" id="setup" hidden>
 <form class="dlg" id="setupForm">
-<div class="row" style="gap:.6em"><span class="logo" style="font-size:1.2em">V</span><h2 style="margin:0;font-size:1.5em">Configura tu negocio</h2></div>
+<div class="row" style="gap:.6em"><svg class="logo oncard" viewBox="8 4 104 112" style="font-size:1.3em" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg><h2 style="margin:0;font-size:1.5em">Configura tu negocio</h2></div>
 <p class="mut" style="margin:0">Cuéntanos de tu negocio y empieza a usar Vendora. Puedes cambiar todo después en Configuración.</p>
 <div class="fgrid">
 <label><span class="note">Nombre del negocio *</span><input class="in" name="negocio" required placeholder="Ej: Tienda La Esquina"></label>
