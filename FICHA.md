@@ -13,7 +13,7 @@ Vendora hace que los clientes de tu negocio vuelvan a comprar: les escribe por W
 **Lo que pierde:** clientes que compraron una vez y no volvieron, sin darse cuenta.
 
 ## Para quién es
-Dueños de negocios pequeños de todo tipo que tienen clientes que repiten. Por ejemplo: boutiques, tiendas de mascotas, cosmética, suplementos, repuestos, ópticas, restaurantes, peluquerías y cualquier negocio que quiera que sus clientes vuelvan. Empezamos por Medellín y Bogotá.
+Dueños de negocios de todo tipo y tamaño, desde una tienda de barrio hasta una cadena con varias sedes, que tienen clientes que repiten. Por ejemplo: boutiques, tiendas de mascotas, cosmética, suplementos, repuestos, ópticas, restaurantes, peluquerías y cualquier negocio que quiera que sus clientes vuelvan. Empezamos por Medellín y Bogotá.
 
 ## La acción principal (función estrella del MVP)
 Escribirle por WhatsApp a un cliente que se está yendo, con el mensaje ya listo, en un solo toque.
