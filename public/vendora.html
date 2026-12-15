@@ -9,36 +9,40 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#F7F5F0,#0E1613);--card:light-dark(#fff,#16211D);--card2:light-dark(#FAF8F3,#1B2823);--line:light-dark(#E4E0D6,#2B3A34);
---ink:light-dark(#17201C,#ECF2EF);--mut:light-dark(#55605A,#A9B8B1);
---acc:light-dark(#0E6B52,#5CC49D);--acc2:light-dark(#09503D,#7FD3B0);--onacc:light-dark(#fff,#062419);
---side:light-dark(#12352B,#0A1D17);--sideInk:light-dark(#DCEBE4,#C9DDD4);--mint:#7FD3B0;
---g:light-dark(#E3F1EB,#16382C);--gI:light-dark(#0B5944,#9FE3C6);
---o:light-dark(#FBEADF,#3A2618);--oI:light-dark(#8F3E08,#F4B98C);
---b:light-dark(#E3EDF9,#172A40);--bI:light-dark(#1F5FA8,#A6C8F2);
---p:light-dark(#EFE6FA,#2C2140);--pI:light-dark(#5B2E91,#D2B8F2);
---r:light-dark(#FCE4E8,#40202A);--rI:light-dark(#A1243B,#F4A5B2);
---n:light-dark(#EDEBE6,#252B28);--nI:light-dark(#4A4F4C,#C3C9C6);
---hero:light-dark(#0E6B52,#123D30);--heroIn:light-dark(#0B5944,#0E3226)}
+--bg:light-dark(#F7F5F0,#0E1113);--card:light-dark(#fff,#161A1D);--card2:light-dark(#FAF8F3,#1B2024);--line:light-dark(#E4E0D6,#272D32);
+--ink:light-dark(#17201C,#E9EDEB);--mut:light-dark(#55605A,#9BA6A1);
+--acc:light-dark(#0E6B52,#1E7A5F);--acc2:light-dark(#09503D,#24906F);--onacc:#fff;--accT:light-dark(#0E6B52,#6BB89C);
+--side:light-dark(#12352B,#0A0D0F);--sideInk:light-dark(#DCEBE4,#C4CCC8);--mint:#7FD3B0;
+--navOn:light-dark(#E3F1EB,#1A2723);--navOnInk:light-dark(#12352B,#F1F5F3);--navHover:light-dark(#1B4A3C,#161B1E);--navBar:light-dark(transparent,#6BB89C);
+--ctl:light-dark(#1B4A3C,#161B1E);--ctlLine:light-dark(#2F6352,#2C3338);--pressed:light-dark(#12352B,#1E7A5F);
+--logoBg:light-dark(#7FD3B0,#1E7A5F);--logoInk:light-dark(#12352B,#fff);--topLine:light-dark(transparent,#22282C);
+--barSoft:light-dark(#A7EBCB,#2B6553);--barNeg:light-dark(#E0445E,#B04A5C);
+--g:light-dark(#E3F1EB,#142822);--gI:light-dark(#0B5944,#86CBB0);
+--o:light-dark(#FBEADF,#33241A);--oI:light-dark(#8F3E08,#E8B48D);
+--b:light-dark(#E3EDF9,#172433);--bI:light-dark(#1F5FA8,#9DBFE6);
+--p:light-dark(#EFE6FA,#251F33);--pI:light-dark(#5B2E91,#C7B3E6);
+--r:light-dark(#FCE4E8,#34202A);--rI:light-dark(#A1243B,#EBA3B0);
+--n:light-dark(#EDEBE6,#22272B);--nI:light-dark(#4A4F4C,#BAC2BE);
+--hero:light-dark(#0E6B52,#13231E);--heroIn:light-dark(#0B5944,#0E1A16)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 body.easy{font-size:19px}
 h1,h2,h3,.h{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.1}
-a{color:var(--acc)}
+a{color:var(--accT)}
 button,input,select,textarea{font:inherit;color:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 [hidden]{display:none!important}
 .scroll{overflow-x:auto}
-.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1em;padding:.6em 1.2em;background:var(--side);color:#fff}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1em;padding:.6em 1.2em;background:var(--side);color:#fff;border-bottom:1px solid var(--topLine)}
 .brand{display:flex;align-items:center;gap:.55em;margin-right:auto;font-weight:700;font-size:1.2em}
-.logo{width:2em;height:2em;border-radius:10px;background:var(--mint);color:#12352B;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700}
-.easyb{border:1px solid #2F6352;border-radius:10px;padding:.55em .9em;min-height:44px;cursor:pointer;background:#1B4A3C;color:#fff;font-weight:600}
+.logo{width:2em;height:2em;border-radius:10px;background:var(--logoBg);color:var(--logoInk);display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700}
+.easyb{border:1px solid var(--ctlLine);border-radius:10px;padding:.55em .9em;min-height:44px;cursor:pointer;background:var(--ctl);color:#fff;font-weight:600}
 .btn{border:0;border-radius:12px;padding:.7em 1.1em;min-height:44px;cursor:pointer;background:var(--acc);color:var(--onacc);font-weight:600;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn:hover{background:var(--acc2);color:var(--onacc)}
 .btn2{border:1px solid var(--line);border-radius:12px;padding:.7em 1.1em;min-height:44px;cursor:pointer;background:var(--card);color:var(--ink);font-weight:600;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn2:hover{background:var(--card2)}
-.btn2[aria-pressed=true]{background:var(--side);color:#fff;border-color:var(--side)}
+.btn2[aria-pressed=true]{background:var(--pressed);color:#fff;border-color:var(--pressed)}
 .sm{padding:.35em .75em;min-height:36px;font-size:.88em}
 .danger{color:var(--rI)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2em}
@@ -59,7 +63,7 @@ textarea.in{min-height:7em;resize:vertical}
 .app{display:flex;flex-wrap:wrap;min-height:calc(100vh - 60px)}
 .side{flex:1 1 230px;background:var(--side);color:#fff;padding:1em .8em;display:flex;flex-direction:column;gap:.3em}
 .nav{display:flex;align-items:center;gap:.75em;width:100%;text-align:left;border:0;border-radius:12px;padding:.7em .85em;min-height:48px;cursor:pointer;background:transparent;color:var(--sideInk);font-weight:500;text-decoration:none}
-.nav:hover{background:#1B4A3C}.nav[aria-current=page]{background:#E3F1EB;color:#12352B;font-weight:700}
+.nav:hover{background:var(--navHover)}.nav[aria-current=page]{background:var(--navOn);color:var(--navOnInk);font-weight:700;box-shadow:inset 3px 0 0 var(--navBar)}
 .nav svg{flex:none}
 .badge{margin-left:auto;background:#E8833A;color:#1B1006;border-radius:999px;padding:0 .55em;font-size:.8em;font-weight:700}
 .main{flex:999 1 560px;padding:1.4em clamp(1em,3vw,2em) 3em;display:flex;flex-direction:column;gap:1.2em}
@@ -69,7 +73,7 @@ textarea.in{min-height:7em;resize:vertical}
 .kpi .v{font-family:'Space Grotesk';font-size:1.55em;font-weight:700}
 .todo{display:flex;flex-wrap:wrap;gap:.8em;align-items:center;padding:.9em 1em;border-radius:12px}.todo>div{flex:1 1 260px}
 .bar{height:8px;background:var(--n);border-radius:99px;margin-top:.5em}.bar i{display:block;height:8px;background:var(--acc);border-radius:99px;max-width:100%}
-.bars{display:flex;align-items:flex-end;gap:3px;height:120px}.bars i{flex:1;background:light-dark(#A7EBCB,#2E7A5E);border-radius:3px 3px 0 0}.bars i.today{background:var(--acc)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px}.bars i{flex:1;background:var(--barSoft);border-radius:3px 3px 0 0}.bars i.today{background:var(--acc)}
 .hb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:.7em;align-items:center;padding:.4em 0;font-size:.95em}
 .hb .t{height:12px;background:var(--n);border-radius:99px;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--acc);border-radius:99px}.hb b{font-weight:600;white-space:nowrap}
 .pl{display:flex;justify-content:space-between;gap:1em;padding:.55em 0}.pl.sub{padding-left:1.1em;color:var(--mut)}.pl.sub span:last-child{color:var(--ink)}.pl.tot{font-weight:700;border-top:1px solid var(--line)}
@@ -80,7 +84,7 @@ textarea.in{min-height:7em;resize:vertical}
 .pm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.4em,2vw,1.5em);height:200px}
 .pm>div{display:grid;grid-template-rows:1fr 1fr;text-align:center;font-size:.8em}
 .pm .up{display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1px solid var(--line)}.pm .dn{display:flex;flex-direction:column;justify-content:flex-start}
-.pm .up i{background:light-dark(#A7EBCB,#2E7A5E);border-radius:4px 4px 0 0}.pm .dn i{background:light-dark(#E0445E,#F07A8A);border-radius:0 0 4px 4px}
+.pm .up i{background:var(--barSoft);border-radius:4px 4px 0 0}.pm .dn i{background:var(--barNeg);border-radius:0 0 4px 4px}
 .seg{display:flex;height:20px;border-radius:99px;overflow:hidden;gap:2px;margin:.6em 0 .7em;background:var(--n)}.seg i{display:block;height:100%}
 .leg{display:flex;flex-wrap:wrap;gap:.4em 1em;font-size:.88em}.leg span{display:inline-flex;align-items:center;gap:.4em}.leg span::before{content:"";width:.8em;height:.8em;border-radius:3px;background:var(--c)}
 .empty{text-align:center;padding:2em 1em;color:var(--mut)}
@@ -215,9 +219,9 @@ const SUB={venta:'Tres pasos y listo. Sirve en el celular o en el computador.',c
 
 function vInicio(){
  if(!D.ventas.length&&!D.productos.length&&!D.clientes.length) return `<div class="hero"><div style="flex:1 1 300px"><div style="color:#CDEBDD;font-weight:600">Bienvenido a Vendora</div><div class="big" style="font-size:clamp(1.6em,4vw,2.2em)">${esc(D.cfg.negocio)} está listo</div><div style="color:#E3F3EC">Haz estos 3 pasos y aquí verás cómo va tu negocio.</div></div></div>
- <div class="grid"><div class="card"><div class="h" style="font-size:2em;font-weight:700;color:var(--acc)">1</div><h3 style="margin:.3em 0">Agrega tus productos</h3><p class="mut">Con unidades, precio y lo que te costaron.</p><a class="btn" href="#inventario">Ir a Inventario</a></div>
- <div class="card"><div class="h" style="font-size:2em;font-weight:700;color:var(--acc)">2</div><h3 style="margin:.3em 0">Pon tus gastos fijos</h3><p class="mut">Arriendo, nómina, servicios. Así sabes si ganas o pierdes.</p><a class="btn" href="#config">Ir a Configuración</a></div>
- <div class="card"><div class="h" style="font-size:2em;font-weight:700;color:var(--acc)">3</div><h3 style="margin:.3em 0">Registra tu primera venta</h3><p class="mut">El cliente queda guardado y el inventario se descuenta solo.</p><a class="btn" href="#venta">Registrar venta</a></div></div>
+ <div class="grid"><div class="card"><div class="h" style="font-size:2em;font-weight:700;color:var(--accT)">1</div><h3 style="margin:.3em 0">Agrega tus productos</h3><p class="mut">Con unidades, precio y lo que te costaron.</p><a class="btn" href="#inventario">Ir a Inventario</a></div>
+ <div class="card"><div class="h" style="font-size:2em;font-weight:700;color:var(--accT)">2</div><h3 style="margin:.3em 0">Pon tus gastos fijos</h3><p class="mut">Arriendo, nómina, servicios. Así sabes si ganas o pierdes.</p><a class="btn" href="#config">Ir a Configuración</a></div>
+ <div class="card"><div class="h" style="font-size:2em;font-weight:700;color:var(--accT)">3</div><h3 style="margin:.3em 0">Registra tu primera venta</h3><p class="mut">El cliente queda guardado y el inventario se descuenta solo.</p><a class="btn" href="#venta">Registrar venta</a></div></div>
  <div class="card"><h2 style="margin:0 0 .4em;font-size:1.1em">Próximas fechas para vender más</h2>${calHTML()}</div>`;
  const t=new Date(),y=t.getFullYear(),m=t.getMonth(),day=t.getDate(),dim=new Date(y,m+1,0).getDate();
  const cur=monthData(y,m);
