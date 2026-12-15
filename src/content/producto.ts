@@ -132,7 +132,14 @@ export const producto = {
     titulo: "Paga menos de lo que te devuelve",
     planes: [
       {
-        nombre: "Empieza",
+        nombre: "Prueba gratis",
+        precio: 0,
+        texto: "30 días con acompañamiento para conocer Vendora",
+        incluye: ["Todas las funciones del plan Básico", "Te visitamos y cargamos tus datos", "Sin tarjeta y sin compromiso"],
+        destacado: "",
+      },
+      {
+        nombre: "Básico",
         precio: 149000,
         texto: "Para ordenar tu negocio desde el primer mes",
         incluye: ["Ventas, inventario y cuentas", "Clientes agrupados solos", "Mensajes de WhatsApp listos", "Hasta 500 clientes"],
@@ -142,7 +149,7 @@ export const producto = {
         nombre: "Crece",
         precio: 199000,
         texto: "Para vender también en línea y enviar",
-        incluye: ["Todo lo de Empieza", "MercadoLibre y Shopify con un inventario", "Envíos con varias transportadoras", "Hasta 3.000 clientes"],
+        incluye: ["Todo lo de Básico", "MercadoLibre y Shopify con un inventario", "Envíos con varias transportadoras", "Hasta 3.000 clientes"],
         destacado: "El más escogido",
       },
       {
@@ -153,6 +160,7 @@ export const producto = {
         destacado: "",
       },
     ],
+    pago: "Coordinamos el pago por WhatsApp: Nequi, Bre-B o transferencia.",
     nota:
       "Las guías de envío se pagan por pedido. Los mensajes masivos por la API oficial de WhatsApp se cobran al costo, sin recargo. Precios en pesos colombianos, IVA no incluido.",
   },
@@ -185,6 +193,13 @@ export const producto = {
         respuesta: "Sí, sin permanencia. Y te llevas tu información en Excel.",
       },
     ],
+  },
+
+  // WhatsApp de Vendora: aquí llegan los pedidos de planes y de la prueba gratis.
+  whatsapp: {
+    numero: "+57 300 420 8511",
+    enlace: "573004208511",
+    mensajePrueba: "Hola, quiero probar Vendora 30 días gratis",
   },
 
   cierre: {
