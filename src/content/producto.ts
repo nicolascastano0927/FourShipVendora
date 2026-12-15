@@ -12,7 +12,7 @@ export const producto = {
     texto:
       "Vendora junta todo tu negocio en un solo lugar: registras tus ventas en 3 pasos y se actualizan solos el inventario, tus clientes y tus cuentas. Le escribe por WhatsApp a quien dejó de comprar, vende en MercadoLibre y Shopify con un solo inventario y envía tus pedidos a domicilio.",
     botonPrincipal: "Probar 30 días con acompañamiento",
-    botonSecundario: "Ver cómo funciona",
+    botonSecundario: "Ver la app",
     confianza: "Sin contratos de permanencia · Te lo instalamos en tu negocio · Soporte por WhatsApp",
     // Tarjeta de ejemplo (tienda ficticia).
     tarjeta: {
