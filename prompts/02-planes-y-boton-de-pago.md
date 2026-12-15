@@ -5,7 +5,7 @@
 **I · Instrucciones:**
 1. En `src/content/producto.ts`, en la sección de precios, cambia el nombre del plan "Empieza" por "Básico" (mismo precio y beneficios).
 2. Agrega un plan nuevo al principio llamado "Prueba gratis": $0 por 30 días con acompañamiento, con 3 o 4 beneficios cortos (por ejemplo: "Todas las funciones del plan Básico", "Te visitamos y cargamos tus datos", "Sin tarjeta y sin compromiso"). Quedan 4 planes: Prueba gratis, Básico, Crece y Pro. "Crece" sigue siendo "El más escogido".
-3. Guarda el número de WhatsApp de Vendora en `src/content/producto.ts`: 300 420 8511 (en el enlace va como 573004208511).
+3. Guarda el número de WhatsApp de Vendora en `src/content/producto.ts`: +57 300 420 8511 (en el enlace va como 573004208511).
 4. Cambia el botón de cada plan en `src/components/Precios.tsx`:
    - El texto dice "Elegir [plan]" (por ejemplo "Elegir Básico"). En la prueba dice "Probar gratis 30 días".
    - Al tocarlo se abre WhatsApp (enlace wa.me, en una pestaña nueva) con el mensaje ya escrito: "Hola, quiero el plan [plan] de Vendora ([precio]/mes, pago [mensual o anual])". Si el visitante escogió "Anual", el mensaje dice el precio anual.
@@ -26,5 +26,5 @@
 **E · Estructura y cómo sabremos que quedó:**
 - En mi link, la sección de precios muestra 4 planes: Prueba gratis, Básico, Crece y Pro.
 - Ningún botón dice "Empezar con Empieza".
-- Al tocar "Elegir Crece" con "Anual" activado, se abre WhatsApp al 300 420 8511 con el mensaje del plan Crece y el precio anual.
+- Al tocar "Elegir Crece" con "Anual" activado, se abre WhatsApp al +57 300 420 8511 con el mensaje del plan Crece y el precio anual.
 - Al terminar: verifica con npm run build, haz commit con un mensaje corto en español y git push. Explícame en 2 líneas qué cambió.
