@@ -482,27 +482,36 @@ const addCliForm=()=>`<form id="cliForm" class="col" style="gap:.6em;margin-top:
 
 // ---------- proveedor de cada producto y pedido por WhatsApp ----------
 const provTel=p=>p&&p.prov&&telWa(p.prov.tel).length>=10;
+const MAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const provMail=p=>p&&p.prov&&MAIL_RE.test(String(p.prov.mail||'').trim());
+const provOk=p=>provTel(p)||provMail(p);
 const pedQ=p=>Math.max(1,+(p.prov&&p.prov.q)||Math.max(1,(+p.m||0)*2-Math.max(0,+p.s||0)));
 function msgPedido(ps){const pv=ps[0].prov||{},yo=D.cfg.dueno?D.cfg.dueno+' de ':'';
  return `Hola${pv.n?' '+pv.n:''}, te escribe ${yo}${D.cfg.negocio||'mi negocio'}. Quiero hacer un pedido:\n${ps.map(p=>`• ${pedQ(p)} unidades de ${p.n}${p.var?' ('+p.var+')':''}`).join('\n')}\n¿Me confirmas si lo tienes disponible, el precio y cuándo me llega? Gracias.`}
 const linkPedido=ps=>'https://wa.me/'+telWa(ps[0].prov.tel)+'?text='+encodeURIComponent(msgPedido(ps));
+const mailPedido=ps=>'mailto:'+encodeURIComponent(String(ps[0].prov.mail).trim()).replace('%40','@')+'?subject='+encodeURIComponent('Pedido de '+(D.cfg.negocio||'mi negocio'))+'&body='+encodeURIComponent(msgPedido(ps));
+const MAIL_IC='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:.35em"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
 const WA_IC='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:.35em"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>';
 const btnPedir=(ps,txt,cls='btn sm')=>`<a class="${cls}" href="${esc(linkPedido(ps))}" target="_blank" rel="noopener" data-act="pedido" data-id="${ps.map(p=>p.id).join(',')}">${WA_IC}${esc(txt)}</a>`;
+const btnMail=(ps,txt,cls='btn sm')=>`<a class="${cls}" href="${esc(mailPedido(ps))}" data-act="pedido" data-id="${ps.map(p=>p.id).join(',')}">${MAIL_IC}${esc(txt)}</a>`;
+// Botones para pedir según lo que tenga el proveedor: WhatsApp, correo o los dos
+const btnsPedido=(ps,todo)=>{const t=provTel(ps[0]),m=provMail(ps[0]);return `<div class="row" style="gap:.4em;flex:none">${t?btnPedir(ps,todo?'Pedir todo por WhatsApp':'Pedir por WhatsApp'):''}${m?btnMail(ps,todo?'Pedir todo por correo':'Pedir por correo',t?'btn2 sm':'btn sm'):''}</div>`};
 function pedidosCard(){const need=D.productos.filter(p=>p.s<=p.m);if(!need.length)return'';
- const grupos={};need.filter(provTel).forEach(p=>{const k=telWa(p.prov.tel);(grupos[k]=grupos[k]||[]).push(p)});
- const sin=need.filter(p=>!provTel(p));
- return `<div class="card col" style="gap:.6em;border-color:#E8833A"><div><h2 style="margin:0;font-size:1.1em">Pedir al proveedor</h2><div class="note">Estos productos llegaron a su mínimo o se agotaron. El mensaje ya está escrito con la cantidad que pides siempre: solo tocas el botón y lo envías por WhatsApp.</div></div>
- ${Object.values(grupos).map(ps=>`<div class="gl" style="align-items:flex-start"><div style="flex:1 1 260px"><strong>${esc(ps[0].prov.n||'Proveedor')}</strong> <span class="note">${esc(ps[0].prov.tel)}</span>
+ const grupos={};need.filter(provOk).forEach(p=>{const k=(p.prov.n||'').trim().toLowerCase()||telWa(p.prov.tel)||String(p.prov.mail).trim().toLowerCase();(grupos[k]=grupos[k]||[]).push(p)});
+ const sin=need.filter(p=>!provOk(p));
+ return `<div class="card col" style="gap:.6em;border-color:#E8833A"><div><h2 style="margin:0;font-size:1.1em">Pedir al proveedor</h2><div class="note">Estos productos llegaron a su mínimo o se agotaron. El mensaje ya está escrito con la cantidad que pides siempre: solo tocas el botón y lo envías por WhatsApp o por correo, según cómo le escribas a cada proveedor.</div></div>
+ ${Object.values(grupos).map(ps=>`<div class="gl" style="align-items:flex-start"><div style="flex:1 1 260px"><strong>${esc(ps[0].prov.n||'Proveedor')}</strong> <span class="note">${[provTel(ps[0])?esc(ps[0].prov.tel):'',provMail(ps[0])?esc(ps[0].prov.mail):''].filter(Boolean).join(' · ')}</span>
   <div class="col" style="gap:.25em;margin-top:.3em">${ps.map(p=>{const st=stOf(p);return `<div class="row" style="gap:.4em"><span>${pedQ(p)} × ${esc(p.n)}${p.var?' '+esc(p.var):''}</span><span class="chip ${st[1]}">${st[0]}</span>${p.ped?`<span class="note">Pedido el ${fdate(p.ped)}</span>`:''}</div>`}).join('')}</div>
   <details style="margin-top:.4em"><summary class="note" style="cursor:pointer">Ver el mensaje</summary><div class="note" style="white-space:pre-line;background:var(--g);color:var(--gI);border-radius:10px;padding:.6em .8em;margin-top:.3em">${esc(msgPedido(ps))}</div></details></div>
-  ${btnPedir(ps,ps.length>1?'Pedir todo por WhatsApp':'Pedir por WhatsApp')}</div>`).join('')}
- ${sin.length?`<div class="gl"><div style="flex:1 1 260px"><strong>Sin celular del proveedor</strong><div class="note">${sin.map(p=>esc(p.n)+(p.var?' '+esc(p.var):'')).join(', ')}</div><div class="note">Agrega el proveedor en "Editar" para dejar el pedido listo.</div></div><button class="btn2 sm" data-act="pEdit" data-id="${sin[0].id}">Agregar proveedor</button></div>`:''}</div>`}
+  ${btnsPedido(ps,ps.length>1)}</div>`).join('')}
+ ${sin.length?`<div class="gl"><div style="flex:1 1 260px"><strong>Sin contacto del proveedor</strong><div class="note">${sin.map(p=>esc(p.n)+(p.var?' '+esc(p.var):'')).join(', ')}</div><div class="note">Agrega su celular o su correo en "Editar" para dejar el pedido listo.</div></div><button class="btn2 sm" data-act="pEdit" data-id="${sin[0].id}">Agregar proveedor</button></div>`:''}</div>`}
 const provForm=ep=>{const nombres=[...new Set(D.productos.map(p=>p.prov&&p.prov.n).filter(Boolean))];
  return `<div class="col" style="gap:.5em;border-top:1px solid var(--line);padding-top:.8em"><strong>Proveedor para pedir más</strong><div class="note">Cuando este producto llegue a su mínimo, Vendora te deja listo el mensaje de pedido por WhatsApp.</div>
  <div class="fgrid"><label><span class="note">Nombre del proveedor</span><input class="in" name="provN" id="provN" list="provList" autocomplete="off" value="${esc(ep?.prov?.n)}" placeholder="Ej: Confecciones del Valle"><datalist id="provList">${nombres.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label>
  <label><span class="note">Celular o WhatsApp del proveedor</span><input class="in" name="provTel" id="provTel" type="tel" inputmode="tel" autocomplete="off" value="${esc(ep?.prov?.tel)}" placeholder="Ej: 300 123 4567"></label>
+ <label><span class="note">Correo del proveedor</span><input class="in" name="provMail" id="provMail" type="email" inputmode="email" autocomplete="off" value="${esc(ep?.prov?.mail)}" placeholder="Ej: pedidos@proveedor.com"></label>
  <label><span class="note">Cantidad que le pides siempre</span><input class="in" name="provQ" type="number" min="1" step="1" value="${ep?.prov?.q||''}" placeholder="Ej: 12"></label></div></div>`};
-document.addEventListener('input',e=>{if(e.target.id!=='provN')return;const n=e.target.value.trim().toLowerCase(),t=$('#provTel');if(!n||!t||t.value)return;const k=D.productos.find(p=>p.prov&&p.prov.tel&&(p.prov.n||'').toLowerCase()===n);if(k)t.value=k.prov.tel});
+document.addEventListener('input',e=>{if(e.target.id!=='provN')return;const n=e.target.value.trim().toLowerCase(),t=$('#provTel'),m=$('#provMail');if(!n)return;const k=D.productos.find(p=>p.prov&&(p.prov.tel||p.prov.mail)&&(p.prov.n||'').toLowerCase()===n);if(!k)return;if(t&&!t.value&&k.prov.tel)t.value=k.prov.tel;if(m&&!m.value&&k.prov.mail)m.value=k.prov.mail});
 function vInventario(){
  const all=D.productos,low=all.filter(p=>p.s>0&&p.s<=p.m).length,out=all.filter(p=>p.s<=0).length;
  const units=all.reduce((a,p)=>a+Math.max(0,p.s),0),val=all.reduce((a,p)=>a+Math.max(0,p.s)*p.k,0),sale=all.reduce((a,p)=>a+Math.max(0,p.s)*p.p,0);
@@ -1231,7 +1240,7 @@ document.addEventListener('click',e=>{
  case 'seg':UI.seg=v;render();break;
  case 'cliForm':$('#cliFormBox').hidden=false;$('#cliFormBox input')?.focus();break;
  case 'cliDel':if(UI.confirmDel!==+id){UI.confirmDel=+id;render();break}D.clientes=D.clientes.filter(c=>c.id!==+id);UI.sel=null;UI.confirmDel=null;commit('Cliente borrado');break;
- case 'pedido':{const ids=String(id).split(',').map(Number);D.productos.forEach(p=>{if(ids.includes(p.id))p.ped=new Date().toISOString()});save();toast('Se abrió WhatsApp con tu pedido');setTimeout(render,300);break}
+ case 'pedido':{const ids=String(id).split(',').map(Number);D.productos.forEach(p=>{if(ids.includes(p.id))p.ped=new Date().toISOString()});save();toast(String(t.getAttribute('href')).startsWith('mailto:')?'Se abrió tu correo con el pedido':'Se abrió WhatsApp con tu pedido');setTimeout(render,300);break}
  case 'sent':D.mensajes.push({id:nid(),fecha:new Date().toISOString(),cli:+id});save();setTimeout(render,300);break;
  case 'plant':UI.plant=v;render();break;
  case 'cat':UI.cat=v;render();break;
@@ -1308,7 +1317,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=ne
  else if(f.id==='compForm'){mk(UI.mp).comp.push({id:nid(),n:String(fd.get('n')).trim(),p:Math.max(0,+fd.get('p')||0),nota:String(fd.get('nota')||'').trim(),fecha:new Date().toISOString()});commit('Precio de la competencia guardado')}
  else if(f.id==='cliForm'){const n=String(fd.get('n')).trim();if(!n)return;D.clientes.push({id:nid(),n,tel:String(fd.get('tel')||'').trim(),gusta:String(fd.get('gusta')||'').trim(),aut:!!fd.get('aut'),creado:new Date().toISOString()});commit('Cliente guardado')}
  else if(f.id==='pForm'){const o={n:String(fd.get('n')).trim(),cat:String(fd.get('cat')||'').trim()||'General',var:String(fd.get('var')||'').trim(),s:Math.max(0,parseInt(fd.get('s'),10)||0),m:Math.max(0,parseInt(fd.get('m'),10)||0),p:Math.max(0,+fd.get('p')||0),k:Math.max(0,+fd.get('k')||0)};
-  {const pn=String(fd.get('provN')||'').trim(),pt=String(fd.get('provTel')||'').trim(),pq=Math.max(0,parseInt(fd.get('provQ'),10)||0);if(pt&&telWa(pt).length<10){toast('Revisa el celular del proveedor: deben ser 10 números');return}o.prov=(pn||pt||pq)?{n:pn,tel:pt,q:pq}:null}
+  {const pn=String(fd.get('provN')||'').trim(),pt=String(fd.get('provTel')||'').trim(),pm=String(fd.get('provMail')||'').trim(),pq=Math.max(0,parseInt(fd.get('provQ'),10)||0);if(pt&&telWa(pt).length<10){toast('Revisa el celular del proveedor: deben ser 10 números');return}if(pm&&!MAIL_RE.test(pm)){toast('Revisa el correo del proveedor, por ejemplo pedidos@proveedor.com');return}o.prov=(pn||pt||pm||pq)?{n:pn,tel:pt,mail:pm,q:pq}:null}
   if(UI.editP==='new'){const p={id:nid(),...o};D.productos.push(p);addMov(p,p.s,'Producto nuevo');mk(p.id).hist.push({fecha:new Date().toISOString(),k:p.k,p:p.p})}else{const p=D.productos.find(p=>p.id===UI.editP);const d=o.s-p.s;const ch=p.k!==o.k||p.p!==o.p;Object.assign(p,o);if(d)addMov(p,d,'Edición');if(ch)mk(p.id).hist.push({fecha:new Date().toISOString(),k:p.k,p:p.p})}
   UI.editP=null;commit('Producto guardado')}
  else if(f.id==='envForm'){D.envios.push({id:nid(),fecha:new Date().toISOString(),cli:String(fd.get('cli')||'').trim(),dir:String(fd.get('dir')).trim(),t:fd.get('t'),guia:String(fd.get('guia')||'').trim(),costo:+fd.get('costo')||0,st:0});commit('Envío guardado')}
@@ -1321,7 +1330,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=ne
   items.forEach(i=>{if(!i.pid)return;const p=D.productos.find(p=>p.id===i.pid);if(p){p.s=Math.max(0,p.s-i.q);addMov(p,-i.q,'Venta')}});
   D.ventas.push({id:nid(),fecha:new Date().toISOString(),cli:cli?cli.id:null,items,total,costo,pago:UI.pay,canal:UI.canal});
   const lows=items.map(i=>i.pid&&D.productos.find(p=>p.id===i.pid)).filter(p=>p&&p.s<=p.m);
-  UI.ventaOk=`${cli?esc(cli.n)+' compró':'Se vendieron'} ${fmt(total)} con ${UI.pay.toLowerCase()}. El inventario se descontó${cli?' y el cliente quedó guardado':''}.${lows.length?' Ojo: '+lows.map(p=>esc(p.n)).join(', ')+' está por agotarse.':''}${lows.filter(provTel).length?'<div class="row" style="margin-top:.6em">'+lows.filter(provTel).map(p=>btnPedir([p],'Pedir '+p.n+' a '+(p.prov.n||'tu proveedor'))).join('')+'</div>':''}`;
+  UI.ventaOk=`${cli?esc(cli.n)+' compró':'Se vendieron'} ${fmt(total)} con ${UI.pay.toLowerCase()}. El inventario se descontó${cli?' y el cliente quedó guardado':''}.${lows.length?' Ojo: '+lows.map(p=>esc(p.n)).join(', ')+' está por agotarse.':''}${lows.filter(provOk).length?'<div class="row" style="margin-top:.6em">'+lows.filter(provOk).map(p=>provTel(p)?btnPedir([p],'Pedir '+p.n+' a '+(p.prov.n||'tu proveedor')):btnMail([p],'Pedir '+p.n+' a '+(p.prov.n||'tu proveedor')+' por correo')).join('')+'</div>':''}`;
   UI.cart=[];UI.cli=null;UI.cq='';UI.vName=UI.vTel=UI.vGusta='';UI.vAut=true;commit();window.scrollTo(0,0)}
 });
 
