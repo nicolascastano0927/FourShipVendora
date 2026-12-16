@@ -279,8 +279,8 @@ export const resultadosMensajes = [
 // ---------- Ventas en línea ----------
 export const canalesEnLinea = [
   { nombre: "Tienda física", texto: "Ventas registradas en Vendora", estado: "Activa" },
-  { nombre: "MercadoLibre", texto: "48 publicaciones · reputación verde", estado: "Conectado" },
-  { nombre: "Shopify", texto: "Tienda en línea · 52 productos", estado: "Conectado" },
+  { nombre: "MercadoLibre", texto: "48 publicaciones · reputación verde", estado: "Próximamente" },
+  { nombre: "Shopify", texto: "Tienda en línea · 52 productos", estado: "Próximamente" },
   { nombre: "Catálogo de WhatsApp e Instagram", texto: "Enlace de compra en cada mensaje", estado: "Activo" },
 ];
 
