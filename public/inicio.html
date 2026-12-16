@@ -197,7 +197,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <a href="#precios">Precios</a>
   <a href="/login" class="m-only">Iniciar sesión</a>
  </nav>
- <div class="right"><a class="in-link" href="/login">Iniciar sesión</a><a class="btn" href="/app">Probar gratis</a><button class="hamb" type="button" aria-expanded="false" aria-controls="top">Menú</button></div>
+ <div class="right"><a class="in-link" href="/login">Iniciar sesión</a><a class="btn" href="/app?prueba=1">Probar gratis</a><button class="hamb" type="button" aria-expanded="false" aria-controls="top">Menú</button></div>
 </div>
 </header>
 
@@ -239,7 +239,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
  <h2 class="h2">Tiendas de ropa, ferreterías, minimercados, droguerías y más</h2>
  <p class="lead-p">Vendora se adapta a lo que vendes: tus categorías, tus gastos, tus empleados y tus canales.</p>
  <div class="chips" id="nichos"></div>
- <div style="margin-top:2em;display:flex;gap:.8em;flex-wrap:wrap"><a class="btn" href="/app" style="background:#fff;color:#12352B">Probar con mi negocio</a></div>
+ <div style="margin-top:2em;display:flex;gap:.8em;flex-wrap:wrap"><a class="btn" href="/app?prueba=1" style="background:#fff;color:#12352B">Probar con mi negocio</a></div>
 </div></div></section>
 
 <section id="precios" style="padding-top:0"><div class="wrap" style="text-align:center">
@@ -255,13 +255,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <section style="padding-top:0"><div class="wrap"><div class="band rv" style="text-align:center">
  <h2 class="h2" style="margin:0 auto">Ordena tu negocio hoy</h2><p class="lead-p" style="margin:1em auto 0">Pruébalo gratis con datos de ejemplo o con los tuyos.</p>
- <div style="margin-top:1.8em;display:flex;gap:.8em;justify-content:center;flex-wrap:wrap"><a class="btn" href="/app" style="background:#fff;color:#12352B">Empezar gratis</a><a class="btn2" href="/login" style="border-color:#fff;color:#fff">Iniciar sesión</a></div>
+ <div style="margin-top:1.8em;display:flex;gap:.8em;justify-content:center;flex-wrap:wrap"><a class="btn" href="/app?prueba=1" style="background:#fff;color:#12352B">Empezar gratis</a><a class="btn2" href="/login" style="border-color:#fff;color:#fff">Iniciar sesión</a></div>
 </div></div></section>
 </main>
 
 <footer><div class="wrap cols">
  <div><a class="brand" href="/" style="font-size:1.1em"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</a><p style="margin:.6em 0 0;max-width:24em">Todo tu negocio en un solo lugar. Hecho en Colombia.</p></div>
- <div style="display:flex;flex-direction:column;gap:.4em"><strong style="color:var(--ink)">Producto</strong><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="/app">Abrir la app</a></div>
+ <div style="display:flex;flex-direction:column;gap:.4em"><strong style="color:var(--ink)">Producto</strong><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="/app?prueba=1">Abrir la app</a></div>
  <div style="display:flex;flex-direction:column;gap:.4em"><strong style="color:var(--ink)">Cuenta</strong><a href="/login">Iniciar sesión</a><a href="/app#planes">Planes y pago</a></div>
  <div style="display:flex;flex-direction:column;gap:.4em"><strong style="color:var(--ink)">Ayuda</strong><a href="#preguntas">Preguntas frecuentes</a><a href="#como">Cómo funciona</a></div>
 </div></footer>
@@ -292,7 +292,7 @@ const IC={whatsapp:['linear-gradient(160deg,#5FFC7B,#25C24A)','<path fill="none"
  gcal:['#1A73E8','<rect fill="#fff" x="4" y="5" width="16" height="15" rx="2.5"/><path fill="#1A73E8" d="M4 7.5a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 7.5V9H4z"/><text x="12" y="16.8" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="7" fill="#1A73E8">31</text>','Google Calendar','https://calendar.google.com/'],
  nequi:['#200020','<text x="12" y="12" dy=".36em" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="14" fill="#DA0081">N</text>','Nequi','https://www.nequi.com.co/'],
  pse:['#0E4A8A','<text x="12" y="12" dy=".36em" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="7.5" fill="#fff">PSE</text>','PSE','https://www.pse.com.co/'],
- excel:['#1D6F42','<rect fill="none" stroke="#fff" stroke-width="1.8" x="4" y="4" width="16" height="16" rx="2.5"/><path fill="none" stroke="#fff" stroke-width="1.8" d="M8.5 8.5l7 7M15.5 8.5l-7 7"/>','Excel','/app#importar'],
+ excel:['#1D6F42','<rect fill="none" stroke="#fff" stroke-width="1.8" x="4" y="4" width="16" height="16" rx="2.5"/><path fill="none" stroke="#fff" stroke-width="1.8" d="M8.5 8.5l7 7M15.5 8.5l-7 7"/>','Excel','/app?prueba=1#importar'],
  alegra:['#00B19D','<text x="12" y="12" dy=".36em" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="14" fill="#fff">a</text>','Alegra','https://www.alegra.com/colombia/'],
  wompi:['#1B1B1B','<text x="12" y="12" dy=".36em" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="12" fill="#B0F2AE">W</text>','Wompi','https://wompi.com/es/co/']};
 const ic=(k,s=56)=>`<span class="ic" style="width:${s}px;height:${s}px;background:${IC[k][0]}" aria-hidden="true"><svg viewBox="0 0 24 24" width="${s*.62}" height="${s*.62}">${IC[k][1]}</svg></span>`;
@@ -304,16 +304,16 @@ const FAQ=[['¿Necesito tarjeta para probar?','No. Entras gratis, pruebas con da
 const $=s=>document.querySelector(s);
 const COL=['#2FB383','#3B82F6','#A855F7','#25C24A','#F59E0B','#14B8A6','#EC4899','#1D9F5F','#F97316','#6366F1','#1A73E8','#EAB308'];
 const mini=i=>'<span class="mini" aria-hidden="true">'+Array.from({length:9},(_,j)=>`<i style="--h:${30+((i*37+j*53)%70)}%;--j:${j}"></i>`).join('')+'</span>';
-$('#feats').innerHTML=FEATS.map((f,i)=>`<a class="feat rv" style="--i:${i%3};--c:${COL[i%COL.length]}" href="/app#${f[3]}"><span class="fi">${fi(f[0])}</span><h3>${f[1]}</h3><p>${f[2]}</p>${mini(i)}<span class="go">Ver cómo funciona →</span></a>`).join('');
+$('#feats').innerHTML=FEATS.map((f,i)=>`<a class="feat rv" style="--i:${i%3};--c:${COL[i%COL.length]}" href="/app?prueba=1#${f[3]}"><span class="fi">${fi(f[0])}</span><h3>${f[1]}</h3><p>${f[2]}</p>${mini(i)}<span class="go">Ver cómo funciona →</span></a>`).join('');
 document.querySelectorAll('.feat').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 $('#apps').innerHTML=Object.entries(IC).map(([k,v],i)=>`<a class="rv" style="--i:${i}" href="${v[3]}"${ext(v[3])}>${ic(k)}${v[2]}</a>`).join('');
 $('#plans').innerHTML=PLANES.map((p,i)=>`<div class="plan rv${p[4]?' rec':''}" style="--i:${i}">${p[4]?'<span class="tagp">El más escogido</span>':''}<h3 style="font-size:1.4em">${p[0]}</h3><div style="color:var(--mut)">${p[2]}</div><div><span class="price">${fmt(p[1])}</span> <span style="color:var(--mut)">/ mes</span></div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="${p[4]?'btn':'btn2'}" href="/app#planes">Escoger ${p[0]}</a></div>`).join('');
 $('#nichos').innerHTML=NICHOS.map((n,i)=>`<span style="--i:${i}">${n}</span>`).join('');
 $('#faq').innerHTML=FAQ.map((q,i)=>`<details class="rv" style="--i:${i%3}"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 $('#bars').innerHTML=[34,48,40,62,55,70,58,76,68,84,79,92].map((h,i)=>`<i class="${i===11?'t':''}" style="height:${h}%;--i:${i}"></i>`).join('');
-$('#pProducto').innerHTML=FEATS.slice(0,8).map(f=>`<a href="/app#${f[3]}"><span class="fi" style="width:36px;height:36px;border-radius:10px">${fi(f[0])}</span><span><strong>${f[1]}</strong><small>${f[2].split('.')[0]}.</small></span></a>`).join('');
+$('#pProducto').innerHTML=FEATS.slice(0,8).map(f=>`<a href="/app?prueba=1#${f[3]}"><span class="fi" style="width:36px;height:36px;border-radius:10px">${fi(f[0])}</span><span><strong>${f[1]}</strong><small>${f[2].split('.')[0]}.</small></span></a>`).join('');
 $('#pSoluciones').innerHTML=NICHOS.slice(0,6).map(n=>`<a href="#soluciones"><span><strong>${n}</strong><small>Vendora adaptado a tu negocio</small></span></a>`).join('');
-$('#pInteg').innerHTML=['whatsapp','instagram','gcal','meli','shopify','excel'].map(k=>`<a href="${IC[k][3]}"${ext(IC[k][3])}>${ic(k,36)}<span><strong>${IC[k][2]}</strong></span></a>`).join('')+'<a href="/app#conexiones"><span><strong>Ver todas las conexiones →</strong></span></a>';
+$('#pInteg').innerHTML=['whatsapp','instagram','gcal','meli','shopify','excel'].map(k=>`<a href="${IC[k][3]}"${ext(IC[k][3])}>${ic(k,36)}<span><strong>${IC[k][2]}</strong></span></a>`).join('')+'<a href="/app?prueba=1#conexiones"><span><strong>Ver todas las conexiones →</strong></span></a>';
 // título palabra por palabra
 const h1=$('#h1');h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ');
 // aparecer al bajar
