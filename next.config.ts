@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/vendora.html", destination: "/app", permanent: false },
       { source: "/inicio.html", destination: "/", permanent: false },
+      { source: "/entrar.html", destination: "/entrar", permanent: false },
     ];
   },
   async rewrites() {
@@ -26,6 +27,7 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/", destination: "/inicio.html" },
         { source: "/app", destination: "/vendora.html" },
+        { source: "/entrar", destination: "/entrar.html" },
       ],
       afterFiles: [],
       fallback: [],
