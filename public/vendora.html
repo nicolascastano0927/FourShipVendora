@@ -124,7 +124,7 @@ textarea.in{min-height:7em;resize:vertical}
 <body>
 <header class="top">
 <div class="brand"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</div>
-<a class="easyb" href="#planes" style="text-decoration:none;display:inline-flex;align-items:center">Planes y pago</a><button class="easyb" id="easy" aria-pressed="false">Letra grande: no</button>
+<a class="easyb" href="#planes" style="text-decoration:none;display:inline-flex;align-items:center">Planes y pago</a><button class="easyb" id="easy" aria-pressed="false">Letra grande: no</button><span id="quien" hidden style="color:#DCEBE4;font-size:.9em;font-weight:600"></span><a class="easyb" id="salir" href="/logout" hidden style="text-decoration:none;display:inline-flex;align-items:center">Cerrar sesión</a>
 </header>
 
 <div class="app">
@@ -966,6 +966,14 @@ const setEasy=()=>{document.body.classList.toggle('easy',easy.v);$('#easy').text
 $('#easy').addEventListener('click',()=>{easy.v=!easy.v;store.set('vendora.easy',easy.v);setEasy()});
 setEasy();route();prefillSetup();addEventListener('hashchange',route);
 }
+</script>
+<script>
+// Cuentas (WorkOS): muestra quién inició sesión y el botón para cerrar sesión.
+fetch('/api/yo',{redirect:'manual',cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+ if(!d||!d.usuario)return;
+ const q=document.getElementById('quien');q.textContent='Hola, '+(d.usuario.nombre||d.usuario.correo);q.hidden=false;
+ document.getElementById('salir').hidden=false;
+}).catch(()=>{});
 </script>
 </body>
 </html>
