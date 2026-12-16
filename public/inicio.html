@@ -160,6 +160,44 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .pf-pasos li.on{color:var(--ink)}.pf-pasos li.on i{background:#1E7A5F;border-color:#1E7A5F;color:#fff}
 .plan.mira{border-color:rgba(95,211,168,.7)}
 @media(prefers-reduced-motion:reduce){.pf-carro,.pf-marca.cambia{animation:none}}
+.faq-top{display:flex;flex-direction:column;gap:.8em;margin-bottom:.4em}
+.faq-bus{display:flex;align-items:center;gap:.6em;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.2em 1em;transition:border-color .2s,box-shadow .2s}
+.faq-bus:focus-within{border-color:#2C9C78;box-shadow:0 0 0 4px rgba(30,122,95,.18)}
+.faq-bus input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;padding:.75em 0;outline:none;min-width:0}
+.faq-temas{display:flex;gap:.4em;flex-wrap:wrap}
+.faq-temas button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:.4em 1em;font:inherit;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.faq-temas button:hover{border-color:#2C9C78;transform:translateY(-1px)}
+.faq-temas button[aria-selected=true]{background:#1E7A5F;border-color:#1E7A5F;color:#fff}
+.faq-l{display:flex;flex-direction:column;gap:.7em}
+.faq-it{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s;animation:faqIn .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+@keyframes faqIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.faq-it:hover{border-color:rgba(95,211,168,.5);transform:translateX(3px)}
+.faq-it.open{border-color:#2C9C78;box-shadow:0 14px 34px -18px rgba(30,122,95,.7)}
+.faq-q{width:100%;display:flex;align-items:center;gap:.8em;background:transparent;border:0;color:var(--ink);font:inherit;font-weight:700;text-align:left;padding:1.05em 1.3em;cursor:pointer}
+.faq-ic{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:10px;background:rgba(30,122,95,.18);flex:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.faq-it:hover .faq-ic,.faq-it.open .faq-ic{transform:scale(1.12) rotate(-6deg)}
+.faq-tx{flex:1}
+.faq-mas{position:relative;width:16px;height:16px;flex:none}
+.faq-mas::before,.faq-mas::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;border-radius:2px;background:var(--accT,#5FD3A8);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.faq-mas::after{transform:rotate(90deg)}
+.faq-it.open .faq-mas::after{transform:rotate(0)}
+.faq-it.open .faq-mas::before{transform:rotate(180deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.7,.2,1)}
+.faq-a>div{overflow:hidden;padding:0 1.3em 0 4.2em;opacity:0;transition:opacity .25s,padding .35s}
+.faq-it.open .faq-a{grid-template-rows:1fr}
+.faq-it.open .faq-a>div{opacity:1;padding-bottom:1.1em}
+.faq-a p{color:var(--mut);margin:0}
+.faq-a mark,.faq-tx mark{background:rgba(95,211,168,.3);color:inherit;border-radius:3px;padding:0 .1em}
+.faq-ir{display:inline-block;margin-top:.7em;color:#5FD3A8;font-weight:700;text-decoration:none}
+.faq-ir:hover{text-decoration:underline}
+.faq-util{display:flex;align-items:center;gap:.5em;margin-top:.8em;font-size:.9em;color:var(--mut)}
+.faq-util button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:.25em .8em;font:inherit;cursor:pointer;transition:transform .2s,border-color .2s}
+.faq-util button:hover{transform:scale(1.06);border-color:#2C9C78}
+.faq-gracias{color:#5FD3A8;animation:faqIn .3s ease}
+.faq-vacio{text-align:center;color:var(--mut);padding:1em}
+.faq-vacio a{color:#5FD3A8}
+@media(max-width:520px){.faq-a>div{padding-left:1.3em}}
+@media(prefers-reduced-motion:reduce){.faq-it,.faq-a,.faq-a>div,.faq-ic,.faq-mas::before,.faq-mas::after{transition:none;animation:none}}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#12352B">
@@ -288,17 +326,32 @@ const fmt=n=>'$'+n.toLocaleString('es-CO');
   const paso=t=>{const k=Math.min(1,(t-t0)/500),e=1-Math.pow(1-k,3);pinta(de+(plata-de)*e);if(k<1)raf=requestAnimationFrame(paso)};raf=requestAnimationFrame(paso)};
  ['c-cli','c-tic','c-vue','c-hor'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();}
 
-const FAQ=[['¿Cómo pago?','Escoges tu plan, inicias sesión con Google y pagas con tarjeta de crédito o débito, PSE, Nequi o Bre-B. Puedes pagar mes a mes o el año completo con 2 meses gratis.'],
- ['¿Cuándo puedo entrar a la app?','Apenas se apruebe tu pago entras a Vendora y configuras tu negocio.'],
- ['¿Funciona en el celular?','Sí. Funciona en el navegador del celular, la tablet o el computador. No tienes que instalar nada.'],
- ['¿Puedo subir lo que ya tengo en Excel?','Sí. Vendora reconoce tus productos, clientes, ventas, gastos y empleados. También puedes sacar tus datos en Excel o PDF cuando quieras.']];
+// [pregunta, respuesta, tema, ícono, [texto del botón, link]]
+const FAQ=[['¿Cómo pago?','Escoges tu plan, inicias sesión con Google y pagas con tarjeta de crédito o débito, PSE, Nequi o Bre-B. Puedes pagar mes a mes o el año completo con 2 meses gratis.','pagos','💳',['Ver planes','#precios']],
+ ['¿Cuándo puedo entrar a la app?','Apenas se apruebe tu pago entras a Vendora y configuras tu negocio.','pagos','⏱️',['Escoger mi plan','#precios']],
+ ['¿Funciona en el celular?','Sí. Funciona en el navegador del celular, la tablet o el computador. Y si quieres, la instalas como app con su propio ícono, en Android, iPhone o PC.','app','📱'],
+ ['¿Puedo subir lo que ya tengo en Excel?','Sí. Vendora reconoce tus productos, clientes, ventas, gastos y empleados. También puedes sacar tus datos en Excel o PDF cuando quieras.','datos','📊',['Ver qué hace Vendora','#funciones']]];
+const FAQ_T=[['todas','Todas'],['pagos','Pagos'],['app','La app'],['datos','Mis datos']];
 const COL=['#2FB383','#3B82F6','#A855F7','#F59E0B','#EC4899','#1D9F5F'];
 $('#feats').innerHTML=FEATS.map((f,i)=>`<div class="feat rv" style="--i:${i%3};--c:${COL[i]}"><span class="fi">${fi(f[0])}</span><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
 $('#apps').innerHTML=IC.map((v,i)=>`<div class="rv" style="--i:${i}"><span class="ic" style="background:${v[0]}" aria-hidden="true"><svg viewBox="0 0 24 24" width="35" height="35">${v[1]}</svg></span>${v[2]}<small>${v[3]}</small></div>`).join('');
 $('#plans').innerHTML=PLANES.map((p,i)=>`<div class="plan rv${p[4]?' rec':''}" style="--i:${i}" data-i="${i}">${p[4]?'<span class="tagp">El más escogido</span>':''}<h3 style="font-size:1.35em">${p[0]}</h3><div class="note" style="font-size:1em">${p[2]}</div><div><span class="price">${fmt(p[1])}</span> <span class="note" style="font-size:1em">/ mes</span></div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="${p[4]?'btn':'btn2'}" href="/app#planes" data-plan="${p[0].toLowerCase()}">Escoger ${p[0]}</a></div>`).join('');
 {const pl=$('#plans'),pf=(i)=>{const p=PLANES[i];$('#pfPlan').textContent='Plan '+p[0];$('#pfPrecio').textContent=fmt(p[1]);const m=$('#pfMarca');if(m.textContent!==p[0]){m.classList.remove('cambia');void m.offsetWidth;m.textContent=p[0];m.classList.add('cambia')}pl.querySelectorAll('.plan').forEach(x=>x.classList.toggle('mira',+x.dataset.i===i))};
  const elige=e=>{const c=e.target.closest('.plan');if(c)pf(+c.dataset.i)};pl.addEventListener('mouseover',elige);pl.addEventListener('focusin',elige);pl.addEventListener('touchstart',elige,{passive:true});pf(PLANES.findIndex(p=>p[4]))}
-$('#faq').innerHTML=FAQ.map((q,i)=>`<details class="rv" style="--i:${i%3}"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+{const box=$('#faq');let tema='todas',q='';
+ const sinTilde=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const marca=(t,w)=>{if(!w)return esc(t);const n=sinTilde(t),k=n.indexOf(w);return k<0?esc(t):esc(t.slice(0,k))+'<mark>'+esc(t.slice(k,k+w.length))+'</mark>'+esc(t.slice(k+w.length))};
+ box.innerHTML=`<div class="faq-top rv"><label class="faq-bus"><span aria-hidden="true">🔎</span><input id="faqQ" type="search" placeholder="Busca tu pregunta: pago, celular, Excel…" autocomplete="off" aria-label="Buscar pregunta"></label><div class="faq-temas" role="tablist">${FAQ_T.map(t=>`<button type="button" role="tab" data-t="${t[0]}" aria-selected="${t[0]==='todas'}">${t[1]}</button>`).join('')}</div></div><div id="faqL" class="faq-l"></div><div class="faq-vacio" id="faqV" hidden>No encontramos esa pregunta. <a href="/entrar">Escríbenos desde tu cuenta</a> y te ayudamos.</div>`;
+ const pinta=()=>{const w=sinTilde(q.trim());let n=0;
+  $('#faqL').innerHTML=FAQ.map((f,i)=>{if(tema!=='todas'&&f[2]!==tema)return'';if(w&&!sinTilde(f[0]+' '+f[1]).includes(w))return'';n++;
+   return `<div class="faq-it" data-i="${i}" style="--d:${n*60}ms"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA${i}"><span class="faq-ic" aria-hidden="true">${f[3]}</span><span class="faq-tx">${marca(f[0],w)}</span><span class="faq-mas" aria-hidden="true"></span></button><div class="faq-a" id="faqA${i}" role="region"><div><p>${marca(f[1],w)}</p>${f[4]?`<a class="faq-ir" href="${f[4][1]}">${esc(f[4][0])} →</a>`:''}<div class="faq-util"><span>¿Te sirvió?</span><button type="button" data-u="si">👍 Sí</button><button type="button" data-u="no">👎 No</button></div></div></div></div>`}).join('');
+  $('#faqV').hidden=n>0;if(w&&n===1)abre($('#faqL .faq-it'))};
+ const abre=(it,toggle)=>{const ya=it.classList.contains('open');box.querySelectorAll('.faq-it.open').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-q').setAttribute('aria-expanded','false')});if(!(toggle&&ya)){it.classList.add('open');it.querySelector('.faq-q').setAttribute('aria-expanded','true')}};
+ box.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){tema=t.dataset.t;box.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b===t));pinta();return}
+  const b=e.target.closest('.faq-q');if(b){abre(b.closest('.faq-it'),true);return}
+  const u=e.target.closest('[data-u]');if(u){u.closest('.faq-util').innerHTML=u.dataset.u==='si'?'<span class="faq-gracias">¡Qué bien! Gracias por contarnos 💚</span>':'<span class="faq-gracias">Gracias. Escríbenos desde tu cuenta y te ayudamos con eso.</span>'}});
+ box.addEventListener('input',e=>{if(e.target.id==='faqQ'){q=e.target.value;pinta()}});
+ pinta()}
 $('#bars').innerHTML=[34,48,40,62,55,70,58,76,68,84,79,92].map((h,i)=>`<i class="${i===11?'t':''}" style="height:${h}%;--i:${i}"></i>`).join('');
 const h1=$('#h1'),h1txt=h1.textContent;h1.innerHTML=h1txt.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ');
 // cuando terminan de entrar las palabras, el título queda con el mismo brillo del botón
