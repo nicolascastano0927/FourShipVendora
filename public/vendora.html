@@ -47,6 +47,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .btn2[aria-pressed=true]{background:var(--pressed);color:#fff;border-color:var(--pressed)}
 .sm{padding:.35em .75em;min-height:36px;font-size:.88em}
 .danger{color:var(--rI)}
+.danger.armed{background:#D6455D;border-color:#D6455D;color:#fff}
+.danger.armed:hover{background:#C03A51}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2em}
 .chip{display:inline-block;padding:.22em .7em;border-radius:999px;font-size:.82em;font-weight:600;white-space:nowrap}
 .cg{background:var(--g);color:var(--gI)}.co{background:var(--o);color:var(--oI)}.cb{background:var(--b);color:var(--bI)}.cp{background:var(--p);color:var(--pI)}.cn{background:var(--n);color:var(--nI)}.cr{background:var(--r);color:var(--rI)}
@@ -136,7 +138,7 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 <body>
 <header class="top">
 <div class="brand"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</div>
-<a class="easyb" href="#planes" style="text-decoration:none;display:inline-flex;align-items:center">Planes y pago</a><button class="easyb" id="easy" aria-pressed="false">Letra grande: no</button>
+<a class="easyb" href="#planes" style="text-decoration:none;display:inline-flex;align-items:center">Planes y pago</a><button class="easyb" id="easy" aria-pressed="false">Letra grande: no</button><span id="quien" hidden style="color:#DCEBE4;font-size:.9em;font-weight:600"></span><a class="easyb" id="salir" href="/logout" hidden style="text-decoration:none;display:inline-flex;align-items:center">Cerrar sesión</a>
 </header>
 
 <div class="app">
@@ -286,7 +288,10 @@ function fechas(){const t=new Date();t.setHours(0,0,0,0);const out=[];
   const bf=nth(10,4,4);bf.setDate(bf.getDate()+1);
   [[new Date(y,1,14),'San Valentín','Regalos y detalles'],[new Date(y,2,8),'Día de la Mujer','Regalos y promociones'],[lastSun(4),'Día de la Madre','Una de las fechas que más vende'],[nth(5,0,3),'Día del Padre','Regalos para papá'],[new Date(y,5,20),'Prima de mitad de año','La gente tiene más plata'],[nth(8,6,3),'Amor y Amistad','Regalos entre amigos'],[new Date(y,9,31),'Halloween','Disfraces y dulces'],[bf,'Black Friday','Temporada de descuentos'],[new Date(y,11,20),'Prima de diciembre','Empieza el pico de fin de año'],[new Date(y,11,24),'Nochebuena','Regalos y ropa de fiesta']].forEach(x=>{if(x[0]>=t)out.push(x)})}
  return out.sort((a,b)=>a[0]-b[0]).slice(0,4).map(x=>({d:x[0],n:x[1],t:x[2],en:Math.round((x[0]-t)/DAY)}))}
-const calHTML=()=>fechas().map(f=>`<div class="cal"><div class="d"><small>${MES[f.d.getMonth()].toUpperCase()}</small>${f.d.getDate()}</div><div><strong>${f.n}</strong> <span class="note">${f.en===0?'Hoy':f.en===1?'Mañana':'En '+f.en+' días'}</span><div class="note">${f.t}</div></div></div>`).join('');
+const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+function gcalURL(f){const fin=new Date(f.d);fin.setDate(fin.getDate()+1);const neg=D.cfg.negocio||'mi negocio';
+ return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:f.n+' · '+neg,dates:ymd(f.d)+'/'+ymd(fin),details:f.t+'. Prepara tu inventario y escríbeles a tus clientes desde Vendora.'})}
+const calHTML=()=>fechas().map(f=>`<div class="cal"><div class="d"><small>${MES[f.d.getMonth()].toUpperCase()}</small>${f.d.getDate()}</div><div style="flex:1 1 auto"><strong>${f.n}</strong> <span class="note">${f.en===0?'Hoy':f.en===1?'Mañana':'En '+f.en+' días'}</span><div class="note">${f.t}</div></div><a class="btn2 sm" href="${esc(gcalURL(f))}" target="_blank" rel="noopener" aria-label="Agregar ${esc(f.n)} a Google Calendar">+ Google Calendar</a></div>`).join('');
 const hbHTML=(rows,color)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="hb"><span>${esc(r[0])}</span><span class="t"><i style="width:${r[1]/mx*100}%${color?';background:'+color:''}"></i></span><b>${r[2]??r[1]}</b></div>`).join('')};
 const empty=(t,s,btn)=>`<div class="card empty"><strong>${t}</strong>${s}${btn?`<div style="margin-top:1em">${btn}</div>`:''}</div>`;
 const kpi=(t,v,s,extra='')=>`<div class="card kpi"><div class="mut">${t}</div><div class="v"${extra}>${v}</div><div class="mut" style="font-size:.9em">${s}</div></div>`;
@@ -383,7 +388,7 @@ function vClientes(){
  ${list.length?list.map(s=>`<tr><td><div style="font-weight:600">${esc(s.c.n)}</div><div class="note">${esc(s.c.tel)||'Sin celular'}${s.c.aut?'':' · sin autorización'}</div></td><td><span class="chip ${segClass[s.seg]}">${s.seg}</span></td><td>${s.days==null?'—':s.days===0?'Hoy':'Hace '+s.days+(s.days===1?' día':' días')}</td><td>${fmt(s.tot)}<div class="note">${s.n} compra${s.n===1?'':'s'}</div></td><td>${esc(cap(s.c.gusta))||'—'}</td><td><button class="${D.mensajes.some(m=>m.cli===s.c.id&&daysAgo(m.fecha)<7)?'btn2':'btn'} sm" data-act="write" data-id="${s.c.id}">Escribir</button></td></tr>`).join(''):'<tr><td colspan="6" class="mut" style="text-align:center;padding:1.5em">No hay clientes con ese filtro.</td></tr>'}</tbody></table></div>
  <div class="card col" style="flex:1 1 300px;gap:.8em">${sel?`<h3 style="margin:0;font-size:1.15em">Mensaje para ${esc(sel.c.n.split(' ')[0])}</h3>
  ${sel.c.tel?`<label><span class="note">Puedes editarlo antes de enviarlo</span><textarea id="msgEdit" class="in" rows="6" style="background:var(--g);border-color:transparent">${esc(msg)}</textarea></label><div class="row"><a class="btn" id="waBtn" href="${esc(waLink(sel.c,msg))}" target="_blank" rel="noopener" data-act="sent" data-id="${sel.c.id}">Abrir en WhatsApp</a><button class="btn2" data-act="close">Cerrar</button></div><div class="note">Se abre WhatsApp con el mensaje listo. Tú solo lo envías.</div>`:'<p class="mut">Este cliente no tiene celular guardado.</p><button class="btn2" data-act="close">Cerrar</button>'}
- <button class="btn2 sm danger" data-act="cliDel" data-id="${sel.c.id}">${UI.confirmDel===sel.c.id?'Toca otra vez para borrar':'Borrar cliente'}</button>`:`<h3 style="margin:0;font-size:1.1em">Escoge un cliente</h3><div class="mut">Toca “Escribir” y te dejamos el mensaje listo según su grupo y lo que le gusta.</div>`}</div></div>`}
+ <button class="btn2 sm danger${UI.confirmDel===sel.c.id?' armed':''}" data-act="cliDel" data-id="${sel.c.id}">${UI.confirmDel===sel.c.id?'Toca otra vez para borrar':'Borrar cliente'}</button>`:`<h3 style="margin:0;font-size:1.1em">Escoge un cliente</h3><div class="mut">Toca “Escribir” y te dejamos el mensaje listo según su grupo y lo que le gusta.</div>`}</div></div>`}
 const addCliForm=()=>`<form id="cliForm" class="col" style="gap:.6em;margin-top:.6em"><div class="fgrid"><label><span class="note">Nombre *</span><input class="in" name="n" required></label><label><span class="note">Celular</span><input class="in" name="tel" type="tel" inputmode="tel"></label><label><span class="note">Qué le gusta</span><input class="in" name="gusta"></label></div><label class="row" style="gap:.5em"><input type="checkbox" name="aut" checked style="width:22px;height:22px">Autoriza mensajes por WhatsApp (Ley 1581)</label><div><button class="btn" type="submit">Guardar cliente</button></div></form>`;
 
 function vInventario(){
@@ -398,7 +403,7 @@ function vInventario(){
  <label><span class="note">Mínimo para avisar</span><input class="in" name="m" type="number" min="0" value="${ep?ep.m:3}"></label>
  <label><span class="note">Precio de venta</span><input class="in" name="p" type="number" min="0" step="100" required value="${ep?ep.p:''}"></label>
  <label><span class="note">Lo que te costó</span><input class="in" name="k" type="number" min="0" step="100" value="${ep?ep.k:''}"></label></div>
- <div class="row"><button class="btn" type="submit">Guardar producto</button><button class="btn2" type="button" data-act="pCancel">Cancelar</button>${ep?`<button class="btn2 danger" type="button" data-act="pDel" data-id="${ep.id}">${UI.confirmDel==='p'+ep.id?'Toca otra vez para borrar':'Borrar producto'}</button>`:''}</div></form>`:'';
+ <div class="row"><button class="btn" type="submit">Guardar producto</button><button class="btn2" type="button" data-act="pCancel">Cancelar</button>${ep?`<button class="btn2 danger${UI.confirmDel==='p'+ep.id?' armed':''}" type="button" data-act="pDel" data-id="${ep.id}">${UI.confirmDel==='p'+ep.id?'Toca otra vez para borrar':'Borrar producto'}</button>`:''}</div></form>`:'';
  if(!all.length) return form||empty('Aún no tienes productos','Agrega lo que vendes con sus unidades, precio y costo. Así Vendora te avisa cuándo pedir más y calcula tu ganancia.','<button class="btn" data-act="pNew">+ Agregar producto</button>');
  const q=UI.q.toLowerCase();
  const list=all.filter(p=>(UI.cat==='Todas'||p.cat===UI.cat)&&(UI.st==='Todos'||stOf(p)[0]===UI.st)&&(!q||(p.n+' '+p.cat+' '+(p.var||'')).toLowerCase().includes(q)));
@@ -469,7 +474,7 @@ function vGastos(){
  <label><span class="note">Cómo pagaste</span><select class="in" name="pago">${PAGOS.map(p=>`<option${ee?.pago===p?' selected':''}>${p}</option>`).join('')}</select></label>
  <label><span class="note">N.º de recibo o factura</span><input class="in" name="recibo" value="${esc(ee?.recibo)}"></label>
  <label><span class="note">Proveedor o a quién le pagaste</span><input class="in" name="prov" value="${esc(ee?.prov)}"></label></div>
- <div class="row"><button class="btn" type="submit">${ee?'Guardar cambios':'Guardar gasto'}</button>${ee?`<button class="btn2" type="button" data-act="eCancel">Cancelar</button><button class="btn2 danger" type="button" data-act="eDel" data-id="${ee.id}">${UI.confirmDel==='e'+ee.id?'Toca otra vez para borrar':'Borrar gasto'}</button>`:''}</div></form>
+ <div class="row"><button class="btn" type="submit">${ee?'Guardar cambios':'Guardar gasto'}</button>${ee?`<button class="btn2" type="button" data-act="eCancel">Cancelar</button><button class="btn2 danger${UI.confirmDel==='e'+ee.id?' armed':''}" type="button" data-act="eDel" data-id="${ee.id}">${UI.confirmDel==='e'+ee.id?'Toca otra vez para borrar':'Borrar gasto'}</button>`:''}</div></form>
  <div class="row" style="align-items:stretch;gap:1.2em">
  <div class="card col" style="flex:1 1 380px;gap:.6em"><h2 style="margin:0;font-size:1.1em">Gastos fijos de cada mes</h2><div class="note">Arriendo, servicios, internet… Marca cuándo los pagas.</div>
  ${D.cfg.gastos.length?D.cfg.gastos.map((g,i)=>`<div class="gl"><div><strong>${esc(g.n)}</strong><div class="note">${esc(g.cat)} · ${fmt(g.v)}</div></div><div class="row" style="gap:.4em">${paidFij(g.n)?'<span class="chip cg">Pagado ✓</span>':(+g.v?`<button class="btn sm" data-act="fPay" data-id="${i}">Registrar pago</button>`:'')}<button class="btn2 sm" data-act="fDel" data-id="${i}" aria-label="Quitar ${esc(g.n)}">✕</button></div></div>`).join(''):'<p class="mut">Aún no tienes gastos fijos.</p>'}
@@ -483,7 +488,7 @@ function vGastos(){
  <label><span class="note">Correo</span><input class="in" name="email" type="email" value="${esc(em?.email)}"></label>
  <label><span class="note">Cargo</span><input class="in" name="cargo" value="${esc(em?.cargo)}" placeholder="Ej: Vendedora"></label>
  <label><span class="note">Salario mensual *</span><input class="in" name="sal" type="number" min="0" step="1000" required value="${em?em.sal:''}"></label></div>
- <div class="row"><button class="btn" type="submit">Guardar empleado</button><button class="btn2" type="button" data-act="empCancel">Cancelar</button>${em?`<button class="btn2 danger" type="button" data-act="empDel" data-id="${em.id}">${UI.confirmDel==='m'+em.id?'Toca otra vez para borrar':'Borrar empleado'}</button>`:''}</div></form>`:''}
+ <div class="row"><button class="btn" type="submit">Guardar empleado</button><button class="btn2" type="button" data-act="empCancel">Cancelar</button>${em?`<button class="btn2 danger${UI.confirmDel==='m'+em.id?' armed':''}" type="button" data-act="empDel" data-id="${em.id}">${UI.confirmDel==='m'+em.id?'Toca otra vez para borrar':'Borrar empleado'}</button>`:''}</div></form>`:''}
  ${D.empleados.length?`<div class="scroll"><table style="min-width:760px"><thead><tr><th style="width:22%">Nombre</th><th style="width:13%">Cédula</th><th style="width:22%">Contacto</th><th style="width:13%">Salario</th><th style="width:14%">Costo total</th><th style="width:16%">Este mes</th></tr></thead><tbody>${D.empleados.map(e=>`<tr><td><div style="font-weight:600">${esc(e.n)}</div><div class="note">${esc(e.cargo)||'—'}</div></td><td>${esc(e.ced)||'—'}</td><td><div>${esc(e.tel)||'—'}</div><div class="note">${esc(e.email)}</div></td><td>${fmt(e.sal)}</td><td>${fmt(empCost(e))}</td><td><div class="row" style="gap:.4em">${paidEmp(e.id)?'<span class="chip cg">Pagado ✓</span>':`<button class="btn sm" data-act="empPay" data-id="${e.id}">Registrar pago</button>`}<button class="btn2 sm" data-act="empEdit" data-id="${e.id}">Editar</button></div></td></tr>`).join('')}</tbody></table></div>`:'<p class="mut" style="margin:0">Aún no tienes empleados registrados.</p>'}
  <label class="row" style="gap:.6em;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" data-act="prest" ${D.cfg.prest?'checked':''} style="width:22px;height:22px">Sumar prestaciones y seguridad social al costo (estimado de ${Math.round(PREST*100)} % sobre el salario; confírmalo con tu contador)</label>
  <div class="pl tot"><span>Costo total de nómina al mes</span><span>${fmt(nomMes)}</span></div></div>
@@ -561,6 +566,11 @@ function vEnvios(){
  ${D.envios.length?`<div class="scroll"><table style="min-width:680px"><thead><tr><th style="width:12%">Fecha</th><th style="width:20%">Cliente</th><th style="width:22%">Destino</th><th style="width:22%">Transportadora</th><th style="width:24%">Estado</th></tr></thead><tbody>${D.envios.slice().reverse().map(e=>`<tr><td>${new Date(e.fecha).toLocaleDateString('es-CO',{day:'numeric',month:'short'})}</td><td>${esc(e.cli)||'—'}</td><td>${esc(e.dir)}</td><td>${esc(e.t)}${e.guia?'<div class="note">Guía '+esc(e.guia)+'</div>':''}</td><td><button class="chip ${['cb','co','cg'][e.st]}" style="border:0;cursor:pointer;min-height:32px" data-act="envSt" data-id="${e.id}" title="Toca para cambiar el estado">${ENV_ST[e.st]}${e.st<2?' →':' ✓'}</button></td></tr>`).join('')}</tbody></table></div><div class="note">Toca el estado para pasarlo al siguiente.</div>`:''}
  ${byT.length?`<div class="card"><h2 style="margin:0 0 .5em;font-size:1.1em">Envíos por transportadora</h2>${hbHTML(byT)}</div>`:''}`}
 
+function igUser(v){return String(v||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[\/?#].*$/,'')}
+function igCard(x){const u=D.cfg.ig||'';
+ if(UI.igEdit)return `<form id="igForm" class="tile">${appIcon('instagram')}<strong class="tile-n">Instagram</strong><label style="width:100%;text-align:left"><span class="note">Tu usuario de Instagram</span><input class="in" name="ig" value="${esc(u?'@'+u:'')}" placeholder="@tunegocio" autocomplete="off" required></label><div class="row" style="justify-content:center;gap:.4em"><button class="btn sm" type="submit">Guardar</button><button class="btn2 sm" type="button" data-act="igCancel">Cancelar</button>${u?'<button class="btn2 sm danger" type="button" data-act="igQuitar">Quitar</button>':''}</div></form>`;
+ if(u)return `<div class="tile">${appIcon('instagram')}<strong class="tile-n">Instagram</strong><div class="note">@${esc(u)}</div><span class="chip cg">Conectado</span><div class="row" style="justify-content:center;gap:.4em"><a class="btn sm" href="https://www.instagram.com/${encodeURIComponent(u)}/" target="_blank" rel="noopener">Abrir mi Instagram</a><button class="btn2 sm" type="button" data-act="igEdit">Cambiar</button></div></div>`;
+ return `<div class="tile">${appIcon('instagram')}<strong class="tile-n">Instagram</strong><div class="note">${x[2]}</div><button class="btn sm" data-act="igEdit">Lo uso</button></div>`}
 
 // ---------- planes y pago (pantalla antes de la app) ----------
 const PLANES=[
@@ -857,7 +867,7 @@ const APPS={
 const appIcon=(k,s=64)=>{const a=APPS[k]||['#4A4F4C',TX('?')];return `<span class="app-ic" style="width:${s}px;height:${s}px;background:${a[0]}" aria-hidden="true"><svg viewBox="0 0 24 24" width="${Math.round(s*.62)}" height="${Math.round(s*.62)}">${a[1]}</svg></span>`};
 function vConexiones(){
  return `<div class="card row" style="gap:.8em;background:var(--card2)">${appIcon('whatsapp',40)}<div style="flex:1 1 280px">WhatsApp ya funciona: desde Clientes y Mensajes se abre el chat con el mensaje listo. Las demás conexiones están en construcción: marca las que usas y las priorizamos.</div></div>
- ${CONNS.map(g=>`<section class="col" style="gap:.7em"><h2 style="margin:0;font-size:1.35em">${g[0]}</h2><div class="tiles">${g[1].map(x=>{const on=x[5]||!!D.conn[x[0]];return `<div class="tile">${appIcon(x[0])}<strong class="tile-n">${x[1]}</strong><div class="note">${x[2]}</div>${x[5]?'<span class="chip cg">Activo</span>':`<button class="${on?'btn2':'btn'} sm" data-act="conn" data-id="${x[0]}" aria-pressed="${on}">${on?'Lo uso ✓':'Lo uso'}</button>`}</div>`}).join('')}</div></section>`).join('')}`}
+ ${CONNS.map(g=>`<section class="col" style="gap:.7em"><h2 style="margin:0;font-size:1.35em">${g[0]}</h2><div class="tiles">${g[1].map(x=>{if(x[0]==='instagram')return igCard(x);const on=x[5]||!!D.conn[x[0]];return `<div class="tile">${appIcon(x[0])}<strong class="tile-n">${x[1]}</strong><div class="note">${x[2]}</div>${x[5]?'<span class="chip cg">Activo</span>':`<button class="${on?'btn2':'btn'} sm" data-act="conn" data-id="${x[0]}" aria-pressed="${on}">${on?'Lo uso ✓':'Lo uso'}</button>`}</div>`}).join('')}</div></section>`).join('')}`}
 
 // ---------- exportar a Excel y PDF ----------
 let DL=null;try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(x=>{DL=x}).catch(()=>{})}catch(e){}
@@ -961,7 +971,7 @@ function vConfig(){
  <label><span class="note">Correo del negocio</span><input class="in" name="email" type="email" value="${esc(c.email)}"></label></div>
  <div class="row"><button class="btn" type="submit">Guardar cambios</button><a class="btn2" href="#gastos">Gastos fijos, empleados y categorías</a></div></form>
  <div class="card col" style="gap:.7em"><h2 style="margin:0;font-size:1.1em">Tu información</h2><div class="note">Tus datos se guardan en este navegador. Copia una respaldo para pasarlos a otro computador.</div>
- <div class="row"><a class="btn2" href="#importar">Importar de Excel</a><button class="btn2" data-act="export">Copiar respaldo</button><button class="btn2" data-act="importShow">Cargar respaldo</button><button class="btn2" data-act="demo">Cargar datos de ejemplo</button><button class="btn2 danger" data-act="reset">${UI.confirmReset?'Toca otra vez: se borra todo':'Borrar todo y empezar de cero'}</button></div>
+ <div class="row"><a class="btn2" href="#importar">Importar de Excel</a><button class="btn2" data-act="export">Copiar respaldo</button><button class="btn2" data-act="importShow">Cargar respaldo</button><button class="btn2" data-act="demo">Cargar datos de ejemplo</button><button class="btn2 danger${UI.confirmReset?' armed':''}" data-act="reset">${UI.confirmReset?'Toca otra vez: se borra todo':'Borrar todo y empezar de cero'}</button></div>
  <div id="importBox" hidden class="col" style="gap:.5em"><label><span class="note">Pega aquí el respaldo</span><textarea class="in" id="importTxt"></textarea></label><div><button class="btn" data-act="import">Cargar</button></div></div>
  <textarea class="in" id="exportTxt" hidden readonly aria-label="Respaldo"></textarea></div>`}
 
@@ -1017,6 +1027,9 @@ document.addEventListener('click',e=>{
  case 'canal':UI.canal=v;render();break;
  case 'envSt':{const en=D.envios.find(x=>x.id===+id);en.st=(en.st+1)%3;commit();break}
  case 'conn':D.conn[id]=!D.conn[id];commit();break;
+ case 'igEdit':UI.igEdit=true;render();setTimeout(()=>{const i=document.querySelector('#igForm input');if(i)i.focus()},0);break;
+ case 'igCancel':UI.igEdit=false;render();break;
+ case 'igQuitar':D.cfg.ig='';D.conn.instagram=false;UI.igEdit=false;commit('Instagram quitado');break;
  case 'eEdit':UI.editE=+id;render();$('#egForm')?.scrollIntoView({block:'nearest'});break;
  case 'eCancel':UI.editE=null;render();break;
  case 'eDel':if(UI.confirmDel!=='e'+id){UI.confirmDel='e'+id;render();break}D.egresos=D.egresos.filter(x=>x.id!==+id);UI.editE=null;commit('Gasto borrado');break;
@@ -1053,6 +1066,7 @@ document.addEventListener('input',e=>{const id=e.target.id;
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=new FormData(f);
  if(f.id==='setupForm'){D.cfg.negocio=String(fd.get('negocio')).trim();D.cfg.dueno=String(fd.get('dueno')||'').trim();D.cfg.ciudad=String(fd.get('ciudad')||'').trim();D.cfg.tipo=fd.get('tipo');D.cfg.meta=+fd.get('meta')||0;D.cfg.wa=String(fd.get('wa')||'').trim();D.cfg.email=String(fd.get('email')||'').trim();commit('¡Listo! '+D.cfg.negocio+' está configurado.')}
  else if(f.id==='cfgForm'){readCfg();commit('Cambios guardados')}
+ else if(f.id==='igForm'){const u=igUser(fd.get('ig'));if(!/^[A-Za-z0-9._]{1,30}$/.test(u)){toast('Escribe tu usuario, por ejemplo @tunegocio');return}D.cfg.ig=u;D.conn.instagram=true;UI.igEdit=false;commit('Instagram conectado: @'+u)}
  else if(f.id==='egForm'){const o={fecha:dayISO(fd.get('fecha')),cat:String(fd.get('cat')),desc:String(fd.get('desc')).trim(),v:Math.max(0,+fd.get('v')||0),pago:String(fd.get('pago')),recibo:String(fd.get('recibo')||'').trim(),prov:String(fd.get('prov')||'').trim()};UI.lastCat=o.cat;
   if(UI.editE!=null){Object.assign(D.egresos.find(e=>e.id===UI.editE),o);UI.editE=null;commit('Gasto actualizado')}else{D.egresos.push({id:nid(),emp:null,fijo:null,...o});commit('Gasto guardado')}}
  else if(f.id==='fijoForm'){const n=String(fd.get('n')).trim();if(!n)return;D.cfg.gastos.push({n,v:Math.max(0,+fd.get('v')||0),cat:String(fd.get('cat'))});commit('Gasto fijo agregado')}
@@ -1112,6 +1126,14 @@ const setEasy=()=>{document.body.classList.toggle('easy',easy.v);$('#easy').text
 $('#easy').addEventListener('click',()=>{easy.v=!easy.v;store.set('vendora.easy',easy.v);setEasy()});
 setEasy();route();prefillSetup();addEventListener('hashchange',route);
 }
+</script>
+<script>
+// Cuentas (WorkOS): muestra quién inició sesión y el botón para cerrar sesión.
+fetch('/api/yo',{redirect:'manual',cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+ if(!d||!d.usuario)return;
+ const q=document.getElementById('quien');q.textContent='Hola, '+(d.usuario.nombre||d.usuario.correo);q.hidden=false;
+ document.getElementById('salir').hidden=false;
+}).catch(()=>{});
 </script>
 </body>
 </html>
