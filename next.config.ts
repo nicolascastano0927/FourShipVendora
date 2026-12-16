@@ -12,16 +12,19 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // La página principal ("/") y "/app" son la app de Vendora configurable (public/vendora.html).
-  // La landing de Next.js sigue en src/app/page.tsx y se ve en /landing.
-  // Nadie entra directo al archivo: todos pasan por "/" (donde está el portero de WorkOS).
+  // "/" es la página de bienvenida pública (public/inicio.html): lo primero que ve el cliente.
+  // "/app" es la app de Vendora (public/vendora.html). La landing de Next.js sigue en /landing.
+  // Nadie entra directo a los archivos: todos pasan por "/" o "/app".
   async redirects() {
-    return [{ source: "/vendora.html", destination: "/", permanent: false }];
+    return [
+      { source: "/vendora.html", destination: "/app", permanent: false },
+      { source: "/inicio.html", destination: "/", permanent: false },
+    ];
   },
   async rewrites() {
     return {
       beforeFiles: [
-        { source: "/", destination: "/vendora.html" },
+        { source: "/", destination: "/inicio.html" },
         { source: "/app", destination: "/vendora.html" },
       ],
       afterFiles: [],

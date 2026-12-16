@@ -8,11 +8,11 @@ import {
   opcionesCookie,
 } from "@/lib/googleCalendar";
 
-// Puerta de regreso: WorkOS devuelve aquí a la persona después de iniciar sesión.
+// Puerta de regreso: WorkOS devuelve aquí a la persona después de iniciar sesión y la lleva a la app (/app).
 // Si entró con Google y dio permiso para ver su calendario, lo guardamos en una cookie con candado.
 // Si no, anotamos por qué (sin datos personales) para que la app diga qué falta.
 export const GET = handleAuth({
-  returnPathname: "/",
+  returnPathname: "/app",
   onSuccess: async ({ user, oauthTokens, authenticationMethod }) => {
     const tarro = await cookies();
     const anotar = (motivo: string) => {
