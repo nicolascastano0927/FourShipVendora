@@ -22,3 +22,4 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 ## Notas
 
 - Pendiente: Vercel llegó al límite de 100 publicaciones del día (16 dic). Hacer "Redeploy" en Vercel (publica las Capas 3 y 4) y después borrar el puente temporal `datos_negocio` en Supabase.
+- Publicamos por paquetes para no gastar las 100 publicaciones diarias de Vercel: ver `docs/publicar.md`.
