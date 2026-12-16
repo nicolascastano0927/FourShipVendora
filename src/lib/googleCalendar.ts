@@ -3,6 +3,8 @@ import { sealData, unsealData } from "iron-session";
 // El permiso de Google Calendar se guarda en una cookie cerrada con candado
 // (nadie la puede leer ni cambiar desde el navegador). Solo se usa en el servidor.
 export const COOKIE_CALENDARIO = "vd-gcal";
+// Por qué no se pudo vincular (no-google, sin-tokens, sin-permiso). No guarda datos personales.
+export const COOKIE_MOTIVO = "vd-gcal-motivo";
 export const PERMISO_CALENDARIO = "https://www.googleapis.com/auth/calendar.readonly";
 const TREINTA_DIAS = 60 * 60 * 24 * 30;
 

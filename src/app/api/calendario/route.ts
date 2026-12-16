@@ -1,6 +1,6 @@
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import { cookies } from "next/headers";
-import { COOKIE_CALENDARIO, abrirPermiso, cerrarPermiso, opcionesCookie, renovarPermiso } from "@/lib/googleCalendar";
+import { COOKIE_CALENDARIO, COOKIE_MOTIVO, abrirPermiso, cerrarPermiso, opcionesCookie, renovarPermiso } from "@/lib/googleCalendar";
 
 // Trae los eventos de los próximos 7 días del Google Calendar de quien inició sesión.
 // Solo LEE: no crea, no cambia y no borra nada. Solo devuelve fecha, hora, nombre y lugar.
@@ -22,7 +22,8 @@ export const GET = async () => {
 
   const tarro = await cookies();
   let permiso = await abrirPermiso(tarro.get(COOKIE_CALENDARIO)?.value);
-  if (!permiso || permiso.usuario !== user.id) return Response.json({ vinculado: false }, { headers: sinCache });
+  if (!permiso || permiso.usuario !== user.id)
+    return Response.json({ vinculado: false, motivo: tarro.get(COOKIE_MOTIVO)?.value || null }, { headers: sinCache });
 
   if (Date.now() > permiso.vence - 60_000) {
     const nuevo = await renovarPermiso(permiso);

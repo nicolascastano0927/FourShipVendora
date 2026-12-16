@@ -292,16 +292,17 @@ const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.get
 function gcalURL(f){const fin=new Date(f.d);fin.setDate(fin.getDate()+1);const neg=D.cfg.negocio||'mi negocio';
  return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:f.n+' · '+neg,dates:ymd(f.d)+'/'+ymd(fin),details:f.t+'. Prepara tu inventario y escríbeles a tus clientes desde Vendora.'})}
 // ---------- Google Calendar: tu agenda de los próximos 7 días (solo lectura) ----------
-const GC={estado:'cargando',eventos:[],vencido:false};
+const GC={estado:'cargando',eventos:[],vencido:false,motivo:null};
+const GC_MOTIVO={'no-google':'Entraste con correo, no con Google. Cierra sesión y entra con “Continuar con Google”.','sin-tokens':'Google no entregó el permiso del calendario. Falta activarlo en WorkOS (tus propias claves de Google y el permiso calendar.readonly).','sin-permiso':'No se aceptó el permiso para ver tu calendario. Vuelve a vincular y marca la casilla del calendario.'};
 const gcFecha=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?(([y,m,d])=>new Date(y,m-1,d))(v.split('-').map(Number)):new Date(v);
 const gcHora=d=>d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 function cargarAgenda(){fetch('/api/calendario',{redirect:'manual',cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
- if(d&&d.vinculado){GC.estado=d.error?'error':'si';GC.eventos=d.eventos||[]}else{GC.estado='no';GC.vencido=!!(d&&d.vencido)}
+ if(d&&d.vinculado){GC.estado=d.error?'error':'si';GC.eventos=d.eventos||[]}else{GC.estado='no';GC.vencido=!!(d&&d.vencido);GC.motivo=d&&d.motivo||null}
  }).catch(()=>{GC.estado='no'}).finally(()=>{if(typeof render==='function')render()})}
 function gcalHTML(){
  const sub=t=>`<div class="note" style="font-weight:700;margin:.3em 0 .1em">${t}</div>`;
  if(GC.estado==='cargando')return sub('Tu agenda de Google')+'<div class="note" style="padding:.4em 0">Buscando tu agenda…</div>'+sub('Fechas para vender más');
- if(GC.estado==='no')return `<div class="cal" style="align-items:center"><div class="d" aria-hidden="true" style="font-size:1.3em;padding:.35em 0">📅</div><div style="flex:1 1 auto"><strong>Tu agenda de Google</strong><div class="note">${GC.vencido?'El permiso venció. Vuelve a vincular para ver tus eventos.':'Vincula tu Google Calendar y aquí verás tus eventos de los próximos 7 días.'}</div></div><a class="btn sm" href="/login">Vincular Google Calendar</a></div>`+sub('Fechas para vender más');
+ if(GC.estado==='no')return `<div class="cal" style="align-items:center"><div class="d" aria-hidden="true" style="font-size:1.3em;padding:.35em 0">📅</div><div style="flex:1 1 auto"><strong>Tu agenda de Google</strong><div class="note">${GC.vencido?'El permiso venció. Vuelve a vincular para ver tus eventos.':GC_MOTIVO[GC.motivo]||'Vincula tu Google Calendar y aquí verás tus eventos de los próximos 7 días.'}</div></div><a class="btn sm" style="flex:none" href="/login">Vincular Google Calendar</a></div>`+sub('Fechas para vender más');
  if(GC.estado==='error')return sub('Tu agenda de Google')+'<div class="note" style="padding:.4em 0">No pudimos traer tu agenda ahora. Intenta más tarde.</div>'+sub('Fechas para vender más');
  const hoy=new Date();hoy.setHours(0,0,0,0);
  const filas=GC.eventos.map(e=>{const i=gcFecha(e.inicio),f=e.fin?gcFecha(e.fin):null;const dia=new Date(i);dia.setHours(0,0,0,0);const en=Math.round((dia-hoy)/864e5);
