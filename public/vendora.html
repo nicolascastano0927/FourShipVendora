@@ -226,9 +226,14 @@ const PLANT={
 const PAGOS=['Efectivo','Tarjeta','Nequi o Daviplata','Transferencia o Bre-B','Link de pago'];
 const CANALES=['Tienda','WhatsApp','Instagram','MercadoLibre','Shopify','Otro'];
 const TRANSP=['Coordinadora','Interrapidísimo','Servientrega','Envía','Mercado Envíos','Domicilio propio','Otra'];
-// Página oficial de rastreo de cada transportadora (al tocar, se copia el número de guía para pegarlo allá)
-const RASTREO={'Coordinadora':'https://coordinadora.com/rastreo/rastreo-de-guia/','Interrapidísimo':'https://interrapidisimo.com/','Servientrega':'https://www.servientrega.com/wps/portal/rastreo-envio','Envía':'https://envia.co/tracking','Mercado Envíos':'https://www.mercadolibre.com.co/'};
-const rastreoBtn=(t,g,txt)=>RASTREO[t]?`<a class="btn2 sm" style="flex:none" href="${RASTREO[t]}" target="_blank" rel="noopener" data-rastreo="${esc(g||'')}" title="Abre la página de ${esc(t)}${g?' y copia la guía '+esc(g):''}">${txt||'Rastrear guía ↗'}</a>`:'';
+// Página oficial de rastreo de cada transportadora: [página sin guía, página con la guía ya puesta (si la transportadora lo permite)]
+const RASTREO={'Coordinadora':['https://coordinadora.com/rastreo/rastreo-de-guia/',g=>'https://coordinadora.com/rastreo/rastreo-de-guia/detalle-de-rastreo-de-guia/?guia='+g],
+ 'Interrapidísimo':['https://siguetuenvio.interrapidisimo.com/',null],
+ 'Servientrega':['https://www.servientrega.com/wps/portal/rastreo-envio',g=>'https://mobile.servientrega.com/WebSitePortal/RastreoEnvioDetalle.html?Guia='+g],
+ 'Envía':['https://envia.co/tracking',g=>'https://envia.co/rastreo?guia='+g],
+ 'Mercado Envíos':['https://www.mercadolibre.com.co/',null]};
+const rastreoBtn=(t,g,txt)=>{const r=RASTREO[t];if(!r)return'';g=String(g||'').trim();const dir=!!(g&&r[1]),u=dir?r[1](encodeURIComponent(g)):r[0];
+ return `<a class="btn2 sm" style="flex:none" href="${esc(u)}" target="_blank" rel="noopener" data-rastreo="${esc(g)}" data-dir="${dir?1:''}" title="${dir?'Abre el rastreo de la guía '+esc(g)+' en '+esc(t):'Abre la página de '+esc(t)+(g?' y copia la guía '+esc(g):'')}">${txt||'Rastrear guía ↗'}</a>`};
 const ENV_ST=['Guía creada','En camino','Entregado'];
 const SEGS=[['VIP','cp','#8E5BD0'],['Frecuente','cg','#0E6B52'],['Nuevo','cb','#3B7DD8'],['Ocasional','cn','#9AA29E'],['En riesgo','co','#E8833A'],['Perdido','cr','#D6455D'],['Sin compras','cn','#C9CCCA']];
 const segClass=Object.fromEntries(SEGS.map(s=>[s[0],s[1]]));
@@ -613,7 +618,7 @@ function vEnvios(){
  <label><span class="note">Costo del envío</span><input class="in" name="costo" type="number" min="0" step="100"></label></div>
  <div><button class="btn" type="submit">Guardar envío</button></div></form>
  ${D.envios.length?`<div class="scroll"><table style="min-width:680px"><thead><tr><th style="width:12%">Fecha</th><th style="width:20%">Cliente</th><th style="width:22%">Destino</th><th style="width:22%">Transportadora</th><th style="width:24%">Estado</th></tr></thead><tbody>${D.envios.slice().reverse().map(e=>`<tr><td>${new Date(e.fecha).toLocaleDateString('es-CO',{day:'numeric',month:'short'})}</td><td>${esc(e.cli)||'—'}</td><td>${esc(e.dir)}</td><td>${esc(e.t)}${e.guia?'<div class="note">Guía '+esc(e.guia)+'</div>':''}${RASTREO[e.t]?'<div style="margin-top:.35em">'+rastreoBtn(e.t,e.guia)+'</div>':''}</td><td><button class="chip ${['cb','co','cg'][e.st]}" style="border:0;cursor:pointer;min-height:32px" data-act="envSt" data-id="${e.id}" title="Toca para cambiar el estado">${ENV_ST[e.st]}${e.st<2?' →':' ✓'}</button></td></tr>`).join('')}</tbody></table></div><div class="note">Toca el estado para pasarlo al siguiente.</div>`:''}
- <div class="card col" style="gap:.6em"><h2 style="margin:0;font-size:1.1em">Rastrear en la página de la transportadora</h2><p class="note" style="margin:0">Abre la página oficial de rastreo. En cada envío de la tabla, el botón "Rastrear guía" también copia el número para que solo lo pegues.</p><div class="row" style="gap:.5em">${Object.keys(RASTREO).map(t=>rastreoBtn(t,'',esc(t)+' ↗')).join('')}</div></div>
+ <div class="card col" style="gap:.6em"><h2 style="margin:0;font-size:1.1em">Rastrear en la página de la transportadora</h2><p class="note" style="margin:0">Abre la página oficial de rastreo. En cada envío de la tabla, "Rastrear guía" abre la guía directo en Coordinadora, Servientrega y Envía. En las demás copia el número para que solo lo pegues.</p><div class="row" style="gap:.5em">${Object.keys(RASTREO).map(t=>rastreoBtn(t,'',esc(t)+' ↗')).join('')}</div></div>
  ${byT.length?`<div class="card"><h2 style="margin:0 0 .5em;font-size:1.1em">Envíos por transportadora</h2>${hbHTML(byT)}</div>`:''}`}
 
 function igUser(v){return String(v||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[\/?#].*$/,'')}
@@ -1266,7 +1271,7 @@ function demo(){
 // ---------- inicio ----------
 $('#tipoSel').innerHTML=Object.entries(TIPOS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
 const setEasy=()=>{document.body.classList.remove('easy')};
-document.addEventListener('click',e=>{const a=e.target.closest('[data-rastreo]');if(!a)return;const g=a.dataset.rastreo;if(g&&navigator.clipboard)navigator.clipboard.writeText(g).then(()=>toast('Guía '+g+' copiada: pégala en la página de la transportadora'),()=>{})});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-rastreo]');if(!a)return;const g=a.dataset.rastreo;if(g&&!a.dataset.dir&&navigator.clipboard)navigator.clipboard.writeText(g).then(()=>toast('Guía '+g+' copiada: pégala en la página de la transportadora'),()=>{})});
 setEasy();route();prefillSetup();addEventListener('hashchange',route);cargarAgenda();
 }
 </script>
