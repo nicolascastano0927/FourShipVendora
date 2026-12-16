@@ -111,11 +111,58 @@ section{padding:clamp(3em,8vw,6em) 0}
 footer{border-top:1px solid var(--line);padding:2.4em 0;color:var(--mut);font-size:.92em}
 footer .cols{display:flex;flex-wrap:wrap;gap:1.5em 3em;justify-content:space-between}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+/* ---------- animaciones extra ---------- */
+/* barra de progreso al bajar */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;background:linear-gradient(90deg,var(--mint),var(--acc));transform-origin:left;transform:scaleX(var(--p,0));pointer-events:none}
+/* manchas de color que flotan detrás de la portada */
+.hero{position:relative;isolation:isolate}
+.blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.45;pointer-events:none;animation:flota 14s ease-in-out infinite alternate}
+.blob.b1{width:380px;height:380px;background:var(--mint);top:-40px;left:-80px}
+.blob.b2{width:320px;height:320px;background:var(--acc);top:120px;right:-90px;opacity:.28;animation-duration:18s;animation-delay:-6s}
+.blob.b3{width:260px;height:260px;background:#E8C547;bottom:80px;left:30%;opacity:.16;animation-duration:22s;animation-delay:-3s}
+@keyframes flota{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,30px) scale(1.12)}}
+/* la etiqueta verde respira */
+.dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:currentColor;animation:late 1.8s ease-in-out infinite}
+@keyframes late{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+/* el botón principal tiene un brillo que pasa */
+.brillo{position:relative;overflow:hidden}
+.brillo::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:brilla 3.6s ease-in-out infinite;animation-delay:1.5s}
+@keyframes brilla{0%{left:-60%}35%,100%{left:130%}}
+/* la vista previa de la app flota suave */
+.shot-in{animation:sube 6s ease-in-out infinite;animation-delay:1.4s}
+@keyframes sube{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.shot-side span{transition:background .4s,color .4s}
+.rec{animation:aparece .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:1.6s}
+@keyframes aparece{from{opacity:0;transform:translateY(8px) scale(.98)}}
+/* íconos de apps: saltan al pasar el mouse */
+.apps a:hover .ic{animation:salta .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes salta{0%{transform:scale(1)}40%{transform:scale(1.15) rotate(-6deg)}100%{transform:scale(1)}}
+/* tarjetas de funciones: el ícono gira un poquito */
+.fi{transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s}
+.feat:hover .fi{transform:rotate(-8deg) scale(1.12);background:var(--mint);color:#12352B}
+.feat .go{transition:transform .25s}.feat:hover .go{transform:translateX(5px)}
+/* números de los pasos hacen pop al aparecer */
+.step::before{transition:transform .6s cubic-bezier(.3,1.6,.5,1) .25s;transform:scale(.4)}
+.step.on::before{transform:scale(1)}
+.step{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.step:hover{box-shadow:0 14px 30px rgba(0,0,0,.08)}
+/* chips de tipos de negocio entran en cascada */
+.band.on .chips span{animation:chip .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*60ms + .2s)}
+@keyframes chip{from{opacity:0;transform:translateY(10px) scale(.9)}}
+.chips span{transition:background .2s,transform .2s}.chips span:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+/* planes se levantan y el recomendado brilla */
+.plan{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.plan.on:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.12)}
+.plan .tagp{animation:late 2.4s ease-in-out infinite}
+/* preguntas: la respuesta entra suave */
+.faq details[open] p{animation:aparece .35s ease both}
+.faq summary::after{transition:transform .3s}.faq details[open] summary::after{transform:rotate(180deg)}
 @media(max-width:480px){.right .btn{padding:.55em .85em;min-height:42px;font-size:.88em}.brand{font-size:1.1em}.hamb{padding:0 .6em}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.w,.bars i{animation:none}.rv{opacity:1;transform:none;transition:none}.feat,.btn,.apps a{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.w,.bars i,.blob,.dot,.brillo::after,.shot-in,.rec,.apps a:hover .ic,.band.on .chips span,.plan .tagp,.faq details[open] p{animation:none}.rv{opacity:1;transform:none;transition:none}.feat,.btn,.apps a,.fi,.plan,.step,.step::before,.chips span{transition:none}.step::before{transform:none}.prog{display:none}}
 </style>
 </head>
 <body>
+<div class="prog" id="prog" aria-hidden="true"></div>
 <header id="top">
 <div class="wrap nav">
  <a class="brand" href="/" aria-label="Vendora, inicio"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</a>
@@ -133,15 +180,16 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <main>
 <div class="wrap hero">
- <div class="tag rv">● Hecho para negocios en Colombia</div>
+ <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span><span class="blob b3" aria-hidden="true"></span>
+ <div class="tag rv"><span class="dot" aria-hidden="true"></span> Hecho para negocios en Colombia</div>
  <h1 id="h1">Tu negocio crece cuando tus números están claros</h1>
  <p class="sub rv" style="--i:3">Ventas, inventario, clientes, WhatsApp, gastos, empleados y un balance con recomendaciones. Todo en un solo lugar, fácil para cualquier edad.</p>
- <form class="lead rv" style="--i:5" id="leadForm"><label for="leadMail" style="position:absolute;left:-9999px">Tu correo</label><input id="leadMail" type="email" required placeholder="Escribe el correo de tu negocio" autocomplete="email" inputmode="email"><button class="btn" type="submit">Empezar gratis</button></form>
+ <form class="lead rv" style="--i:5" id="leadForm"><label for="leadMail" style="position:absolute;left:-9999px">Tu correo</label><input id="leadMail" type="email" required placeholder="Escribe el correo de tu negocio" autocomplete="email" inputmode="email"><button class="btn brillo" type="submit">Empezar gratis</button></form>
  <div class="fine rv" style="--i:6">Sin tarjeta para probar · Funciona en el celular y en el computador · Tus datos son tuyos</div>
  <div class="shot rv" style="--i:7" aria-hidden="true"><div class="shot-in">
   <div class="shot-side"><span class="on">Inicio</span><span>Registrar venta</span><span>Clientes</span><span>Inventario</span><span>Gastos y empleados</span><span>Cuentas y balance</span><span>Estudio de mercado</span><span>Conexiones</span></div>
   <div class="shot-main"><div style="font-family:'Space Grotesk';font-weight:700;font-size:1.3em">Buenas tardes, Andrea</div>
-   <div class="kp"><div>Ventas del mes<b>$8,4 M</b></div><div>Ganancia<b>$2,1 M</b></div><div>Clientes nuevos<b>14</b></div><div>Por agotarse<b>3</b></div></div>
+   <div class="kp"><div>Ventas del mes<b data-n="8.4" data-f="m">$8,4 M</b></div><div>Ganancia<b data-n="2.1" data-f="m">$2,1 M</b></div><div>Clientes nuevos<b data-n="14">14</b></div><div>Por agotarse<b data-n="3">3</b></div></div>
    <div class="bars" id="bars"></div>
    <div class="rec">Recomendación: 5 clientes llevan tiempo sin comprar. Escríbeles por WhatsApp antes del Día de la Madre.</div></div></div></div>
 </div>
@@ -234,7 +282,7 @@ const $=s=>document.querySelector(s);
 $('#feats').innerHTML=FEATS.map((f,i)=>`<a class="feat rv" style="--i:${i%3}" href="/app#${f[3]}"><span class="fi">${fi(f[0])}</span><h3>${f[1]}</h3><p>${f[2]}</p><span class="go">Ver cómo funciona →</span></a>`).join('');
 $('#apps').innerHTML=Object.entries(IC).map(([k,v],i)=>`<a class="rv" style="--i:${i}" href="${v[3]}"${ext(v[3])}>${ic(k)}${v[2]}</a>`).join('');
 $('#plans').innerHTML=PLANES.map((p,i)=>`<div class="plan rv${p[4]?' rec':''}" style="--i:${i}">${p[4]?'<span class="tagp">El más escogido</span>':''}<h3 style="font-size:1.4em">${p[0]}</h3><div style="color:var(--mut)">${p[2]}</div><div><span class="price">${fmt(p[1])}</span> <span style="color:var(--mut)">/ mes</span></div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="${p[4]?'btn':'btn2'}" href="/app#planes">Escoger ${p[0]}</a></div>`).join('');
-$('#nichos').innerHTML=NICHOS.map(n=>`<span>${n}</span>`).join('');
+$('#nichos').innerHTML=NICHOS.map((n,i)=>`<span style="--i:${i}">${n}</span>`).join('');
 $('#faq').innerHTML=FAQ.map((q,i)=>`<details class="rv" style="--i:${i%3}"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 $('#bars').innerHTML=[34,48,40,62,55,70,58,76,68,84,79,92].map((h,i)=>`<i class="${i===11?'t':''}" style="height:${h}%;--i:${i}"></i>`).join('');
 $('#pProducto').innerHTML=FEATS.slice(0,8).map(f=>`<a href="/app#${f[3]}"><span class="fi" style="width:36px;height:36px;border-radius:10px">${fi(f[0])}</span><span><strong>${f[1]}</strong><small>${f[2].split('.')[0]}.</small></span></a>`).join('');
@@ -251,7 +299,17 @@ document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forE
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false');x.firstElementChild.focus()})});
 const hd=$('header'),hb=$('.hamb');hb.addEventListener('click',()=>{const o=hd.classList.toggle('abierto');hb.setAttribute('aria-expanded',String(o));hb.textContent=o?'Cerrar':'Menú'});
 document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('abierto');hb.setAttribute('aria-expanded','false');hb.textContent='Menú'}));
-addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>8),{passive:true});
+const prog=$('#prog');
+const alBajar=()=>{hd.classList.toggle('sc',scrollY>8);const t=document.documentElement.scrollHeight-innerHeight;prog.style.setProperty('--p',t>0?Math.min(1,scrollY/t):0)};
+addEventListener('scroll',alBajar,{passive:true});alBajar();
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// los números de la vista previa cuentan hacia arriba
+if(!quieto){const nums=document.querySelectorAll('.kp b[data-n]');const fmtN=(v,f)=>f==='m'?'$'+v.toFixed(1).replace('.',',')+' M':String(Math.round(v));
+ nums.forEach(b=>b.textContent=fmtN(0,b.dataset.f));
+ setTimeout(()=>{const t0=performance.now(),dur=1400;const paso=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);nums.forEach(b=>b.textContent=fmtN(+b.dataset.n*e,b.dataset.f));if(k<1)requestAnimationFrame(paso)};requestAnimationFrame(paso)},900);
+ // el menú de la vista previa cambia solo, como si alguien la usara
+ const items=[...document.querySelectorAll('.shot-side span')];let cur=0;
+ setInterval(()=>{if(document.hidden)return;items[cur].classList.remove('on');cur=(cur+1)%Math.min(items.length,5);items[cur].classList.add('on')},2600);}
 // correo: se guarda en este navegador para llenar la configuración inicial de la app
 $('#leadForm').addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('vendora.lead',JSON.stringify({email:$('#leadMail').value.trim()}))}catch(err){}location.href='/app'});
 }
