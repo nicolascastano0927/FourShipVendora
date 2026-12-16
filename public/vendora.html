@@ -726,7 +726,7 @@ function impApply(){const opt=UI.impOpt,res=[],now=()=>new Date().toISOString();
   else if(T==='empleados')ok.forEach(o=>{const cd=x=>String(x||'').replace(/\D/g,'');const ex=D.empleados.find(e=>(o.ced&&cd(e.ced)&&cd(e.ced)===cd(o.ced))||nrm(e.n)===nrm(o.n));
    const v={n:o.n,ced:o.ced||'',tel:o.tel||'',email:o.email||'',cargo:o.cargo||'',sal:Math.max(0,Math.round(o.sal||0))};
    if(ex){if(!opt.upd){sk++;return}Object.keys(v).forEach(k=>{if(k in o)ex[k]=v[k]});if(o.ingreso)ex.ingreso=o.ingreso;up++}else{D.empleados.push({id:nid(),ingreso:o.ingreso||now(),...v});nu++}});
-  else if(T==='gastos')ok.forEach(o=>{let cat='Otros';if(o.cat){const n=nrm(o.cat);cat=D.cfg.cats.find(c=>nrm(c)===n)||D.cfg.cats.find(c=>nrm(c).split(' ')[0]===n.split(' ')[0])||cap(o.cat)}if(!D.cfg.cats.includes(cat))D.cfg.cats.push(cat);
+  else if(T==='gastos')ok.forEach(o=>{let cat='Otros';if(o.cat){const n=nrm(o.cat);cat=D.cfg.cats.find(c=>nrm(c)===n)||D.cfg.cats.find(c=>nrm(c).split(' ')[0]===n.split(' ')[0])||D.cfg.cats.find(c=>nrm(c).split(' ').some(w=>w.length>3&&n.split(' ').includes(w)))||cap(o.cat)}if(!D.cfg.cats.includes(cat))D.cfg.cats.push(cat);
    const f=o.fecha||now(),desc=o.desc||cat;if(D.egresos.some(e=>isoDay(e.fecha)===isoDay(f)&&e.v===Math.round(o.v)&&nrm(e.desc)===nrm(desc))){sk++;return}
    D.egresos.push({id:nid(),fecha:f,cat,desc,v:Math.round(o.v),pago:pick(o.pago,PAGOS,'Efectivo'),recibo:o.recibo||'',prov:o.prov||'',emp:null,fijo:null});nu++});
   else if(T==='ventas'){const groups=new Map();ok.forEach((o,i)=>{const key=o.fac?'f:'+o.fac:'r:'+i;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(o)});
