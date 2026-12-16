@@ -157,8 +157,31 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 /* preguntas: la respuesta entra suave */
 .faq details[open] p{animation:aparece .35s ease both}
 .faq summary::after{transition:transform .3s}.faq details[open] summary::after{transform:rotate(180deg)}
+/* ---------- funciones más visuales ---------- */
+#funciones{position:relative;isolation:isolate}
+#funciones::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(color-mix(in srgb,var(--accT) 28%,transparent) 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000,transparent);opacity:.5;animation:puntos 30s linear infinite}
+@keyframes puntos{to{background-position:26px 26px}}
+.feat{position:relative;overflow:hidden;isolation:isolate}
+.feat::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--c) 22%,transparent),transparent 70%)}
+.feat:hover::before{opacity:1}
+.feat::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 30%,transparent));transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.feat.on::after{transform:scaleX(.25);transition-delay:calc(var(--i,0)*90ms + .3s)}
+.feat:hover::after{transform:scaleX(1);transition-delay:0s}
+.feat:hover{border-color:var(--c)}
+.feat .fi{width:56px;height:56px;border-radius:16px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 40%,transparent)}
+.feat .fi svg{width:26px;height:26px}
+.feat.on .fi{animation:icEntra .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i,0)*90ms + .15s)}
+@keyframes icEntra{from{transform:scale(0) rotate(-25deg)}}
+.feat:hover .fi{background:var(--c);color:#fff;transform:rotate(-8deg) scale(1.12);animation:anillo 1.2s ease-out infinite}
+@keyframes anillo{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 45%,transparent)}to{box-shadow:0 0 0 14px transparent}}
+.feat .go{color:var(--c)}
+.feat .mini{display:flex;align-items:flex-end;gap:3px;height:26px;margin-top:.2em}
+.feat .mini i{flex:1;max-width:10px;border-radius:3px 3px 0 0;background:color-mix(in srgb,var(--c) 35%,transparent);height:var(--h);transform-origin:bottom;transform:scaleY(.15);transition:transform .5s cubic-bezier(.3,1.4,.5,1),background .3s;transition-delay:calc(var(--j)*35ms)}
+.feat.on .mini i{transform:scaleY(1)}
+.feat:hover .mini i{background:var(--c);animation:sube2 .9s ease-in-out infinite alternate;animation-delay:calc(var(--j)*80ms)}
+@keyframes sube2{to{transform:scaleY(.55)}}
 @media(max-width:480px){.right .btn{padding:.55em .85em;min-height:42px;font-size:.88em}.brand{font-size:1.1em}.hamb{padding:0 .6em}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.w,.bars i,.blob,.dot,.brillo::after,.shot-in,.rec,.apps a:hover .ic,.band.on .chips span,.plan .tagp,.faq details[open] p{animation:none}.rv{opacity:1;transform:none;transition:none}.feat,.btn,.apps a,.fi,.plan,.step,.step::before,.chips span{transition:none}.step::before{transform:none}.prog{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.w,.bars i,.blob,.dot,.brillo::after,.shot-in,.rec,.apps a:hover .ic,.band.on .chips span,.plan .tagp,.faq details[open] p,#funciones::before,.feat.on .fi,.feat:hover .fi,.feat:hover .mini i{animation:none}.feat::after,.feat .mini i{transition:none}.feat .mini i{transform:none}.rv{opacity:1;transform:none;transition:none}.feat,.btn,.apps a,.fi,.plan,.step,.step::before,.chips span{transition:none}.step::before{transform:none}.prog{display:none}}
 </style>
 </head>
 <body>
@@ -279,7 +302,10 @@ const fmt=n=>'$'+n.toLocaleString('es-CO');
 const NICHOS=['Ropa y calzado','Ferreterías','Minimercados','Droguerías','Papelerías','Accesorios y joyería','Cosméticos','Tecnología','Mascotas','Panaderías'];
 const FAQ=[['¿Necesito tarjeta para probar?','No. Entras gratis, pruebas con datos de ejemplo o con los tuyos, y solo pagas cuando escoges un plan.'],['¿Funciona en el celular?','Sí. Vendora funciona en el navegador del celular, la tablet o el computador. No tienes que instalar nada.'],['¿Puedo subir lo que ya tengo en Excel?','Sí. Subes tu archivo y Vendora reconoce solo tus productos, clientes, ventas, gastos y empleados. También puedes sacar tus datos en Excel o PDF.'],['¿Cómo pago?','Con tarjeta de crédito o débito, PSE, Nequi o Bre-B. Puedes pagar mes a mes o el año completo con 2 meses gratis.'],['¿Quién ve mis datos?','Solo tú. Tus datos son tuyos y puedes exportarlos cuando quieras.'],['¿Sirve para mi tipo de negocio?','Si vendes productos, sí: Vendora se adapta a tus categorías, gastos, empleados y canales de venta.']];
 const $=s=>document.querySelector(s);
-$('#feats').innerHTML=FEATS.map((f,i)=>`<a class="feat rv" style="--i:${i%3}" href="/app#${f[3]}"><span class="fi">${fi(f[0])}</span><h3>${f[1]}</h3><p>${f[2]}</p><span class="go">Ver cómo funciona →</span></a>`).join('');
+const COL=['#2FB383','#3B82F6','#A855F7','#25C24A','#F59E0B','#14B8A6','#EC4899','#1D9F5F','#F97316','#6366F1','#1A73E8','#EAB308'];
+const mini=i=>'<span class="mini" aria-hidden="true">'+Array.from({length:9},(_,j)=>`<i style="--h:${30+((i*37+j*53)%70)}%;--j:${j}"></i>`).join('')+'</span>';
+$('#feats').innerHTML=FEATS.map((f,i)=>`<a class="feat rv" style="--i:${i%3};--c:${COL[i%COL.length]}" href="/app#${f[3]}"><span class="fi">${fi(f[0])}</span><h3>${f[1]}</h3><p>${f[2]}</p>${mini(i)}<span class="go">Ver cómo funciona →</span></a>`).join('');
+document.querySelectorAll('.feat').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 $('#apps').innerHTML=Object.entries(IC).map(([k,v],i)=>`<a class="rv" style="--i:${i}" href="${v[3]}"${ext(v[3])}>${ic(k)}${v[2]}</a>`).join('');
 $('#plans').innerHTML=PLANES.map((p,i)=>`<div class="plan rv${p[4]?' rec':''}" style="--i:${i}">${p[4]?'<span class="tagp">El más escogido</span>':''}<h3 style="font-size:1.4em">${p[0]}</h3><div style="color:var(--mut)">${p[2]}</div><div><span class="price">${fmt(p[1])}</span> <span style="color:var(--mut)">/ mes</span></div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="${p[4]?'btn':'btn2'}" href="/app#planes">Escoger ${p[0]}</a></div>`).join('');
 $('#nichos').innerHTML=NICHOS.map((n,i)=>`<span style="--i:${i}">${n}</span>`).join('');
