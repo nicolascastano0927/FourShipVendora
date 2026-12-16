@@ -100,6 +100,9 @@ textarea.in{min-height:7em;resize:vertical}
 .cart{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5em;padding:.5em 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.side{flex-basis:100%;flex-direction:row;overflow-x:auto;padding:.5em .6em}.side>.mut,.side .plan{display:none}#navlist{flex-direction:row!important}.nav{width:auto;white-space:nowrap;flex:none;min-height:44px}.main{flex-basis:100%}}
 @media(max-width:600px){.top{padding:.5em .8em}}
+.aviso-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6em 1em;padding:.6em 1.2em;background:var(--g,#E3F1EB);color:var(--gI,#0B5944);font-size:.92em;border-bottom:1px solid var(--line)}
+.aviso-bar[hidden]{display:none}
+.aviso-bar .btn2{color:inherit;border-color:currentColor}
 .copiar{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.copiar:hover{background:var(--card2,rgba(127,127,127,.12));color:var(--ink)}.copiar.hecho{background:var(--acc);border-color:var(--acc);color:#fff}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 #pay{position:fixed;inset:0;z-index:25;background:var(--bg);overflow:auto}
@@ -166,6 +169,7 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 <a class="brand" href="/" title="Ir a la página de inicio de Vendora" style="color:inherit;text-decoration:none"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</a>
 <a class="easyb" href="#planes" style="text-decoration:none;display:inline-flex;align-items:center">Planes y pago</a><span id="quien" hidden style="color:#DCEBE4;font-size:.9em;font-weight:600"></span><a class="easyb" id="salir" href="/logout" hidden style="text-decoration:none;display:inline-flex;align-items:center">Cerrar sesión</a>
 </header>
+<div class="aviso-bar" id="setupBar" hidden><span><strong>Te falta configurar tu negocio.</strong> Hazlo cuando quieras: el nombre, tu meta y tus datos.</span><span class="row" style="gap:.5em"><button class="btn sm" type="button" data-act="setupAbrir">Configurar ahora</button><a class="btn2 sm" id="setupLogin" href="/login" hidden>Iniciar sesión</a></span></div>
 
 <div class="app">
 <nav class="side" aria-label="Menú de la app">
@@ -196,7 +200,7 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 <label><span class="note">WhatsApp del negocio</span><input class="in" name="wa" type="tel" inputmode="tel" placeholder="Ej: 300 123 4567"></label>
 <label><span class="note">Correo del negocio</span><input class="in" name="email" type="email" inputmode="email" placeholder="Ej: hola@tunegocio.com"></label>
 </div>
-<div class="row"><button class="btn" type="submit">Empezar</button><button class="btn2" type="button" data-act="demo">Probar con datos de ejemplo</button></div>
+<div class="row"><button class="btn" type="submit">Empezar</button><button class="btn2" type="button" data-act="demo">Probar con datos de ejemplo</button><button class="btn2" type="button" data-act="setupSaltar">Saltar por ahora</button></div>
 <div class="note">Tus datos se guardan en este navegador. Nadie más los ve.</div>
 </form>
 </div>
@@ -1153,7 +1157,8 @@ function render(keepFocus){
  $('#subtitle').textContent=cur==='inicio'?'Así va '+(D.cfg.negocio||'tu negocio')+' hoy.':SUB[cur];
  $('#view').innerHTML=VIEWS[cur]();
  if(keepFocus&&fid){const el=document.getElementById(fid);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
- $('#setup').hidden=!!D.cfg.negocio;
+ {let salto=false;try{salto=sessionStorage.getItem('vendora.saltarSetup')==='1'}catch(e){}
+  $('#setup').hidden=!!D.cfg.negocio||salto;$('#setupBar').hidden=!!D.cfg.negocio||!salto;$('#setupLogin').hidden=!!window.VSES}
  showPay();
 }
 function route(){let h=location.hash.slice(1);if(h==='admin'){PU.skip=true;store.set('vendora.admin',true);PU.open=false;h='inicio';try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(e){}}if(h==='planes'){PU.open=true;if(PU.step==='ok')PU.step='planes'}const nx=VIEWS[h]?h:'inicio';if(nx!==cur){UI.q='';UI.editP=null;UI.editE=null;UI.editEmp=null}cur=nx;UI.confirmDel=null;UI.confirmReset=false;if(cur!=='venta')UI.ventaOk='';render();animView();window.scrollTo(0,0)}
@@ -1218,6 +1223,8 @@ document.addEventListener('click',e=>{
  case 'importShow':$('#importBox').hidden=false;break;
  case 'import':try{const v2=JSON.parse($('#importTxt').value);if(!v2.cfg)throw 0;D=Object.assign(blank(),v2);commit('Respaldo cargado')}catch(err){toast('Ese respaldo no es válido')}break;
  case 'reset':if(!UI.confirmReset){UI.confirmReset=true;render();break}D=blank();UI.confirmReset=false;save();location.hash='inicio';render();break;
+ case 'setupSaltar':try{sessionStorage.setItem('vendora.saltarSetup','1')}catch(err){}render();toast('Listo. Configura tu negocio cuando quieras.');break;
+ case 'setupAbrir':try{sessionStorage.removeItem('vendora.saltarSetup')}catch(err){}render();break;
  case 'demo':D=demo();save();UI.cart=[];location.hash='inicio';render();toast('Datos de ejemplo cargados. Bórralos en Configuración.');break;
  }
 });
