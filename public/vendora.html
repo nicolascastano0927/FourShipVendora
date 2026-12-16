@@ -100,6 +100,7 @@ textarea.in{min-height:7em;resize:vertical}
 .cart{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5em;padding:.5em 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.side{flex-basis:100%;flex-direction:row;overflow-x:auto;padding:.5em .6em}.side>.mut,.side .plan{display:none}#navlist{flex-direction:row!important}.nav{width:auto;white-space:nowrap;flex:none;min-height:44px}.main{flex-basis:100%}}
 @media(max-width:600px){.top{padding:.5em .8em}}
+.rap{display:flex;flex-direction:column;gap:.3em}.rap-top{display:flex;justify-content:space-between;gap:1em;align-items:baseline}.rap-top b{font-family:'Space Grotesk';font-size:1.1em}.rap .t{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.rap .t i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
 .bprod{display:inline-block;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;margin-left:.25em}
 .aviso-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6em 1em;padding:.6em 1.2em;background:var(--g,#E3F1EB);color:var(--gI,#0B5944);font-size:.92em;border-bottom:1px solid var(--line)}
 .aviso-bar[hidden]{display:none}
@@ -540,7 +541,18 @@ function vInventario(){
  ${list.length?list.map(p=>{const st=stOf(p),mg=p.p?Math.round((1-p.k/p.p)*100):0;return `<tr><td><div style="font-weight:600">${esc(p.n)}</div><div class="note">${p.var?esc(p.var)+' · ':''}Mínimo ${p.m}</div></td><td>${esc(p.cat)}</td><td><div class="row" style="gap:.4em;flex-wrap:nowrap"><button class="btn2 sm" data-act="pMinus" data-id="${p.id}" aria-label="Quitar una unidad de ${esc(p.n)}">−</button><strong style="min-width:2em;text-align:center;font-size:1.1em">${p.s}</strong><button class="btn2 sm" data-act="pPlus" data-id="${p.id}" aria-label="Sumar una unidad a ${esc(p.n)}">+</button></div></td><td>${fmt(p.p)}</td><td>${p.k?mg+' %':'—'}</td><td><span class="chip ${st[1]}">${st[0]}</span></td><td><div class="row" style="gap:.35em;flex-wrap:nowrap">${p.s<=p.m&&provTel(p)?btnPedir([p],'Pedir'):''}<button class="btn2 sm" data-act="pEdit" data-id="${p.id}">Editar</button></div></td></tr>`}).join(''):'<tr><td colspan="7" class="mut" style="text-align:center;padding:1.5em">No hay productos con ese filtro.</td></tr>'}</tbody></table></div>
  <div class="row" style="align-items:stretch;gap:1.2em"><div class="card" style="flex:1 1 320px"><h2 style="margin:0 0 .5em;font-size:1.1em">Unidades por categoría</h2>${hbHTML(byCat.map(c=>[c[0],c[1]]))}</div>
  <div class="card" style="flex:1 1 320px"><h2 style="margin:0 0 .5em;font-size:1.1em">Plata guardada en inventario</h2>${hbHTML(byCat.map(c=>[c[0],c[2],fmt(c[2])]),'#3B7DD8')}<div class="note" style="margin-top:.5em">Calculado con lo que te costó cada producto.</div></div>
+ ${rapidosCard()}
  <div class="card" style="flex:1 1 300px"><h2 style="margin:0 0 .4em;font-size:1.1em">Últimos movimientos</h2>${D.movs.length?D.movs.slice(0,6).map(l=>`<div class="gl"><div><strong>${esc(l.n)}</strong><div class="note">${new Date(l.fecha).toLocaleDateString('es-CO',{day:'numeric',month:'short'})} · ${esc(l.why)}</div></div><span style="font-weight:700" class="${l.d>0?'pos':'neg'}">${l.d>0?'+':''}${l.d}</span></div>`).join(''):'<p class="mut">Aquí verás las entradas y salidas.</p>'}</div></div>`}
+
+// Lo que más rápido se acaba: ventas de los últimos 30 días frente a lo que queda.
+// % vendido = vendido / (vendido + lo que queda). Días que alcanza = lo que queda ÷ ventas por día.
+function rapidosCard(){const DIAS=30,vend={};
+ D.ventas.forEach(v=>{if(daysAgo(v.fecha)>=DIAS)return;(v.items||[]).forEach(i=>{if(i.pid==null)return;vend[i.pid]=(vend[i.pid]||0)+(+i.q||1)})});
+ const rows=D.productos.map(p=>{const sold=vend[p.id]||0,st=Math.max(0,+p.s||0),pct=sold+st?Math.round(sold/(sold+st)*100):0,dia=sold/DIAS,dl=dia?st/dia:Infinity;return {p,sold,st,pct,dl}}).filter(r=>r.sold>0).sort((a,b)=>a.dl-b.dl||b.pct-a.pct).slice(0,6);
+ const body=rows.length?rows.map(r=>{const c=r.st===0?'#8A8F94':r.dl<=7?'#D6455D':r.dl<=21?'#E8833A':'#1E7A5F',d=r.st===0?'Agotado':r.dl<1?'Se acaba hoy':'Alcanza ~'+Math.round(r.dl)+' día'+(Math.round(r.dl)===1?'':'s');
+  return `<div class="rap"><div class="rap-top"><span><strong>${esc(r.p.n)}</strong>${r.p.var?' <span class="note">'+esc(r.p.var)+'</span>':''}</span><b style="color:${c}">${r.pct}%</b></div><span class="t"><i style="width:${r.pct}%;background:${c}"></i></span><div class="note">${r.sold} vendidos en 30 días · quedan ${r.st} · <span style="color:${c};font-weight:700">${d}</span></div></div>`}).join('')
+  :'<p class="mut" style="margin:0">Cuando registres ventas, aquí verás qué se acaba más rápido.</p>';
+ return `<div class="card col" style="flex:1 1 320px;gap:.7em"><h2 style="margin:0;font-size:1.1em">Lo que más rápido se acaba</h2>${body}<div class="note">El % es cuánto se vendió en los últimos 30 días de lo que tenías. Rojo: alcanza 7 días o menos.</div></div>`}
 
 function vCuentas(){
  const t=new Date(),y=t.getFullYear(),m=t.getMonth(),c=monthData(y,m),pe=pendientes(y,m);
