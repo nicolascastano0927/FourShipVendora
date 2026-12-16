@@ -101,6 +101,8 @@ textarea.in{min-height:7em;resize:vertical}
 .cart{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5em;padding:.5em 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.side{flex-basis:100%;flex-direction:row;overflow-x:auto;padding:.5em .6em}.side>.mut,.side .plan{display:none}#navlist{flex-direction:row!important}.nav{width:auto;white-space:nowrap;flex:none;min-height:44px}.main{flex-basis:100%}}
 @media(max-width:600px){.top{padding:.5em .8em}}
+.rap{display:flex;flex-direction:column;gap:.3em}.rap-top{display:flex;justify-content:space-between;gap:1em;align-items:baseline}.rap-top b{font-family:'Space Grotesk';font-size:1.1em}.rap .t{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.rap .t i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.bprod{display:inline-block;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;margin-left:.25em}
 .aviso-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6em 1em;padding:.6em 1.2em;background:var(--g,#E3F1EB);color:var(--gI,#0B5944);font-size:.92em;border-bottom:1px solid var(--line)}
 .aviso-bar[hidden]{display:none}
 .aviso-bar .btn2{color:inherit;border-color:currentColor}
@@ -297,7 +299,9 @@ function toast(t){const e=document.createElement('div');e.className='toast';e.se
 const daysAgo=iso=>Math.floor((Date.now()-new Date(iso).getTime())/DAY);
 const sameMonth=(d,y,m)=>d.getFullYear()===y&&d.getMonth()===m;
 const telWa=t=>{let d=String(t||'').replace(/\D/g,'');if(d.length===10&&d[0]==='3')d='57'+d;return d};
-const fill=(tpl,c)=>tpl.replace(/\{nombre\}/g,(c.n||'').split(' ')[0]).replace(/\{negocio\}/g,D.cfg.negocio||'nuestro negocio').replace(/\{gusta\}/g,c.gusta?' de '+c.gusta.toLowerCase():'');
+// El producto que más ha comprado el cliente (según sus ventas). Si no ha comprado, lo que le gusta.
+const topProd=c=>{const n={};D.ventas.forEach(v=>{if(v.cli!==c.id)return;(v.items||[]).forEach(i=>{const p=i.pid!=null?D.productos.find(x=>x.id===i.pid):null;const k=(p?p.n:i.n||'').trim();if(k)n[k]=(n[k]||0)+(+i.q||1)})});const t=Object.entries(n).sort((a,b)=>b[1]-a[1])[0];return t?t[0]:(c.gusta||'').trim()};
+const fill=(tpl,c)=>{const pr=topProd(c);return tpl.replace(/\{nombre\}/g,(c.n||'').split(' ')[0]).replace(/\{negocio\}/g,D.cfg.negocio||'nuestro negocio').replace(/\{gusta\}/g,pr?' de '+pr.toLowerCase():'')};
 const waLink=(c,msg)=>'https://wa.me/'+telWa(c.tel)+'?text='+encodeURIComponent(msg);
 const tipo=()=>TIPOS[D.cfg.tipo]||TIPOS.otro;
 const cats=()=>[...new Set([...tipo().cats,...D.productos.map(p=>p.cat)])];
@@ -472,12 +476,44 @@ function vClientes(){
  <div class="row" style="gap:.5em">${['Todos',...SEGS.map(s=>s[0])].map(g=>{const n=g==='Todos'?cs.length:cs.filter(x=>x.seg===g).length;return n||g==='Todos'?`<button class="btn2 sm" data-act="seg" data-v="${g}" aria-pressed="${UI.seg===g}">${g} · ${n}</button>`:''}).join('')}</div>
  <div id="cliFormBox" hidden>${addCliForm()}</div></div>
  <div class="row" style="align-items:flex-start;gap:1.2em"><div class="scroll" style="flex:2 1 520px"><table style="min-width:640px"><thead><tr><th style="width:28%">Cliente</th><th style="width:14%">Grupo</th><th style="width:16%">Última compra</th><th style="width:14%">Ha comprado</th><th style="width:14%">Le gusta</th><th style="width:14%">Acción</th></tr></thead><tbody>
- ${list.length?list.map(s=>`<tr><td><div style="font-weight:600">${esc(s.c.n)}</div><div class="note">${esc(s.c.tel)||'Sin celular'}${s.c.aut?'':' · sin autorización'}</div></td><td><span class="chip ${segClass[s.seg]}">${s.seg}</span></td><td>${s.days==null?'—':s.days===0?'Hoy':'Hace '+s.days+(s.days===1?' día':' días')}</td><td>${fmt(s.tot)}<div class="note">${s.n} compra${s.n===1?'':'s'}</div></td><td>${esc(cap(s.c.gusta))||'—'}</td><td><button class="${D.mensajes.some(m=>m.cli===s.c.id&&daysAgo(m.fecha)<7)?'btn2':'btn'} sm" data-act="write" data-id="${s.c.id}">Escribir</button></td></tr>`).join(''):'<tr><td colspan="6" class="mut" style="text-align:center;padding:1.5em">No hay clientes con ese filtro.</td></tr>'}</tbody></table></div>
+ ${list.length?list.map(s=>`<tr><td><div style="font-weight:600">${esc(s.c.n)}</div><div class="note">${esc(s.c.tel)||'Sin celular'}${s.c.aut?'':' · sin autorización'}</div></td><td><span class="chip ${segClass[s.seg]}">${s.seg}</span></td><td>${s.days==null?'—':s.days===0?'Hoy':'Hace '+s.days+(s.days===1?' día':' días')}</td><td>${fmt(s.tot)}<div class="note">${s.n} compra${s.n===1?'':'s'}</div></td><td>${esc(cap(s.c.gusta))||'—'}</td><td><button class="${D.mensajes.some(m=>m.cli===s.c.id&&daysAgo(m.fecha)<7)?'btn2':'btn'} sm" data-act="write" data-id="${s.c.id}" title="Escribirle sobre ${esc(topProd(s.c)||'tus novedades')}">${topProd(s.c)?'Escribir sobre <span class="bprod">'+esc(cap(topProd(s.c)))+'</span>':'Escribir'}</button></td></tr>`).join(''):'<tr><td colspan="6" class="mut" style="text-align:center;padding:1.5em">No hay clientes con ese filtro.</td></tr>'}</tbody></table></div>
  <div class="card col" style="flex:1 1 300px;gap:.8em">${sel?`<h3 style="margin:0;font-size:1.15em">Mensaje para ${esc(sel.c.n.split(' ')[0])}</h3>
  ${sel.c.tel?`<label><span class="note">Puedes editarlo antes de enviarlo</span><textarea id="msgEdit" class="in" rows="6" style="background:var(--g);border-color:transparent">${esc(msg)}</textarea></label><div class="row"><a class="btn" id="waBtn" href="${esc(waLink(sel.c,msg))}" target="_blank" rel="noopener" data-act="sent" data-id="${sel.c.id}">Abrir en WhatsApp</a><button class="btn2" data-act="close">Cerrar</button></div><div class="note">Se abre WhatsApp con el mensaje listo. Tú solo lo envías.</div>`:'<p class="mut">Este cliente no tiene celular guardado.</p><button class="btn2" data-act="close">Cerrar</button>'}
  <button class="btn2 sm danger${UI.confirmDel===sel.c.id?' armed':''}" data-act="cliDel" data-id="${sel.c.id}">${UI.confirmDel===sel.c.id?'Toca otra vez para borrar':'Borrar cliente'}</button>`:`<h3 style="margin:0;font-size:1.1em">Escoge un cliente</h3><div class="mut">Toca “Escribir” y te dejamos el mensaje listo según su grupo y lo que le gusta.</div>`}</div></div>`}
 const addCliForm=()=>`<form id="cliForm" class="col" style="gap:.6em;margin-top:.6em"><div class="fgrid"><label><span class="note">Nombre *</span><input class="in" name="n" required></label><label><span class="note">Celular</span><input class="in" name="tel" type="tel" inputmode="tel"></label><label><span class="note">Qué le gusta</span><input class="in" name="gusta"></label></div><label class="row" style="gap:.5em"><input type="checkbox" name="aut" checked style="width:22px;height:22px">Autoriza mensajes por WhatsApp (Ley 1581)</label><div><button class="btn" type="submit">Guardar cliente</button></div></form>`;
 
+// ---------- proveedor de cada producto y pedido por WhatsApp ----------
+const provTel=p=>p&&p.prov&&telWa(p.prov.tel).length>=10;
+const MAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const provMail=p=>p&&p.prov&&MAIL_RE.test(String(p.prov.mail||'').trim());
+const provOk=p=>provTel(p)||provMail(p);
+const pedQ=p=>Math.max(1,+(p.prov&&p.prov.q)||Math.max(1,(+p.m||0)*2-Math.max(0,+p.s||0)));
+function msgPedido(ps){const pv=ps[0].prov||{},yo=D.cfg.dueno?D.cfg.dueno+' de ':'';
+ return `Hola${pv.n?' '+pv.n:''}, te escribe ${yo}${D.cfg.negocio||'mi negocio'}. Quiero hacer un pedido:\n${ps.map(p=>`• ${pedQ(p)} unidades de ${p.n}${p.var?' ('+p.var+')':''}`).join('\n')}\n¿Me confirmas si lo tienes disponible, el precio y cuándo me llega? Gracias.`}
+const linkPedido=ps=>'https://wa.me/'+telWa(ps[0].prov.tel)+'?text='+encodeURIComponent(msgPedido(ps));
+const mailPedido=ps=>'mailto:'+encodeURIComponent(String(ps[0].prov.mail).trim()).replace('%40','@')+'?subject='+encodeURIComponent('Pedido de '+(D.cfg.negocio||'mi negocio'))+'&body='+encodeURIComponent(msgPedido(ps));
+const MAIL_IC='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:.35em"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+const WA_IC='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:.35em"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>';
+const btnPedir=(ps,txt,cls='btn sm')=>`<a class="${cls}" href="${esc(linkPedido(ps))}" target="_blank" rel="noopener" data-act="pedido" data-id="${ps.map(p=>p.id).join(',')}">${WA_IC}${esc(txt)}</a>`;
+const btnMail=(ps,txt,cls='btn sm')=>`<a class="${cls}" href="${esc(mailPedido(ps))}" data-act="pedido" data-id="${ps.map(p=>p.id).join(',')}">${MAIL_IC}${esc(txt)}</a>`;
+// Botones para pedir según lo que tenga el proveedor: WhatsApp, correo o los dos
+const btnsPedido=(ps,todo)=>{const t=provTel(ps[0]),m=provMail(ps[0]);return `<div class="row" style="gap:.4em;flex:none">${t?btnPedir(ps,todo?'Pedir todo por WhatsApp':'Pedir por WhatsApp'):''}${m?btnMail(ps,todo?'Pedir todo por correo':'Pedir por correo',t?'btn2 sm':'btn sm'):''}</div>`};
+function pedidosCard(){const need=D.productos.filter(p=>p.s<=p.m);if(!need.length)return'';
+ const grupos={};need.filter(provOk).forEach(p=>{const k=(p.prov.n||'').trim().toLowerCase()||telWa(p.prov.tel)||String(p.prov.mail).trim().toLowerCase();(grupos[k]=grupos[k]||[]).push(p)});
+ const sin=need.filter(p=>!provOk(p));
+ return `<div class="card col" style="gap:.6em;border-color:#E8833A"><div><h2 style="margin:0;font-size:1.1em">Pedir al proveedor</h2><div class="note">Estos productos llegaron a su mínimo o se agotaron. El mensaje ya está escrito con la cantidad que pides siempre: solo tocas el botón y lo envías por WhatsApp o por correo, según cómo le escribas a cada proveedor.</div></div>
+ ${Object.values(grupos).map(ps=>`<div class="gl" style="align-items:flex-start"><div style="flex:1 1 260px"><strong>${esc(ps[0].prov.n||'Proveedor')}</strong> <span class="note">${[provTel(ps[0])?esc(ps[0].prov.tel):'',provMail(ps[0])?esc(ps[0].prov.mail):''].filter(Boolean).join(' · ')}</span>
+  <div class="col" style="gap:.25em;margin-top:.3em">${ps.map(p=>{const st=stOf(p);return `<div class="row" style="gap:.4em"><span>${pedQ(p)} × ${esc(p.n)}${p.var?' '+esc(p.var):''}</span><span class="chip ${st[1]}">${st[0]}</span>${p.ped?`<span class="note">Pedido el ${fdate(p.ped)}</span>`:''}</div>`}).join('')}</div>
+  <details style="margin-top:.4em"><summary class="note" style="cursor:pointer">Ver el mensaje</summary><div class="note" style="white-space:pre-line;background:var(--g);color:var(--gI);border-radius:10px;padding:.6em .8em;margin-top:.3em">${esc(msgPedido(ps))}</div></details></div>
+  ${btnsPedido(ps,ps.length>1)}</div>`).join('')}
+ ${sin.length?`<div class="gl"><div style="flex:1 1 260px"><strong>Sin contacto del proveedor</strong><div class="note">${sin.map(p=>esc(p.n)+(p.var?' '+esc(p.var):'')).join(', ')}</div><div class="note">Agrega su celular o su correo en "Editar" para dejar el pedido listo.</div></div><button class="btn2 sm" data-act="pEdit" data-id="${sin[0].id}">Agregar proveedor</button></div>`:''}</div>`}
+const provForm=ep=>{const nombres=[...new Set(D.productos.map(p=>p.prov&&p.prov.n).filter(Boolean))];
+ return `<div class="col" style="gap:.5em;border-top:1px solid var(--line);padding-top:.8em"><strong>Proveedor para pedir más</strong><div class="note">Cuando este producto llegue a su mínimo, Vendora te deja listo el mensaje de pedido por WhatsApp.</div>
+ <div class="fgrid"><label><span class="note">Nombre del proveedor</span><input class="in" name="provN" id="provN" list="provList" autocomplete="off" value="${esc(ep?.prov?.n)}" placeholder="Ej: Confecciones del Valle"><datalist id="provList">${nombres.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label>
+ <label><span class="note">Celular o WhatsApp del proveedor</span><input class="in" name="provTel" id="provTel" type="tel" inputmode="tel" autocomplete="off" value="${esc(ep?.prov?.tel)}" placeholder="Ej: 300 123 4567"></label>
+ <label><span class="note">Correo del proveedor</span><input class="in" name="provMail" id="provMail" type="email" inputmode="email" autocomplete="off" value="${esc(ep?.prov?.mail)}" placeholder="Ej: pedidos@proveedor.com"></label>
+ <label><span class="note">Cantidad que le pides siempre</span><input class="in" name="provQ" type="number" min="1" step="1" value="${ep?.prov?.q||''}" placeholder="Ej: 12"></label></div></div>`};
+document.addEventListener('input',e=>{if(e.target.id!=='provN')return;const n=e.target.value.trim().toLowerCase(),t=$('#provTel'),m=$('#provMail');if(!n)return;const k=D.productos.find(p=>p.prov&&(p.prov.tel||p.prov.mail)&&(p.prov.n||'').toLowerCase()===n);if(!k)return;if(t&&!t.value&&k.prov.tel)t.value=k.prov.tel;if(m&&!m.value&&k.prov.mail)m.value=k.prov.mail});
 function vInventario(){
  const all=D.productos,low=all.filter(p=>p.s>0&&p.s<=p.m).length,out=all.filter(p=>p.s<=0).length;
  const units=all.reduce((a,p)=>a+Math.max(0,p.s),0),val=all.reduce((a,p)=>a+Math.max(0,p.s)*p.k,0),sale=all.reduce((a,p)=>a+Math.max(0,p.s)*p.p,0);
@@ -490,6 +526,7 @@ function vInventario(){
  <label><span class="note">Mínimo para avisar</span><input class="in" name="m" type="number" min="0" value="${ep?ep.m:3}"></label>
  <label><span class="note">Precio de venta</span><input class="in" name="p" type="number" min="0" step="100" required value="${ep?ep.p:''}"></label>
  <label><span class="note">Lo que te costó</span><input class="in" name="k" type="number" min="0" step="100" value="${ep?ep.k:''}"></label></div>
+ ${provForm(ep)}
  <div class="row"><button class="btn" type="submit">Guardar producto</button><button class="btn2" type="button" data-act="pCancel">Cancelar</button>${ep?`<button class="btn2 danger${UI.confirmDel==='p'+ep.id?' armed':''}" type="button" data-act="pDel" data-id="${ep.id}">${UI.confirmDel==='p'+ep.id?'Toca otra vez para borrar':'Borrar producto'}</button>`:''}</div></form>`:'';
  if(!all.length) return form||empty('Aún no tienes productos','Agrega lo que vendes con sus unidades, precio y costo. Así Vendora te avisa cuándo pedir más y calcula tu ganancia.','<button class="btn" data-act="pNew">+ Agregar producto</button>');
  const q=UI.q.toLowerCase();
@@ -500,11 +537,23 @@ function vInventario(){
  <div class="row" style="gap:.5em"><span class="note">Categoría:</span>${['Todas',...byCat.map(c=>c[0])].map(c=>`<button class="btn2 sm" data-act="cat" data-v="${esc(c)}" aria-pressed="${UI.cat===c}">${esc(c)}</button>`).join('')}</div>
  <div class="row" style="gap:.5em"><span class="note">Estado:</span>${[['Todos',all.length],['Por agotarse',low],['Agotado',out]].map(s=>`<button class="btn2 sm" data-act="st" data-v="${s[0]}" aria-pressed="${UI.st===s[0]}">${s[0]} · ${s[1]}</button>`).join('')}</div></div>
  ${form}
- <div class="scroll"><table style="min-width:820px"><thead><tr><th style="width:26%">Producto</th><th style="width:13%">Categoría</th><th style="width:17%">Unidades</th><th style="width:11%">Precio</th><th style="width:9%">Margen</th><th style="width:14%">Estado</th><th style="width:10%"></th></tr></thead><tbody>
- ${list.length?list.map(p=>{const st=stOf(p),mg=p.p?Math.round((1-p.k/p.p)*100):0;return `<tr><td><div style="font-weight:600">${esc(p.n)}</div><div class="note">${p.var?esc(p.var)+' · ':''}Mínimo ${p.m}</div></td><td>${esc(p.cat)}</td><td><div class="row" style="gap:.4em;flex-wrap:nowrap"><button class="btn2 sm" data-act="pMinus" data-id="${p.id}" aria-label="Quitar una unidad de ${esc(p.n)}">−</button><strong style="min-width:2em;text-align:center;font-size:1.1em">${p.s}</strong><button class="btn2 sm" data-act="pPlus" data-id="${p.id}" aria-label="Sumar una unidad a ${esc(p.n)}">+</button></div></td><td>${fmt(p.p)}</td><td>${p.k?mg+' %':'—'}</td><td><span class="chip ${st[1]}">${st[0]}</span></td><td><button class="btn2 sm" data-act="pEdit" data-id="${p.id}">Editar</button></td></tr>`}).join(''):'<tr><td colspan="7" class="mut" style="text-align:center;padding:1.5em">No hay productos con ese filtro.</td></tr>'}</tbody></table></div>
+ ${pedidosCard()}
+ <div class="scroll"><table style="min-width:820px"><thead><tr><th style="width:26%">Producto</th><th style="width:13%">Categoría</th><th style="width:17%">Unidades</th><th style="width:11%">Precio</th><th style="width:9%">Margen</th><th style="width:12%">Estado</th><th style="width:12%"></th></tr></thead><tbody>
+ ${list.length?list.map(p=>{const st=stOf(p),mg=p.p?Math.round((1-p.k/p.p)*100):0;return `<tr><td><div style="font-weight:600">${esc(p.n)}</div><div class="note">${p.var?esc(p.var)+' · ':''}Mínimo ${p.m}</div></td><td>${esc(p.cat)}</td><td><div class="row" style="gap:.4em;flex-wrap:nowrap"><button class="btn2 sm" data-act="pMinus" data-id="${p.id}" aria-label="Quitar una unidad de ${esc(p.n)}">−</button><strong style="min-width:2em;text-align:center;font-size:1.1em">${p.s}</strong><button class="btn2 sm" data-act="pPlus" data-id="${p.id}" aria-label="Sumar una unidad a ${esc(p.n)}">+</button></div></td><td>${fmt(p.p)}</td><td>${p.k?mg+' %':'—'}</td><td><span class="chip ${st[1]}">${st[0]}</span></td><td><div class="row" style="gap:.35em;flex-wrap:nowrap">${p.s<=p.m&&provTel(p)?btnPedir([p],'Pedir'):''}<button class="btn2 sm" data-act="pEdit" data-id="${p.id}">Editar</button></div></td></tr>`}).join(''):'<tr><td colspan="7" class="mut" style="text-align:center;padding:1.5em">No hay productos con ese filtro.</td></tr>'}</tbody></table></div>
  <div class="row" style="align-items:stretch;gap:1.2em"><div class="card" style="flex:1 1 320px"><h2 style="margin:0 0 .5em;font-size:1.1em">Unidades por categoría</h2>${hbHTML(byCat.map(c=>[c[0],c[1]]))}</div>
  <div class="card" style="flex:1 1 320px"><h2 style="margin:0 0 .5em;font-size:1.1em">Plata guardada en inventario</h2>${hbHTML(byCat.map(c=>[c[0],c[2],fmt(c[2])]),'#3B7DD8')}<div class="note" style="margin-top:.5em">Calculado con lo que te costó cada producto.</div></div>
+ ${rapidosCard()}
  <div class="card" style="flex:1 1 300px"><h2 style="margin:0 0 .4em;font-size:1.1em">Últimos movimientos</h2>${D.movs.length?D.movs.slice(0,6).map(l=>`<div class="gl"><div><strong>${esc(l.n)}</strong><div class="note">${new Date(l.fecha).toLocaleDateString('es-CO',{day:'numeric',month:'short'})} · ${esc(l.why)}</div></div><span style="font-weight:700" class="${l.d>0?'pos':'neg'}">${l.d>0?'+':''}${l.d}</span></div>`).join(''):'<p class="mut">Aquí verás las entradas y salidas.</p>'}</div></div>`}
+
+// Lo que más rápido se acaba: ventas de los últimos 30 días frente a lo que queda.
+// % vendido = vendido / (vendido + lo que queda). Días que alcanza = lo que queda ÷ ventas por día.
+function rapidosCard(){const DIAS=30,vend={};
+ D.ventas.forEach(v=>{if(daysAgo(v.fecha)>=DIAS)return;(v.items||[]).forEach(i=>{if(i.pid==null)return;vend[i.pid]=(vend[i.pid]||0)+(+i.q||1)})});
+ const rows=D.productos.map(p=>{const sold=vend[p.id]||0,st=Math.max(0,+p.s||0),pct=sold+st?Math.round(sold/(sold+st)*100):0,dia=sold/DIAS,dl=dia?st/dia:Infinity;return {p,sold,st,pct,dl}}).filter(r=>r.sold>0).sort((a,b)=>a.dl-b.dl||b.pct-a.pct).slice(0,6);
+ const body=rows.length?rows.map(r=>{const c=r.st===0?'#8A8F94':r.dl<=7?'#D6455D':r.dl<=21?'#E8833A':'#1E7A5F',d=r.st===0?'Agotado':r.dl<1?'Se acaba hoy':'Alcanza ~'+Math.round(r.dl)+' día'+(Math.round(r.dl)===1?'':'s');
+  return `<div class="rap"><div class="rap-top"><span><strong>${esc(r.p.n)}</strong>${r.p.var?' <span class="note">'+esc(r.p.var)+'</span>':''}</span><b style="color:${c}">${r.pct}%</b></div><span class="t"><i style="width:${r.pct}%;background:${c}"></i></span><div class="note">${r.sold} vendidos en 30 días · quedan ${r.st} · <span style="color:${c};font-weight:700">${d}</span></div></div>`}).join('')
+  :'<p class="mut" style="margin:0">Cuando registres ventas, aquí verás qué se acaba más rápido.</p>';
+ return `<div class="card col" style="flex:1 1 320px;gap:.7em"><h2 style="margin:0;font-size:1.1em">Lo que más rápido se acaba</h2>${body}<div class="note">El % es cuánto se vendió en los últimos 30 días de lo que tenías. Rojo: alcanza 7 días o menos.</div></div>`}
 
 function vCuentas(){
  const t=new Date(),y=t.getFullYear(),m=t.getMonth(),c=monthData(y,m),pe=pendientes(y,m);
@@ -1204,6 +1253,7 @@ document.addEventListener('click',e=>{
  case 'seg':UI.seg=v;render();break;
  case 'cliForm':$('#cliFormBox').hidden=false;$('#cliFormBox input')?.focus();break;
  case 'cliDel':if(UI.confirmDel!==+id){UI.confirmDel=+id;render();break}D.clientes=D.clientes.filter(c=>c.id!==+id);UI.sel=null;UI.confirmDel=null;commit('Cliente borrado');break;
+ case 'pedido':{const ids=String(id).split(',').map(Number);D.productos.forEach(p=>{if(ids.includes(p.id))p.ped=new Date().toISOString()});save();toast(String(t.getAttribute('href')).startsWith('mailto:')?'Se abrió tu correo con el pedido':'Se abrió WhatsApp con tu pedido');setTimeout(render,300);break}
  case 'sent':D.mensajes.push({id:nid(),fecha:new Date().toISOString(),cli:+id});save();if(window.vmet)vmet('mensaje_cliente',{plantilla:UI.plant});setTimeout(render,300);break;
  case 'plant':UI.plant=v;render();break;
  case 'cat':UI.cat=v;render();break;
@@ -1280,6 +1330,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=ne
  else if(f.id==='compForm'){mk(UI.mp).comp.push({id:nid(),n:String(fd.get('n')).trim(),p:Math.max(0,+fd.get('p')||0),nota:String(fd.get('nota')||'').trim(),fecha:new Date().toISOString()});commit('Precio de la competencia guardado')}
  else if(f.id==='cliForm'){const n=String(fd.get('n')).trim();if(!n)return;D.clientes.push({id:nid(),n,tel:String(fd.get('tel')||'').trim(),gusta:String(fd.get('gusta')||'').trim(),aut:!!fd.get('aut'),creado:new Date().toISOString()});commit('Cliente guardado')}
  else if(f.id==='pForm'){const o={n:String(fd.get('n')).trim(),cat:String(fd.get('cat')||'').trim()||'General',var:String(fd.get('var')||'').trim(),s:Math.max(0,parseInt(fd.get('s'),10)||0),m:Math.max(0,parseInt(fd.get('m'),10)||0),p:Math.max(0,+fd.get('p')||0),k:Math.max(0,+fd.get('k')||0)};
+  {const pn=String(fd.get('provN')||'').trim(),pt=String(fd.get('provTel')||'').trim(),pm=String(fd.get('provMail')||'').trim(),pq=Math.max(0,parseInt(fd.get('provQ'),10)||0);if(pt&&telWa(pt).length<10){toast('Revisa el celular del proveedor: deben ser 10 números');return}if(pm&&!MAIL_RE.test(pm)){toast('Revisa el correo del proveedor, por ejemplo pedidos@proveedor.com');return}o.prov=(pn||pt||pm||pq)?{n:pn,tel:pt,mail:pm,q:pq}:null}
   if(UI.editP==='new'){const p={id:nid(),...o};D.productos.push(p);addMov(p,p.s,'Producto nuevo');mk(p.id).hist.push({fecha:new Date().toISOString(),k:p.k,p:p.p})}else{const p=D.productos.find(p=>p.id===UI.editP);const d=o.s-p.s;const ch=p.k!==o.k||p.p!==o.p;Object.assign(p,o);if(d)addMov(p,d,'Edición');if(ch)mk(p.id).hist.push({fecha:new Date().toISOString(),k:p.k,p:p.p})}
   UI.editP=null;commit('Producto guardado')}
  else if(f.id==='envForm'){D.envios.push({id:nid(),fecha:new Date().toISOString(),cli:String(fd.get('cli')||'').trim(),dir:String(fd.get('dir')).trim(),t:fd.get('t'),guia:String(fd.get('guia')||'').trim(),costo:+fd.get('costo')||0,st:0});commit('Envío guardado')}
@@ -1293,7 +1344,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=ne
   D.ventas.push({id:nid(),fecha:new Date().toISOString(),cli:cli?cli.id:null,items,total,costo,pago:UI.pay,canal:UI.canal});
   if(window.vmet)vmet('venta_registrada',{total,productos:items.length,unidades:items.reduce((a,i)=>a+i.q,0),forma_pago:UI.pay,canal:UI.canal,con_cliente:!!cli});
   const lows=items.map(i=>i.pid&&D.productos.find(p=>p.id===i.pid)).filter(p=>p&&p.s<=p.m);
-  UI.ventaOk=`${cli?esc(cli.n)+' compró':'Se vendieron'} ${fmt(total)} con ${UI.pay.toLowerCase()}. El inventario se descontó${cli?' y el cliente quedó guardado':''}.${lows.length?' Ojo: '+lows.map(p=>esc(p.n)).join(', ')+' está por agotarse.':''}`;
+  UI.ventaOk=`${cli?esc(cli.n)+' compró':'Se vendieron'} ${fmt(total)} con ${UI.pay.toLowerCase()}. El inventario se descontó${cli?' y el cliente quedó guardado':''}.${lows.length?' Ojo: '+lows.map(p=>esc(p.n)).join(', ')+' está por agotarse.':''}${lows.filter(provOk).length?'<div class="row" style="margin-top:.6em">'+lows.filter(provOk).map(p=>provTel(p)?btnPedir([p],'Pedir '+p.n+' a '+(p.prov.n||'tu proveedor')):btnMail([p],'Pedir '+p.n+' a '+(p.prov.n||'tu proveedor')+' por correo')).join('')+'</div>':''}`;
   UI.cart=[];UI.cli=null;UI.cq='';UI.vName=UI.vTel=UI.vGusta='';UI.vAut=true;commit();window.scrollTo(0,0)}
 });
 
