@@ -101,6 +101,18 @@ textarea.in{min-height:7em;resize:vertical}
 .cart{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5em;padding:.5em 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.side{flex-basis:100%;flex-direction:row;overflow-x:auto;padding:.5em .6em}.side>.mut,.side .plan{display:none}#navlist{flex-direction:row!important}.nav{width:auto;white-space:nowrap;flex:none;min-height:44px}.main{flex-basis:100%}}
 @media(max-width:600px){.top{padding:.5em .8em}}
+.menub{transition:transform .2s cubic-bezier(.2,.7,.2,1),border-color .2s,color .2s,box-shadow .25s}
+.menub path{transform-box:fill-box;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.menub .hb1{transform-origin:left center}.menub .hb2{transform-origin:center}.menub .hb3{transform-origin:right center}
+@media(hover:hover){
+.menub:hover{transform:translateY(-2px);border-color:#2C9C78;color:#5FD3A8;box-shadow:0 8px 20px -10px rgba(30,122,95,.6)}
+.menub:hover .hb1{transform:scaleX(.6)}
+.menub:hover .hb2{transform:scaleX(.85);transition-delay:.05s}
+.menub:hover .hb3{transform:scaleX(.6);transition-delay:.1s}
+}
+.menub:active{transform:scale(.92);transition-duration:.08s}
+.menub:active .hb1{transform:translateY(5px)}.menub:active .hb3{transform:translateY(-5px)}
+@media(prefers-reduced-motion:reduce){.menub,.menub path{transition:none}.menub:hover,.menub:active{transform:none}.menub:hover path,.menub:active path{transform:none}}
 .btn,.btn2{position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .2s,border-color .2s,color .2s}
 .btn::after,.btn2::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
 .btn2::after{background:linear-gradient(110deg,transparent 30%,rgba(95,211,168,.18) 50%,transparent 70%)}
@@ -217,7 +229,7 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 </head>
 <body>
 <header class="top">
-<button class="menub" data-dw="open" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button class="menub" data-dw="open" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="hb1" d="M4 7h16"/><path class="hb2" d="M4 12h16"/><path class="hb3" d="M4 17h16"/></svg></button>
 <a class="brand" href="/" title="Ir a la página de inicio de Vendora" style="color:inherit;text-decoration:none"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</a>
 <a class="easyb" href="#planes" style="text-decoration:none;display:inline-flex;align-items:center">Planes y pago</a><span id="quien" hidden style="color:#DCEBE4;font-size:.9em;font-weight:600"></span><a class="easyb" id="salir" href="/logout" hidden style="text-decoration:none;display:inline-flex;align-items:center">Cerrar sesión</a>
 </header>
@@ -909,7 +921,7 @@ const seguroHTML=()=>`<div class="seguro">${CANDADO}<span>${SEGURO_TXT()}</span>
 {const _al=window.alSesion;window.alSesion=()=>{cargarPlanServidor().finally(()=>{const el=$('#pay');if(el)el.dataset.k='';if(_al)_al();else showPay()})}}
 
 // ---------- menú de tres rayitas (izquierda) ----------
-const HAMB='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+const HAMB='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="hb1" d="M4 7h16"/><path class="hb2" d="M4 12h16"/><path class="hb3" d="M4 17h16"/></svg>';
 const appAccess=()=>!!(PU.skip||(conSesion()&&PLAN&&(!PAGO.activo||PLAN_SRV)));
 const dwIc=p=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
 function drawerHTML(){const L=[['a','/','Página de inicio de Vendora',ICON.inicio]];
