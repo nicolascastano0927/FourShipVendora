@@ -101,6 +101,13 @@ textarea.in{min-height:7em;resize:vertical}
 .cart{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5em;padding:.5em 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.side{flex-basis:100%;flex-direction:row;overflow-x:auto;padding:.5em .6em}.side>.mut,.side .plan{display:none}#navlist{flex-direction:row!important}.nav{width:auto;white-space:nowrap;flex:none;min-height:44px}.main{flex-basis:100%}}
 @media(max-width:600px){.top{padding:.5em .8em}}
+.kpi{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s}
+.kpi::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#1E7A5F,#5FD3A8);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.kpi::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.imp-box strong{display:inline-block;transition:transform .25s cubic-bezier(.2,.7,.2,1),color .25s;transform-origin:left}@media(hover:hover){.imp-box:hover strong{transform:scale(1.06);color:#5FD3A8}}
+.kpi .v{display:inline-block;transition:transform .25s cubic-bezier(.2,.7,.2,1),color .25s;transform-origin:left}
+@media(hover:hover){.kpi:hover{transform:translateY(-4px);border-color:#2C9C78;box-shadow:0 10px 26px -12px rgba(30,122,95,.55)}.kpi:hover::before{transform:scaleX(1)}.kpi:hover::after{transform:translateX(120%);transition:transform .8s ease}.kpi:hover .v{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.kpi,.kpi::before,.kpi .v{transition:none}.kpi:hover{transform:none}.kpi:hover .v{transform:none}.kpi::after{display:none}}
 .rap{display:flex;flex-direction:column;gap:.3em}.rap-top{display:flex;justify-content:space-between;gap:1em;align-items:baseline}.rap-top b{font-family:'Space Grotesk';font-size:1.1em}.rap .t{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.rap .t i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
 .bprod{display:inline-block;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;margin-left:.25em}
 .aviso-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6em 1em;padding:.6em 1.2em;background:var(--g,#E3F1EB);color:var(--gI,#0B5944);font-size:.92em;border-bottom:1px solid var(--line)}
@@ -1059,7 +1066,7 @@ function vImportar(){
  <details><summary style="cursor:pointer;font-weight:600">O pega lo que copiaste de Excel</summary><div class="col" style="gap:.5em;margin-top:.6em"><textarea class="in" id="impPaste" placeholder="Selecciona las celdas en Excel, con los títulos, cópialas y pégalas aquí"></textarea><div><button class="btn2" data-imp="paste">Leer lo pegado</button></div></div></details>
  <div class="row"><button class="btn2" data-imp="tpl">Descargar plantilla de Excel</button><span class="note">Trae una hoja por cada tipo de dato, con un ejemplo.</span></div></div>
  <div class="card col" style="gap:.8em"><h2 style="margin:0;font-size:1.1em">2. Vendora acomoda todo solo</h2><p class="mut" style="margin:0">Reconocemos las columnas por su título, aunque se llamen distinto (por ejemplo "Sueldo" o "Salario"). Antes de guardar te mostramos cómo quedó para que lo revises.</p>
- <div class="grid">${Object.values(IMP).map(t=>`<div style="border:1px solid var(--line);border-radius:12px;padding:.9em"><strong>${t.n}</strong><div class="note" style="margin-top:.3em">${t.f.map(f=>f[2]?'<b>'+f[1]+'</b>':f[1]).join(' · ')}</div></div>`).join('')}</div>
+ <div class="grid">${Object.values(IMP).map(t=>`<div class="kpi imp-box" style="border:1px solid var(--line);border-radius:12px;padding:.9em"><strong>${t.n}</strong><div class="note" style="margin-top:.3em">${t.f.map(f=>f[2]?'<b>'+f[1]+'</b>':f[1]).join(' · ')}</div></div>`).join('')}</div>
  <div class="note">En negrita lo obligatorio. Lo que ya existe se actualiza en vez de repetirse.</div></div>`}
 // plantilla .xlsx hecha aquí mismo, sin librerías
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=t[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
