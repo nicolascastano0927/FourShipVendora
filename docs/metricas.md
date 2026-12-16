@@ -30,6 +30,12 @@ Además de visitas y clics (automáticos), la app manda estos eventos:
 | `plan_escogido` | Al tocar "Escoger plan" (en la bienvenida o en la app) | plan, ciclo, desde dónde |
 | `pago_iniciado` | Al tocar "Pagar" con sus datos llenos | plan, ciclo, método de pago |
 | `pago_exitoso` | Cuando el pago queda confirmado | plan, ciclo, valor, tipo de pago |
+| `demo_abierto` | Al entrar al demo de Moda Valentina | desde dónde (bienvenida o app) |
+| `recorrido_paso` | Al ver cada paso del recorrido guiado | número y nombre del paso |
+| `recorrido_terminado` | Al llegar al último paso del recorrido | — |
+| `demo_salir` | Al salir del demo | paso del recorrido en el que iba |
+
+Dentro del demo solo se mandan los eventos `demo_*` y `recorrido_*`: las ventas y clics de Moda Valentina no se cuentan como uso real.
 
 ## Privacidad
 

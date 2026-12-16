@@ -268,6 +268,23 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 .pw-err{background:var(--r);color:var(--rI);border-radius:12px;padding:.7em 1em;font-weight:600}
 .seguro{display:flex;gap:.5em;align-items:flex-start;color:var(--mut);font-size:.86em;border-top:1px solid var(--line);padding-top:.8em}.seguro svg{flex:none;margin-top:.15em;color:var(--accT)}
 .metlogos{display:flex;flex-wrap:wrap;gap:.6em}.metlogos span{display:flex;align-items:center;gap:.45em;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:.4em .7em;font-weight:600;font-size:.9em}
+.demo-bar{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6em 1em;padding:.6em 1.2em;background:#7FD3B0;color:#12352B;font-size:.95em;border-bottom:1px solid #5FB894}
+.demo-bar[hidden]{display:none}.demo-bar .btn{background:#12352B;color:#fff}.demo-bar .btn2{color:#12352B;border-color:#12352B;background:transparent}
+body.en-demo .top{position:relative}
+.tit-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .8em}
+.ayuda-b{font:inherit;font-size:.85em;font-weight:600;border:1px solid var(--line);background:var(--card2);color:var(--accT,#0E6B52);border-radius:99px;padding:.3em .85em;min-height:34px;cursor:pointer}.ayuda-b:hover{border-color:#0E6B52}
+.guia{position:fixed;z-index:24;right:1.2em;bottom:1.2em;width:min(420px,calc(100vw - 2.4em));max-height:calc(100vh - 2.4em);overflow:auto;background:var(--card,#fff);color:var(--ink);border:2px solid #0E6B52;border-radius:20px;box-shadow:0 18px 50px -12px rgba(18,53,43,.45);padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.55em;animation:rise .35s ease}
+.guia[hidden]{display:none}.guia h3{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:1.3em}
+.guia-top{display:flex;justify-content:space-between;align-items:center}.guia-paso{background:#12352B;color:#fff;border-radius:99px;padding:.2em .75em;font-size:.8em;font-weight:700}
+.guia-x{border:0;background:transparent;color:var(--mut);font-size:1.1em;cursor:pointer;min-width:36px;min-height:36px;border-radius:10px}.guia-x:hover{background:var(--card2)}
+.guia-b b{display:block;font-size:.8em;text-transform:uppercase;letter-spacing:.04em;color:#0E6B52}.guia-b p{margin:.15em 0 0;line-height:1.45}
+.guia-ej{background:var(--g,#E3F1EB);border-radius:12px;padding:.6em .8em}.guia-ej b,.guia-ej p{color:var(--gI,#0B5944)}
+.guia-fin{margin:0;font-weight:700}.guia-dots{display:flex;gap:.35em}.guia-dots i{width:22px;height:6px;border-radius:99px;background:var(--line)}.guia-dots i.ya{background:#7FD3B0}.guia-dots i.on{background:#0E6B52}
+.guia-btns{display:flex;flex-wrap:wrap;gap:.5em;justify-content:flex-end;align-items:center}.guia-btns .lnk{margin-right:auto;border:0;background:transparent;color:var(--mut);font:inherit;text-decoration:underline;cursor:pointer;min-height:36px}
+.nav.guia-foco{outline:3px solid #7FD3B0;outline-offset:-3px;border-radius:12px;animation:guiaPulso 1.6s ease infinite}
+@keyframes guiaPulso{0%,100%{box-shadow:0 0 0 0 rgba(127,211,176,.6)}50%{box-shadow:0 0 0 8px rgba(127,211,176,0)}}
+@media(max-width:600px){.guia{right:.6em;left:.6em;bottom:.6em;width:auto;max-height:62vh}}
+@media(prefers-reduced-motion:reduce){.guia,.nav.guia-foco{animation:none}}
 </style>
 </head>
 <body>
@@ -276,6 +293,7 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 <a class="brand" href="/" title="Ir a la página de inicio de Vendora" style="color:inherit;text-decoration:none"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</a>
 <a class="easyb" href="#planes" style="text-decoration:none;display:inline-flex;align-items:center">Planes y pago</a><span id="quien" hidden style="color:#DCEBE4;font-size:.9em;font-weight:600"></span><a class="easyb" id="salir" href="/logout" hidden style="text-decoration:none;display:inline-flex;align-items:center">Cerrar sesión</a>
 </header>
+<div class="demo-bar" id="demoBar" hidden role="status"><span><strong>Estás viendo el demo de Moda Valentina</strong> · Nada de lo que hagas se guarda</span><span class="row" style="gap:.5em"><button class="btn sm" type="button" data-guia="recorrido">Ver el recorrido</button><button class="btn2 sm" type="button" data-guia="salir">Salir del demo</button></span></div>
 <div class="aviso-bar" id="setupBar" hidden><span><strong>Te falta configurar tu negocio.</strong> Hazlo cuando quieras: el nombre, tu meta y tus datos.</span><span class="row" style="gap:.5em"><button class="btn sm" type="button" data-act="setupAbrir">Configurar ahora</button><a class="btn2 sm" id="setupLogin" href="/entrar" hidden>Iniciar sesión</a></span></div>
 
 <div class="app">
@@ -285,7 +303,7 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 </nav>
 <main class="main">
 <div class="row">
-<div style="flex:1 1 260px"><h1 id="title" style="margin:0;font-size:1.75em"></h1><div class="mut" id="subtitle"></div></div>
+<div style="flex:1 1 260px"><div class="tit-row"><h1 id="title" style="margin:0;font-size:1.75em"></h1><button class="ayuda-b" type="button" data-guia="ayuda">¿Cómo se usa?</button></div><div class="mut" id="subtitle"></div></div>
 <a class="btn" href="#venta">+ Registrar venta</a>
 </div>
 <div id="view" class="col"></div>
@@ -293,6 +311,7 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 </div>
 
 <div id="drawer" hidden></div>
+<div id="guia" class="guia" hidden role="dialog" aria-live="polite" aria-labelledby="guiaTit"></div>
 <div id="pay" hidden></div>
 <div class="ov" id="colaDlg" hidden role="dialog" aria-modal="true" aria-label="Escribirles a todos"><div class="dlg" id="colaBox"></div></div>
 <div class="ov" id="borrarDlg" hidden role="dialog" aria-modal="true" aria-labelledby="borrarTit">
@@ -378,22 +397,23 @@ function normalize(d){const b=blank();d=Object.assign(b,d);d.cfg=Object.assign(b
  d.cfg.gastos=(d.cfg.gastos||[]).filter(g=>!/^n[oó]mina$/i.test(g.n||'')).map(g=>({n:g.n,v:+g.v||0,cat:g.cat||(d.cfg.cats.find(c=>(g.n||'').toLowerCase().includes(c.toLowerCase().split(' ')[0]))||'Otros')}));
  ['empleados','egresos'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});if(!d.mercado||typeof d.mercado!=='object')d.mercado={};return d}
 let D=(()=>{const v=store.get(KEY,null);return v&&v.cfg?normalize(v):blank()})();
-const save=()=>{if(!store.set(KEY,D))toast('No se pudo guardar en este navegador.');subirNube()};
+const DEMO={on:false,prev:null};
+const save=()=>{if(DEMO.on)return;if(!store.set(KEY,D))toast('No se pudo guardar en este navegador.');subirNube()};
 // ---------- la memoria en Supabase (solo con sesión iniciada) ----------
 // Con sesión, los datos del negocio se guardan también en Supabase a nombre de quien entró,
 // así se ven iguales en el celular y en el computador. Sin sesión, solo quedan en este navegador.
 const NUBE={lista:false,t:0,subiendo:false,pendiente:false};
 const hayDatos=d=>!!(d&&d.cfg&&(d.cfg.negocio||(d.ventas&&d.ventas.length)||(d.productos&&d.productos.length)||(d.clientes&&d.clientes.length)));
-function subirNube(){if(!NUBE.lista||!window.VSES)return;clearTimeout(NUBE.t);NUBE.t=setTimeout(enviarNube,700)}
-function enviarNube(){NUBE.t=0;if(NUBE.subiendo){NUBE.pendiente=true;return}NUBE.subiendo=true;
+function subirNube(){if(DEMO.on||!NUBE.lista||!window.VSES)return;clearTimeout(NUBE.t);NUBE.t=setTimeout(enviarNube,700)}
+function enviarNube(){NUBE.t=0;if(DEMO.on)return;if(NUBE.subiendo){NUBE.pendiente=true;return}NUBE.subiendo=true;
  fetch('/api/datos',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(D),keepalive:true,cache:'no-store'})
   .then(r=>{if(!r.ok&&r.status!==503)toast('No se pudo guardar en tu cuenta. Quedó guardado en este navegador.')})
   .catch(()=>toast('Sin internet: quedó guardado en este navegador.'))
   .finally(()=>{NUBE.subiendo=false;if(NUBE.pendiente){NUBE.pendiente=false;enviarNube()}})}
 window.cargarNube=()=>fetch('/api/datos',{cache:'no-store',redirect:'manual'}).then(r=>r.ok?r.json():null).then(j=>{
  if(!j)return;NUBE.lista=true;
- if(j.datos&&j.datos.cfg){D=normalize(j.datos);store.set(KEY,D);if(typeof render==='function')render();if(typeof prefillSetup==='function')prefillSetup();if(D.cfg.negocio&&$('#setup'))$('#setup').hidden=true}
- else if(hayDatos(D))enviarNube();
+ if(j.datos&&j.datos.cfg){const nd=normalize(j.datos);store.set(KEY,nd);if(DEMO.on){DEMO.prev=nd;return}D=nd;if(typeof render==='function')render();if(typeof prefillSetup==='function')prefillSetup();if(D.cfg.negocio&&$('#setup'))$('#setup').hidden=true}
+ else if(!DEMO.on&&hayDatos(D))enviarNube();
 }).catch(()=>{});
 addEventListener('pagehide',()=>{if(NUBE.t){clearTimeout(NUBE.t);NUBE.t=0;if(NUBE.lista&&window.VSES)enviarNube()}});
 const nid=()=>D.seq++;
@@ -1019,7 +1039,7 @@ const seguroHTML=()=>`<div class="seguro">${CANDADO}<span>${SEGURO_TXT()}</span>
 
 // ---------- menú de tres rayitas (izquierda) ----------
 const HAMB='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="hb1" d="M4 7h16"/><path class="hb2" d="M4 12h16"/><path class="hb3" d="M4 17h16"/></svg>';
-const appAccess=()=>!!(PU.skip||(conSesion()&&PLAN&&(!PAGO.activo||PLAN_SRV)));
+const appAccess=()=>!!(DEMO.on||PU.skip||(conSesion()&&PLAN&&(!PAGO.activo||PLAN_SRV)));
 const dwIc=p=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
 function drawerHTML(){const L=[['a','/','Página de inicio de Vendora',ICON.inicio]];
  if(appAccess())L.push(['b','enter','Mi negocio',ICON.cuentas],['a','#config','Configuración',ICON.config],['a','#importar','Importar y exportar',ICON.importar]);
@@ -1397,7 +1417,7 @@ function render(keepFocus){
   $('#setup').hidden=!!D.cfg.negocio||salto;$('#setupBar').hidden=!!D.cfg.negocio||!salto;$('#setupLogin').hidden=!!window.VSES}
  showPay();
 }
-function route(){let h=location.hash.slice(1);if(h==='admin'){PU.skip=true;store.set('vendora.admin',true);PU.open=false;h='inicio';try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(e){}}if(h==='planes'){PU.open=true;if(PU.step==='ok')PU.step='planes'}const nx=VIEWS[h]?h:'inicio';if(nx!==cur){UI.q='';UI.editP=null;UI.editE=null;UI.editEmp=null}cur=nx;UI.confirmDel=null;UI.confirmReset=false;if(cur!=='venta')UI.ventaOk='';render();animView();window.scrollTo(0,0);if(window.vmet)vmet('pantalla_abierta',{pantalla:cur})}
+function route(){let h=location.hash.slice(1);if(h==='demo'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(e){}entrarDemo('bienvenida');return}if(GUIA.modo==='ayuda')cerrarGuia();if(h==='admin'){PU.skip=true;store.set('vendora.admin',true);PU.open=false;h='inicio';try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(e){}}if(h==='planes'){PU.open=true;if(PU.step==='ok')PU.step='planes'}const nx=VIEWS[h]?h:'inicio';if(nx!==cur){UI.q='';UI.editP=null;UI.editE=null;UI.editEmp=null}cur=nx;UI.confirmDel=null;UI.confirmReset=false;if(cur!=='venta')UI.ventaOk='';render();animView();window.scrollTo(0,0);if(window.vmet)vmet('pantalla_abierta',{pantalla:cur})}
 function animView(){const v=$('#view');[...v.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,10)));v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');clearTimeout(animView.t);animView.t=setTimeout(()=>v.classList.remove('enter'),1400)}
 const commit=(msg)=>{save();render();if(msg)toast(msg)};
 const addMov=(p,d,why)=>{D.movs.unshift({fecha:new Date().toISOString(),pid:p.id,n:p.n+(p.var?' '+p.var:''),d,why});if(d&&(why==='Ajuste manual'||why==='Edición')&&window.vmet)vmet('inventario_ajustado',{cambio:d,motivo:why})};
@@ -1472,10 +1492,10 @@ document.addEventListener('click',e=>{
  case 'reset':{const n=(a,t)=>a&&a.length?`<li>${a.length} ${t}</li>`:'';const li=n(D.ventas,'ventas')+n(D.clientes,'clientes')+n(D.productos,'productos')+n(D.envios,'envíos')+n(D.empleados,'empleados')+n(D.movs,'gastos e ingresos')+n(D.mensajes,'mensajes');
   $('#borrarLista').innerHTML=(li||'<li>No tienes datos guardados todavía</li>')+'<li>La configuración de tu negocio</li>';const i=$('#borrarIn');i.value='';$('#borrarSi').disabled=true;$('#borrarSi').style.cssText='opacity:.45;cursor:not-allowed';$('#borrarDlg').hidden=false;setTimeout(()=>i.focus(),50);break}
  case 'borrarNo':$('#borrarDlg').hidden=true;$('[data-act=reset]')?.focus();break;
- case 'borrarSi':if($('#borrarIn').value.trim().toUpperCase()!=='BORRAR')break;$('#borrarDlg').hidden=true;D=blank();save();location.hash='inicio';render();toast('Listo. Todo quedó en cero.');break;
+ case 'borrarSi':if($('#borrarIn').value.trim().toUpperCase()!=='BORRAR')break;if(DEMO.on){$('#borrarDlg').hidden=true;toast('En el demo no se borra nada: sal del demo para manejar tus datos.');break}$('#borrarDlg').hidden=true;D=blank();save();location.hash='inicio';render();toast('Listo. Todo quedó en cero.');break;
  case 'setupSaltar':try{sessionStorage.setItem('vendora.saltarSetup','1')}catch(err){}render();toast('Listo. Configura tu negocio cuando quieras.');break;
  case 'setupAbrir':try{sessionStorage.removeItem('vendora.saltarSetup')}catch(err){}render();break;
- case 'demo':D=demo();save();UI.cart=[];location.hash='inicio';render();toast('Datos de ejemplo cargados. Bórralos en Configuración.');break;
+ case 'demo':entrarDemo('app');break;
  }
 });
 function readCfg(){const f=$('#cfgForm');if(!f)return;const fd=new FormData(f);['negocio','dueno','ciudad','tipo','wa','email'].forEach(k=>D.cfg[k]=String(fd.get(k)||'').trim());D.cfg.meta=+fd.get('meta')||0}
@@ -1520,30 +1540,139 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=ne
 
 // ---------- datos de ejemplo ----------
 function demo(){
- const d=blank();d.cfg=Object.assign(d.cfg,{negocio:'Tienda de ejemplo',dueno:'',ciudad:'Bogotá',tipo:'ropa',meta:9000000,wa:'',email:'',gastos:[{n:'Arriendo del local',v:1200000,cat:'Arriendo'},{n:'Servicios e internet',v:260000,cat:'Servicios e internet'},{n:'Publicidad en redes',v:200000,cat:'Publicidad'}]});
- const P=[['Jean wide leg','Ropa','28',24,8,149000,57000],['Jean mom','Ropa','8',3,4,129000,54000],['Blusa de lino','Ropa','M',14,6,89000,38000],['Vestido midi','Ropa','S',6,4,159000,68000],['Chaqueta de jean','Ropa','M',12,5,179000,75000],['Tenis blancos','Calzado','38',10,6,179000,93000],['Botines de cuero','Calzado','37',4,5,239000,134000],['Bolso tejido','Accesorios','Único',9,4,75000,31000],['Cinturón de cuero','Accesorios','Único',0,3,59000,22000]];
- P.forEach(p=>d.productos.push({id:d.seq++,n:p[0],cat:p[1],var:p[2],s:p[3],m:p[4],p:p[5],k:p[6]}));
- const N=['Carolina Pérez','Andrés Gómez','Valeria Torres','Santiago Ruiz','Daniela Herrera','Camilo Díaz','Paula Rojas','Juliana Castro','Mateo Vargas','Laura Moreno','Sebastián Ríos','Natalia Gil','Felipe Ortiz','Mariana López','Diego Ramírez','Sara Jiménez'];
- const G=['jeans','blusas','vestidos','chaquetas','tenis','bolsos'];
- let r=7;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
- N.forEach((n,i)=>{const c={id:d.seq++,n,tel:'300'+String(1000000+i*37311).slice(0,7),gusta:G[i%G.length],aut:true,creado:new Date(Date.now()-(150-i*5)*DAY).toISOString()};d.clientes.push(c);
-  const every=[12,20,28,40,60][i%5],stop=[0,0,5,70,130][i%5];
-  for(let day=150-i*3;day>stop;day-=every+Math.floor(rnd()*8)){const items=[];const k=1+Math.floor(rnd()*2);for(let j=0;j<k;j++){const p=d.productos[Math.floor(rnd()*d.productos.length)];items.push({pid:p.id,n:p.n+' '+p.var,q:1,p:p.p,k:p.k})}
-   d.ventas.push({id:d.seq++,fecha:new Date(Date.now()-day*DAY-rnd()*36e5*8).toISOString(),cli:c.id,items,total:items.reduce((a,x)=>a+x.p,0),costo:items.reduce((a,x)=>a+x.k,0),pago:PAGOS[Math.floor(rnd()*4)],canal:['Tienda','Tienda','Tienda','Instagram','WhatsApp','MercadoLibre'][Math.floor(rnd()*6)]})}});
- for(let day=175;day>0;day-=1){const p=d.productos[Math.floor(rnd()*d.productos.length)];d.ventas.push({id:d.seq++,fecha:new Date(Date.now()-day*DAY).toISOString(),cli:null,items:[{pid:p.id,n:p.n+' '+p.var,q:1,p:p.p,k:p.k}],total:p.p,costo:p.k,pago:'Efectivo',canal:'Tienda'})}
+ // Moda Valentina: tienda de ropa y calzado en Medellín. Todo es inventado (nombres, celulares y cifras).
+ const d=blank();d.cfg=Object.assign(d.cfg,{negocio:'Moda Valentina',dueno:'Valentina',ciudad:'Medellín',tipo:'ropa',meta:12000000,wa:'',email:'',
+  gastos:[{n:'Arriendo del local',v:2200000,cat:'Arriendo'},{n:'Servicios e internet',v:320000,cat:'Servicios e internet'},{n:'Publicidad en Instagram',v:400000,cat:'Publicidad'},{n:'Contador',v:250000,cat:'Otros'}]});
+ let r=11;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
+ const PV={n:'Confecciones del Valle',tel:'3005550101',mail:''},PC={n:'Calzado Antioquia',tel:'3005550202',mail:''},PA={n:'Accesorios La 70',tel:'',mail:'pedidos@accesoriosla70.com'};
+ // [nombre, categoría, talla, unidades, mínimo, precio, costo, proveedor]
+ const P=[['Jean wide leg','Jeans','28',22,8,149000,62000,PV],['Jean mom','Jeans','8',3,5,139000,58000,PV],['Blusa de lino','Blusas','M',16,6,89000,36000,PV],['Blusa estampada','Blusas','S',11,5,79000,31000,PV],
+  ['Vestido midi floral','Vestidos','M',7,4,169000,70000,PV],['Vestido negro corto','Vestidos','S',2,4,159000,66000,PV],['Chaqueta de jean','Chaquetas','M',9,4,189000,82000,PV],['Blazer beige','Chaquetas','M',5,3,219000,95000,PV],
+  ['Camiseta básica','Camisetas','M',30,10,39000,14000,PV],['Tenis blancos','Calzado','38',10,5,189000,98000,PC],['Sandalias trenzadas','Calzado','37',0,4,119000,52000,PC],['Botines de cuero','Calzado','37',6,3,259000,138000,PC],
+  ['Bolso tejido','Accesorios','Única',8,3,85000,34000,PA],['Cinturón de cuero','Accesorios','Única',12,4,59000,21000,PA],['Gafas de sol','Accesorios','Única',14,5,69000,25000,PA]];
+ P.forEach(p=>d.productos.push({id:d.seq++,n:p[0],cat:p[1],var:p[2],s:p[3],m:p[4],p:p[5],k:p[6],prov:{...p[7]}}));
+ const prod=i=>d.productos[i],item=(i,q=1)=>{const p=prod(i);return{pid:p.id,n:p.n+' '+p.var,q,p:p.p,k:p.k}};
+ const at=(dias,hora=11)=>{const f=new Date(Date.now()-dias*DAY);f.setHours(hora,Math.floor(rnd()*59),0,0);return f.toISOString()};
+ const vender=(dias,cli,items,pago,canal)=>d.ventas.push({id:d.seq++,fecha:at(dias,10+Math.floor(rnd()*9)),cli,items,total:items.reduce((a,x)=>a+x.p*x.q,0),costo:items.reduce((a,x)=>a+x.k*x.q,0),pago,canal});
+ // Clientes por grupo: [nombre, le gusta, autorizó mensajes, días de cada compra (de la más vieja a la más nueva), productos que suele llevar]
+ const C=[
+  // VIP: compran seguido y gastan bastante
+  ['Carolina Pérez','vestidos',true,[88,74,60,47,33,19,6],[4,11,7]],['Mariana López','chaquetas',true,[85,70,57,42,28,14,3],[6,7,9]],
+  ['Juliana Castro','calzado',true,[80,66,51,37,22,9],[11,9,12]],['Daniela Herrera','jeans',true,[90,76,61,45,30,16,2],[0,1,7]],
+  // Frecuentes
+  ['Laura Moreno','blusas',true,[62,38,12],[2,3]],['Paula Rojas','camisetas',true,[70,46,21,5],[8,13]],['Natalia Gil','accesorios',true,[55,31,8],[12,14]],
+  ['Sara Jiménez','jeans',true,[66,40,15],[0,2]],['Valeria Torres','vestidos',false,[58,33,10],[4,3]],
+  // Nuevos
+  ['Isabella Ramírez','blusas',true,[4],[2]],['Manuela Ospina','tenis',true,[9],[9]],['Sofía Arango','bolsos',false,[15],[12]],['Antonia Restrepo','vestidos',true,[22],[4]],
+  // En riesgo: hace rato no vuelven
+  ['Camila Zapata','jeans',true,[95,74,52],[0,1]],['Luisa Fernanda Gómez','blusas',true,[110,88,66],[2,3]],['Andrea Muñoz','calzado',true,[100,78,57],[9,11]],
+  ['Catalina Vélez','accesorios',true,[98,80,63],[12,13]],['Melissa Cardona','vestidos',false,[105,84,70],[4,5]],
+  // Perdidas: no compran hace más de 4 meses
+  ['Tatiana Álvarez','chaquetas',true,[175,150,128],[6]],['Diana Marcela Ríos','jeans',true,[168,140],[0]],['Lorena Castaño','calzado',false,[160,131],[11]],
+  // Ocasionales: compraron una vez hace un tiempo
+  ['Gloria Patiño','bolsos',true,[45],[12]],['Natalia Echeverri','blusas',false,[52],[3]],['Adriana Quintero','gafas',true,[38],[14]],['Mónica Henao','camisetas',true,[57],[8]]];
+ const PAGOV=['Tarjeta','Nequi o Daviplata','Transferencia o Bre-B','Efectivo','Link de pago'],CANV=['Tienda','Instagram','WhatsApp','Tienda','MercadoLibre'];
+ C.forEach((c,i)=>{const cli={id:d.seq++,n:c[0],tel:'300'+String(5550300+i*17).padStart(7,'0'),email:'',gusta:c[1],aut:c[2],creado:at(c[3][0]+2)};d.clientes.push(cli);
+  c[3].forEach((dias,j)=>{const its=[item(c[4][j%c[4].length])];if(i<4)its.push(item(c[4][(j+1)%c[4].length]));vender(dias,cli.id,its,PAGOV[(i+j)%PAGOV.length],CANV[(i+j)%CANV.length])})});
+ // Ventas de mostrador (sin cliente) de los últimos 3 meses
+ const pop=[0,2,8,3,13,14,9,0,2,8,4,12];
+ for(let dia=92;dia>=0;dia--){const n=1+Math.floor(rnd()*3.2);for(let j=0;j<n;j++){const its=[item(pop[Math.floor(rnd()*pop.length)])];if(rnd()<.25)its.push(item(8));vender(dia,null,its,rnd()<.5?'Efectivo':rnd()<.5?'Tarjeta':'Nequi o Daviplata',rnd()<.8?'Tienda':'Instagram')}}
  d.ventas.sort((a,b)=>a.fecha<b.fecha?-1:1);
- [1,3,6].forEach(i=>{const c=d.clientes[i];d.mensajes.push({id:d.seq++,fecha:new Date(Date.now()-12*DAY).toISOString(),cli:c.id});const p=d.productos[0];d.ventas.push({id:d.seq++,fecha:new Date(Date.now()-(8-i)*DAY).toISOString(),cli:c.id,items:[{pid:p.id,n:p.n+' '+p.var,q:1,p:p.p,k:p.k}],total:p.p,costo:p.k,pago:'Nequi o Daviplata',canal:'WhatsApp'})});
- d.envios.push({id:d.seq++,fecha:new Date(Date.now()-2*DAY).toISOString(),cli:d.clientes[2].n,dir:'Chapinero, Bogotá',t:'Interrapidísimo',guia:'',costo:11500,st:1},{id:d.seq++,fecha:new Date(Date.now()-6*DAY).toISOString(),cli:d.clientes[4].n,dir:'Medellín',t:'Coordinadora',guia:'',costo:12900,st:2});
- d.productos.slice(0,3).forEach(p=>d.movs.push({fecha:new Date(Date.now()-3*DAY).toISOString(),pid:p.id,n:p.n+' '+p.var,d:6,why:'Llegó del proveedor'}));
- d.empleados.push({id:d.seq++,n:'Ana María Torres',ced:'1.020.345.678',tel:'3101234567',email:'ana@ejemplo.com',cargo:'Vendedora',sal:1500000,ingreso:new Date(Date.now()-200*DAY).toISOString()});
- const now=new Date();for(let i=5;i>=0;i--){const mY=now.getFullYear(),mM=now.getMonth()-i;const at=day=>new Date(mY,mM,day,12);
-  d.cfg.gastos.forEach(g=>{const f=at(5);if(f<=now)d.egresos.push({id:d.seq++,fecha:f.toISOString(),cat:g.cat,desc:g.n,v:g.v,pago:'Transferencia o Bre-B',recibo:'R-'+(1000+d.seq),prov:'',emp:null,fijo:g.n})});
-  const fc=at(10);if(fc<=now)d.egresos.push({id:d.seq++,fecha:fc.toISOString(),cat:COMPRAS,desc:'Compra de mercancía',v:2200000+Math.round(rnd()*900000/1000)*1000,pago:'Transferencia o Bre-B',recibo:'FV-'+(200+d.seq),prov:'Confecciones del Valle',emp:null,fijo:null});
-  const fn=at(28);if(fn<=now&&i>0)d.egresos.push({id:d.seq++,fecha:fn.toISOString(),cat:NOMINA,desc:'Salario de Ana María Torres',v:1500000,pago:'Transferencia o Bre-B',recibo:'',prov:'Ana María Torres',emp:d.empleados[0].id,fijo:null})}
- const H=[[0.9,0.93],[0.95,0.97],[1,1]];d.productos.forEach(p=>{d.mercado[p.id]={comp:[],hist:H.map((h,j)=>({fecha:new Date(Date.now()-(120-j*55)*DAY).toISOString(),k:Math.round(p.k*h[0]/100)*100,p:Math.round(p.p*h[1]/100)*100}))}});
- const C=[[0,'Tienda del centro',139000],[0,'Almacén La 80',155000],[2,'Tienda del centro',79000],[2,'Marca en Instagram',99000],[5,'Almacén La 80',199000],[5,'MercadoLibre',169000]];
- C.forEach(c=>{const p=d.productos[c[0]];d.mercado[p.id].comp.push({id:d.seq++,n:c[1],p:c[2],nota:'',fecha:new Date(Date.now()-7*DAY).toISOString()})});
+ // Mensajes de "te extrañamos": uno de ellos trajo de vuelta a la clienta (plata recuperada)
+ const cid=n=>d.clientes.find(c=>c.n===n).id;
+ [['Camila Zapata',20],['Andrea Muñoz',18],['Catalina Vélez',18],['Luisa Fernanda Gómez',12]].forEach(m=>d.mensajes.push({id:d.seq++,fecha:at(m[1],9),cli:cid(m[0])}));
+ vender(7,cid('Laura Moreno'),[item(3)],'Nequi o Daviplata','WhatsApp');
+ {const v={id:d.seq++,fecha:at(9,16),cli:cid('Catalina Vélez'),items:[item(12),item(13)],pago:'Nequi o Daviplata',canal:'WhatsApp'};v.total=v.items.reduce((a,x)=>a+x.p,0);v.costo=v.items.reduce((a,x)=>a+x.k,0);d.ventas.push(v)}
+ d.ventas.sort((a,b)=>a.fecha<b.fecha?-1:1);
+ // Envíos: uno en camino y uno entregado
+ d.envios.push({id:d.seq++,fecha:at(1,15),cli:'Mariana López',dir:'Envigado, Antioquia',t:'Coordinadora',guia:'71234567890',costo:12900,st:1},{id:d.seq++,fecha:at(6,15),cli:'Juliana Castro',dir:'Rionegro, Antioquia',t:'Servientrega',guia:'2098765432',costo:14500,st:2});
+ // Movimientos de inventario
+ [[0,12,'Llegó del proveedor',20],[2,10,'Llegó del proveedor',18],[9,6,'Llegó del proveedor',10],[5,-1,'Ajuste manual',4],[14,8,'Llegó del proveedor',3]].forEach(m=>{const p=prod(m[0]);d.movs.unshift({fecha:at(m[3],8),pid:p.id,n:p.n+' '+p.var,d:m[1],why:m[2]})});
+ d.movs.sort((a,b)=>a.fecha<b.fecha?1:-1);
+ // Una vendedora y los gastos de los últimos 3 meses
+ d.empleados.push({id:d.seq++,n:'Sandra Milena Ruiz',ced:'1.036.000.000',tel:'3005550303',email:'',cargo:'Vendedora',sal:1600000,ingreso:new Date(Date.now()-260*DAY).toISOString()});
+ const now=new Date();for(let i=3;i>=0;i--){const mY=now.getFullYear(),mM=now.getMonth()-i;const en=dia=>new Date(mY,mM,dia,12);
+  d.cfg.gastos.forEach(g=>{const f=en(5);if(f<=now)d.egresos.push({id:d.seq++,fecha:f.toISOString(),cat:g.cat,desc:g.n,v:g.v,pago:'Transferencia o Bre-B',recibo:'R-'+(1000+d.seq),prov:'',emp:null,fijo:g.n})});
+  [[8,PV.n,2200000],[21,PC.n,1200000]].forEach(c=>{const f=en(c[0]);if(f<=now)d.egresos.push({id:d.seq++,fecha:f.toISOString(),cat:COMPRAS,desc:'Compra de mercancía',v:c[2]+Math.round(rnd()*400)*1000,pago:'Transferencia o Bre-B',recibo:'FV-'+(200+d.seq),prov:c[1],emp:null,fijo:null})});
+  [[15,'primera'],[28,'segunda']].forEach(q=>{const fn=en(q[0]);if(fn<=now)d.egresos.push({id:d.seq++,fecha:fn.toISOString(),cat:NOMINA,desc:'Salario de Sandra Milena Ruiz ('+q[1]+' quincena)',v:800000,pago:'Transferencia o Bre-B',recibo:'',prov:'Sandra Milena Ruiz',emp:d.empleados[0].id,fijo:null})})}
+ // Estudio de mercado: historial de precios y algunos precios de la competencia
+ const H=[[0.92,0.94],[0.96,0.97],[1,1]];d.productos.forEach(p=>{d.mercado[p.id]={comp:[],hist:H.map((h,j)=>({fecha:new Date(Date.now()-(120-j*55)*DAY).toISOString(),k:Math.round(p.k*h[0]/100)*100,p:Math.round(p.p*h[1]/100)*100}))}});
+ [[0,'Almacén del centro',159000],[0,'Tienda en Instagram',139000],[2,'Almacén del centro',95000],[4,'Centro comercial',189000],[9,'MercadoLibre',179000],[11,'Centro comercial',249000]].forEach(c=>{const p=prod(c[0]);d.mercado[p.id].comp.push({id:d.seq++,n:c[1],p:c[2],nota:'',fecha:at(7)})});
+ d.conn={meli:true,bold:true};
  return d}
+
+// ---------- modo demo y recorrido guiado ----------
+// El demo vive solo en memoria: mientras DEMO.on es true, save() y la nube no guardan nada.
+// Al salir se vuelve a los datos reales que la persona tenía (DEMO.prev).
+const AYUDA={
+ inicio:{t:'Inicio: cómo va tu negocio',para:'Te muestra en una sola mirada cómo va el mes: cuánto has vendido, cuánto te queda de ganancia y si vas a llegar a tu meta.',como:'Ábrelo cada mañana. Mira la barra de la meta, revisa las tareas del día y toca cualquier tarjeta para ver el detalle.',ej:'Moda Valentina va bien hacia su meta de $12.000.000, y Vendora le recuerda escribirles a las clientas que hace rato no vuelven.'},
+ venta:{t:'Registrar venta',para:'Es lo más importante de Vendora: anotas cada venta en segundos y todo lo demás se actualiza solo: el inventario, el cliente y las cuentas.',como:'Son 3 pasos: 1) quién compra (busca al cliente o escribe uno nuevo), 2) qué lleva (toca los productos), 3) cómo paga (efectivo, tarjeta, Nequi…). Luego toca Registrar.',ej:'Si Valentina le vende un jean mom a Carolina por Nequi, queda una unidad menos de jean y Carolina suma una compra más.'},
+ clientes:{t:'Clientes',para:'Guarda a todos tus clientes y los agrupa solos según cuándo y cuánto compran, para que sepas a quién cuidar y a quién recuperar.',como:'Toca un grupo para filtrar: VIP (los que más compran), Frecuentes, Nuevos, En riesgo (hace rato no vuelven), Perdidos y Ocasionales. Toca un cliente para ver sus compras y escribirle.',ej:'Valentina tiene 5 clientas en riesgo: con un mensaje a tiempo, muchas vuelven a comprar.'},
+ inventario:{t:'Inventario',para:'Te dice cuántas unidades te quedan de cada producto y te avisa antes de que se acaben.',como:'Usa + y − para sumar o restar unidades. Agrega productos con su precio y su costo. Cuando algo diga "por agotarse", toca Pedir y se abre el pedido listo para tu proveedor.',ej:'A Moda Valentina se le están acabando el jean mom y el vestido negro, y las sandalias trenzadas ya están agotadas.'},
+ cuentas:{t:'Cuentas y balance',para:'Te dice si estás ganando o perdiendo de verdad: lo que entra, lo que sale y cuánto necesitas vender para cubrir tus gastos.',como:'Mira la ganancia del mes, el punto de equilibrio (lo mínimo que debes vender para no perder) y cuánto te deja cada producto. Más abajo ves cómo te ha ido los últimos meses.',ej:'Valentina ve qué productos le dejan más ganancia y cuánto le falta vender para cubrir el arriendo y el sueldo de su vendedora.'},
+ mensajes:{t:'Mensajes WhatsApp',para:'Te ayuda a que tus clientes vuelvan, con mensajes de WhatsApp ya escritos para cada momento.',como:'Escoge un tipo de mensaje (te extrañamos, VIP, novedades o gracias), revisa el texto y toca Escribir: se abre WhatsApp con el mensaje listo. Solo salen los clientes que autorizaron mensajes.',ej:'Valentina les escribió "te extrañamos" a 4 clientas y una volvió a comprar: Vendora le muestra esa plata recuperada.'},
+ envios:{t:'Vender en línea y envíos',para:'Te ayuda a vender por internet y a despachar pedidos sin enredarte: ves por qué canal vendes más y en qué va cada envío.',como:'En "Ventas por canal" comparas tienda, WhatsApp, Instagram y MercadoLibre. En "Envíos" anotas cada pedido con su transportadora y su guía, y lo marcas cuando sale y cuando llega.',ej:'Moda Valentina tiene un pedido en camino a Envigado por Coordinadora, y ve que Instagram le trae buenas ventas.'},
+ conexiones:{t:'Conexiones',para:'Conecta Vendora con lo que ya usas, para no hacer el mismo trabajo dos veces.',como:'Activa con un botón WhatsApp, tus tiendas en línea, pagos y facturación. WhatsApp ya funciona; las demás las marcas para que te avisemos cuando estén listas.',ej:'Valentina usa WhatsApp para escribirles a sus clientas y marcó MercadoLibre y Bold para conectarlos pronto.'},
+ gastos:{t:'Gastos y empleados',para:'Anota todo lo que pagas: arriendo, servicios, compras al proveedor y el sueldo de tus empleados.',como:'Agrega cada gasto con su recibo. Tus gastos fijos te salen como pendientes cada mes y con un toque los marcas como pagados.',ej:'Valentina paga arriendo, internet, publicidad y el sueldo de Sandra; Vendora le avisa cuáles le faltan este mes.'},
+ mercado:{t:'Estudio de mercado',para:'Compara tus precios con los de otras tiendas y mira cómo han cambiado tus costos.',como:'En cada producto anota el precio de la competencia. Vendora te dice si estás caro, barato o en el punto.',ej:'Valentina vio que su jean wide leg está más barato que en el almacén del centro, así que tiene espacio para subirlo un poco.'},
+ canales:{t:'Ventas por canal',para:'Te muestra cuánto vendes por cada canal: tienda, WhatsApp, Instagram, MercadoLibre…',como:'Cada vez que registras una venta escoges el canal. Aquí ves cuál te deja más y dónde vale la pena poner tu tiempo y tu publicidad.',ej:'Moda Valentina vende casi todo en la tienda, pero Instagram y WhatsApp ya le traen buenas ventas.'},
+ importar:{t:'Importar y exportar',para:'Trae tus productos y clientes desde Excel, o saca tus datos en Excel o PDF.',como:'Sube tu archivo y Vendora acomoda las columnas solo. Revisa que todo esté bien y toca Importar.',ej:'Si Valentina tenía sus productos en Excel, los sube y en un minuto quedan en Vendora.'},
+ config:{t:'Configuración',para:'Los datos de tu negocio: nombre, meta del mes, WhatsApp, tipos de gasto y tu respaldo.',como:'Cambia lo que quieras y guarda. Aquí también puedes copiar un respaldo de tus datos.',ej:'Valentina puso su meta de $12.000.000 al mes y el WhatsApp de la tienda.'}};
+const RECORRIDO=['inicio','venta','clientes','inventario','cuentas','mensajes','envios','conexiones'];
+const GUIA={modo:null,i:0,terminado:false};
+function entrarDemo(desde){
+ if(!DEMO.on){DEMO.prev=D;D=demo();DEMO.on=true;window.VDEMO=true}
+ UI.cart=[];UI.cli=null;UI.sel=null;PU.open=false;
+ document.body.classList.add('en-demo');$('#demoBar').hidden=false;
+ if(window.vmet)vmet('demo_abierto',{desde});
+ GUIA.terminado=false;
+ if(location.hash!=='#inicio')location.hash='inicio';else route();
+ setTimeout(()=>abrirGuia('recorrido',0),350);
+}
+function salirDemo(){
+ if(!DEMO.on)return;
+ if(window.vmet)vmet('demo_salir',{paso:GUIA.modo==='recorrido'?GUIA.i+1:null});
+ cerrarGuia();DEMO.on=false;window.VDEMO=false;
+ D=DEMO.prev||(()=>{const v=store.get(KEY,null);return v&&v.cfg?normalize(v):blank()})();DEMO.prev=null;
+ UI.cart=[];UI.cli=null;UI.sel=null;
+ document.body.classList.remove('en-demo');$('#demoBar').hidden=true;
+ render();toast('Saliste del demo. Tus datos siguen como estaban.');
+}
+function abrirGuia(modo,i){
+ GUIA.modo=modo;GUIA.i=i||0;
+ if(modo==='recorrido'){const v=RECORRIDO[GUIA.i];if(cur!==v){location.hash=v}
+  if(window.vmet)vmet('recorrido_paso',{paso:GUIA.i+1,nombre:v});
+  if(GUIA.i===RECORRIDO.length-1&&!GUIA.terminado){GUIA.terminado=true;if(window.vmet)vmet('recorrido_terminado',{})}}
+ pintarGuia();
+}
+function pintarGuia(){
+ const g=$('#guia');if(!GUIA.modo){g.hidden=true;return}
+ const rec=GUIA.modo==='recorrido',k=rec?RECORRIDO[GUIA.i]:cur,a=AYUDA[k]||AYUDA.inicio,n=RECORRIDO.length,ult=rec&&GUIA.i===n-1;
+ document.querySelectorAll('.guia-foco').forEach(x=>x.classList.remove('guia-foco'));
+ const nav=document.querySelector(`.nav[href="#${k==='envios'&&rec?'envios':k}"]`);if(nav){nav.classList.add('guia-foco');if(rec)nav.scrollIntoView({block:'nearest',inline:'center'})}
+ g.innerHTML=`<div class="guia-top">${rec?`<span class="guia-paso">Paso ${GUIA.i+1} de ${n}</span>`:`<span class="guia-paso">¿Cómo se usa?</span>`}<button class="guia-x" type="button" data-guia="${rec?'saltar':'cerrar'}" aria-label="Cerrar">✕</button></div>
+ <h3 id="guiaTit">${a.t}</h3>
+ <div class="guia-b"><b>Para qué sirve</b><p>${a.para}</p></div>
+ <div class="guia-b"><b>Cómo se usa</b><p>${a.como}</p></div>
+ <div class="guia-b guia-ej"><b>${DEMO.on?'En Moda Valentina':'Por ejemplo'}</b><p>${a.ej}</p></div>
+ ${ult?`<p class="guia-fin">¿Te gustó? Configura tu negocio o escoge tu plan.</p>`:''}
+ ${rec?`<div class="guia-dots" aria-hidden="true">${RECORRIDO.map((_,j)=>`<i class="${j===GUIA.i?'on':j<GUIA.i?'ya':''}"></i>`).join('')}</div>`:''}
+ <div class="guia-btns">${rec?(ult?`<button class="btn2 sm" type="button" data-guia="ant">Anterior</button><button class="btn2 sm" type="button" data-guia="configurar">Configurar mi negocio</button><button class="btn sm" type="button" data-guia="plan">Escoger mi plan</button>`
+  :`${GUIA.i?'<button class="btn2 sm" type="button" data-guia="ant">Anterior</button>':''}<button class="lnk" type="button" data-guia="saltar">Saltar recorrido</button><button class="btn sm" type="button" data-guia="sig">Siguiente</button>`)
+  :`${DEMO.on?'<button class="btn2 sm" type="button" data-guia="recorrido">Ver el recorrido completo</button>':''}<button class="btn sm" type="button" data-guia="cerrar">Entendido</button>`}</div>`;
+ g.hidden=false;
+}
+function cerrarGuia(){GUIA.modo=null;$('#guia').hidden=true;document.querySelectorAll('.guia-foco').forEach(x=>x.classList.remove('guia-foco'))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-guia]');if(!b)return;const a=b.dataset.guia;
+ if(a==='sig')abrirGuia('recorrido',Math.min(GUIA.i+1,RECORRIDO.length-1));
+ else if(a==='ant')abrirGuia('recorrido',Math.max(GUIA.i-1,0));
+ else if(a==='saltar'||a==='cerrar')cerrarGuia();
+ else if(a==='recorrido')abrirGuia('recorrido',0);
+ else if(a==='ayuda')abrirGuia('ayuda');
+ else if(a==='salir')salirDemo();
+ else if(a==='plan'){salirDemo();location.hash='planes'}
+ else if(a==='configurar'){salirDemo();if(D.cfg.negocio)location.hash='config';else{try{sessionStorage.removeItem('vendora.saltarSetup')}catch(err){}render();$('#setupForm input')?.focus()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GUIA.modo)cerrarGuia()});
 
 // ---------- inicio ----------
 $('#tipoSel').innerHTML=Object.entries(TIPOS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
