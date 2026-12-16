@@ -187,6 +187,15 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 
 <div id="drawer" hidden></div>
 <div id="pay" hidden></div>
+<div class="ov" id="borrarDlg" hidden role="dialog" aria-modal="true" aria-labelledby="borrarTit">
+<div class="dlg" style="width:min(520px,100%)">
+<h2 id="borrarTit" style="margin:0;font-size:1.3em">¿Borrar todo?</h2>
+<p class="mut" style="margin:0">Se borra todo lo que tienes en Vendora en este navegador y <strong>no se puede deshacer</strong>:</p>
+<ul id="borrarLista" style="margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:.2em"></ul>
+<div class="row" style="gap:.5em;align-items:center"><button class="btn2 sm" type="button" data-act="export">Copiar respaldo antes</button><span class="note">Por si después lo quieres recuperar.</span></div>
+<label style="display:flex;flex-direction:column;gap:.4em"><span class="note">Para confirmar, escribe <strong>BORRAR</strong></span><input class="in" id="borrarIn" autocomplete="off" placeholder="BORRAR"></label>
+<div class="row" style="gap:.6em;justify-content:flex-end"><button class="btn2" type="button" data-act="borrarNo">Cancelar</button><button class="btn2 danger armed" type="button" data-act="borrarSi" id="borrarSi" disabled style="opacity:.45;cursor:not-allowed">Sí, borrar todo</button></div>
+</div></div>
 <div class="ov" id="setup" hidden>
 <form class="dlg" id="setupForm">
 <div class="row" style="gap:.6em"><svg class="logo oncard" viewBox="8 4 104 112" style="font-size:1.3em" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg><h2 style="margin:0;font-size:1.5em">Configura tu negocio</h2></div>
@@ -1141,7 +1150,7 @@ function vConfig(){
  <label><span class="note">Correo del negocio</span><input class="in" name="email" type="email" value="${esc(c.email)}"></label></div>
  <div class="row"><button class="btn" type="submit">Guardar cambios</button><a class="btn2" href="#gastos">Gastos fijos, empleados y categorías</a></div></form>
  <div class="card col" style="gap:.7em"><h2 style="margin:0;font-size:1.1em">Tu información</h2><div class="note">Tus datos se guardan en este navegador. Copia una respaldo para pasarlos a otro computador.</div>
- <div class="row"><a class="btn2" href="#importar">Importar de Excel</a><button class="btn2" data-act="export">Copiar respaldo</button><button class="btn2" data-act="importShow">Cargar respaldo</button><button class="btn2" data-act="demo">Cargar datos de ejemplo</button><button class="btn2 danger${UI.confirmReset?' armed':''}" data-act="reset">${UI.confirmReset?'Toca otra vez: se borra todo':'Borrar todo y empezar de cero'}</button></div>
+ <div class="row"><a class="btn2" href="#importar">Importar de Excel</a><button class="btn2" data-act="export">Copiar respaldo</button><button class="btn2" data-act="importShow">Cargar respaldo</button><button class="btn2" data-act="demo">Cargar datos de ejemplo</button><button class="btn2 danger" data-act="reset">Borrar todo y empezar de cero</button></div>
  <div id="importBox" hidden class="col" style="gap:.5em"><label><span class="note">Pega aquí el respaldo</span><textarea class="in" id="importTxt"></textarea></label><div><button class="btn" data-act="import">Cargar</button></div></div>
  <textarea class="in" id="exportTxt" hidden readonly aria-label="Respaldo"></textarea></div>`}
 
@@ -1222,7 +1231,10 @@ document.addEventListener('click',e=>{
  case 'export':{const x=$('#exportTxt');x.hidden=false;x.value=JSON.stringify(D);x.select();navigator.clipboard?.writeText(x.value).then(()=>toast('Respaldo copiado'),()=>toast('Selecciona el texto y cópialo'));break}
  case 'importShow':$('#importBox').hidden=false;break;
  case 'import':try{const v2=JSON.parse($('#importTxt').value);if(!v2.cfg)throw 0;D=Object.assign(blank(),v2);commit('Respaldo cargado')}catch(err){toast('Ese respaldo no es válido')}break;
- case 'reset':if(!UI.confirmReset){UI.confirmReset=true;render();break}D=blank();UI.confirmReset=false;save();location.hash='inicio';render();break;
+ case 'reset':{const n=(a,t)=>a&&a.length?`<li>${a.length} ${t}</li>`:'';const li=n(D.ventas,'ventas')+n(D.clientes,'clientes')+n(D.productos,'productos')+n(D.envios,'envíos')+n(D.empleados,'empleados')+n(D.movs,'gastos e ingresos')+n(D.mensajes,'mensajes');
+  $('#borrarLista').innerHTML=(li||'<li>No tienes datos guardados todavía</li>')+'<li>La configuración de tu negocio</li>';const i=$('#borrarIn');i.value='';$('#borrarSi').disabled=true;$('#borrarSi').style.cssText='opacity:.45;cursor:not-allowed';$('#borrarDlg').hidden=false;setTimeout(()=>i.focus(),50);break}
+ case 'borrarNo':$('#borrarDlg').hidden=true;$('[data-act=reset]')?.focus();break;
+ case 'borrarSi':if($('#borrarIn').value.trim().toUpperCase()!=='BORRAR')break;$('#borrarDlg').hidden=true;D=blank();save();location.hash='inicio';render();toast('Listo. Todo quedó en cero.');break;
  case 'setupSaltar':try{sessionStorage.setItem('vendora.saltarSetup','1')}catch(err){}render();toast('Listo. Configura tu negocio cuando quieras.');break;
  case 'setupAbrir':try{sessionStorage.removeItem('vendora.saltarSetup')}catch(err){}render();break;
  case 'demo':D=demo();save();UI.cart=[];location.hash='inicio';render();toast('Datos de ejemplo cargados. Bórralos en Configuración.');break;
@@ -1299,6 +1311,10 @@ const setEasy=()=>{document.body.classList.remove('easy')};
 const copiarTexto=t=>{const ok=()=>toast('Guía '+t+' copiada');if(navigator.clipboard&&isSecureContext)return navigator.clipboard.writeText(t).then(ok,()=>{});const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(err){toast('No se pudo copiar. La guía es '+t)}x.remove()};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-copia]');if(!c)return;copiarTexto(c.dataset.copia);c.classList.add('hecho');setTimeout(()=>c.classList.remove('hecho'),1200)});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-rastreo]');if(!a)return;const g=a.dataset.rastreo;if(g&&!a.dataset.dir&&navigator.clipboard)navigator.clipboard.writeText(g).then(()=>toast('Guía '+g+' copiada: pégala en la página de la transportadora'),()=>{})});
+$('#borrarIn').addEventListener('input',e=>{const ok=e.target.value.trim().toUpperCase()==='BORRAR',b=$('#borrarSi');b.disabled=!ok;b.style.cssText=ok?'':'opacity:.45;cursor:not-allowed'});
+$('#borrarIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#borrarSi').disabled)$('#borrarSi').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#borrarDlg').hidden)$('#borrarDlg').hidden=true});
+$('#borrarDlg').addEventListener('click',e=>{if(e.target.id==='borrarDlg')$('#borrarDlg').hidden=true});
 setEasy();route();prefillSetup();addEventListener('hashchange',route);cargarAgenda();
 }
 </script>
