@@ -108,6 +108,11 @@ textarea.in{min-height:7em;resize:vertical}
 .cart{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5em;padding:.5em 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.side{flex-basis:100%;flex-direction:row;overflow-x:auto;padding:.5em .6em}.side>.mut,.side .plan{display:none}#navlist{flex-direction:row!important}.nav{width:auto;white-space:nowrap;flex:none;min-height:44px}.main{flex-basis:100%}}
 @media(max-width:600px){.top{padding:.5em .8em}}
+.cola-ban{display:flex;flex-wrap:wrap;gap:.8em 1em;align-items:center;padding:1em;border-radius:14px;border:1px solid rgba(95,211,168,.45);background:linear-gradient(120deg,rgba(30,122,95,.3),rgba(30,122,95,.06))}
+.cola-prev{background:var(--g);color:var(--gI);border-radius:12px;padding:.8em 1em;white-space:pre-line}
+.cola-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.cola-bar i{display:block;height:100%;background:linear-gradient(90deg,#1E7A5F,#5FD3A8);border-radius:99px;transition:width .4s ease}
+.cola-cli{display:flex;gap:.8em;align-items:center;animation:instIn .3s ease}
+.cola-av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#1E7A5F;color:#fff;font-weight:700;font-size:1.3em;flex:none}
 /* Fondo difuminado de la app: manchas de color suaves y borrosas que se mueven despacio detrás de todo */
 .app{position:relative;isolation:isolate}
 .app::before,.app::after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(80px);opacity:.9;will-change:transform}
@@ -289,6 +294,7 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 
 <div id="drawer" hidden></div>
 <div id="pay" hidden></div>
+<div class="ov" id="colaDlg" hidden role="dialog" aria-modal="true" aria-label="Escribirles a todos"><div class="dlg" id="colaBox"></div></div>
 <div class="ov" id="borrarDlg" hidden role="dialog" aria-modal="true" aria-labelledby="borrarTit">
 <div class="dlg" style="width:min(520px,100%)">
 <h2 id="borrarTit" style="margin:0;font-size:1.3em">¿Borrar todo?</h2>
@@ -675,6 +681,38 @@ function instalarHTML(){if(instalada()||sessionStorage.getItem('vendora.instOcul
  <div class="inst-tabs" role="tablist">${[['pc','💻 PC'],['android','🤖 Android'],['iphone','🍎 iPhone']].map(([k,t])=>`<button role="tab" class="inst-tab" data-act="instTab" data-v="${k}" aria-selected="${tab===k}">${t}</button>`).join('')}</div>
  <div class="inst-cont col" style="gap:.6em">${C[tab]}</div></div>`}
 
+// ===== Escribirles a todos: abre los chats de WhatsApp uno tras otro con el mensaje listo =====
+// WhatsApp no deja enviar solo a muchas personas desde un link: por eso cada toque abre el chat siguiente y la persona solo toca "Enviar".
+// Solo clientes con celular que autorizaron mensajes (Ley 1581).
+const colaBanner=()=>{const n=colaLista('todos').length;if(!n)return'';const prox=proxFecha();return `<div class="cola-ban"><div style="flex:1 1 240px"><strong>💬 Escríbeles a todos tus compradores${prox?' antes de '+esc(prox):''}</strong><div class="note">${n} cliente${n===1?'':'s'} con WhatsApp y autorización. Con un clic se abre el chat de cada uno con el mensaje listo.</div></div><button class="btn" data-act="colaAbrir" data-v="todos">${WA_IC}Escribirles a todos</button></div>`};
+const COLA_GR={todos:['Todos los que han comprado',s=>s.n>0],vip:['Clientes VIP',s=>s.seg==='VIP'],riesgo:['Los que se están yendo',s=>s.seg==='En riesgo'||s.seg==='Perdido'],recientes:['Compraron esta semana',s=>s.days!=null&&s.days<=7]};
+let COLA=null;
+const colaLista=g=>cliStats().filter(s=>s.c.tel&&s.c.aut&&telWa(s.c.tel).length>=10&&COLA_GR[g][1](s));
+function colaAbrir(g='todos',txt){const prox=proxFecha();COLA={g,i:0,ids:null,txt:txt||(prox?`Hola {nombre}, se viene ${prox} y en {negocio} tenemos novedades{gusta} para ti. ¿Quieres que te muestre?`:PLANT.novedades[2])};colaPintar();$('#colaDlg').hidden=false;document.body.style.overflow='hidden'}
+function colaCerrar(){$('#colaDlg').hidden=true;document.body.style.overflow='';const n=COLA&&COLA.ids?COLA.i:0;COLA=null;if(n)toast('Le escribiste a '+n+' cliente'+(n===1?'':'s'));render()}
+const proxFecha=()=>{try{const f=fechas()[0];return f&&f.en<=15?f.n:''}catch(e){return''}};
+function colaPintar(){const b=$('#colaBox');if(!b||!COLA)return;
+ if(!COLA.ids){const l=colaLista(COLA.g),sin=cliStats().filter(s=>COLA_GR[COLA.g][1](s)).length-l.length;
+  b.innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin:0;font-size:1.25em">💬 Escribirles a todos</h2><button class="btn2 sm" data-act="colaX" aria-label="Cerrar">✕</button></div>
+  <div><div class="note" style="margin-bottom:.4em">¿A quién le escribes?</div><div class="row" style="gap:.4em">${Object.entries(COLA_GR).map(([k,v])=>`<button class="btn2 sm" data-act="colaGr" data-v="${k}" aria-pressed="${COLA.g===k}">${v[0]} · ${colaLista(k).length}</button>`).join('')}</div></div>
+  <label><span class="note">Mensaje (puedes cambiarlo). <b>{nombre}</b> se cambia por el nombre de cada cliente.</span><textarea class="in" id="colaTxt" rows="4" style="resize:vertical">${esc(COLA.txt)}</textarea></label>
+  <div class="cola-prev"><span class="note">Así le llega al primero:</span><div>${l.length?esc(fill(COLA.txt,l[0].c)):'—'}</div></div>
+  ${sin>0?`<div class="note">${sin} cliente${sin===1?'':'s'} de este grupo no tiene${sin===1?'':'n'} celular o no autorizó mensajes, así que no se incluye${sin===1?'':'n'}.</div>`:''}
+  <div class="note">Se abre WhatsApp con el chat de cada cliente y el mensaje ya escrito: tú solo tocas <b>Enviar</b> y vuelves aquí para el siguiente.</div>
+  <button class="btn" data-act="colaIni" ${l.length?'':'disabled'} style="align-self:flex-start">${WA_IC}Empezar · ${l.length} cliente${l.length===1?'':'s'}</button>`;return}
+ const tot=COLA.ids.length,i=COLA.i;
+ if(i>=tot){b.innerHTML=`<div style="text-align:center;padding:1em 0" class="col"><div style="font-size:3em">🎉</div><h2 style="margin:0">¡Listo! Les escribiste a ${tot}</h2><p class="mut">En Mensajes verás quiénes compraron después de tu mensaje.</p><button class="btn" data-act="colaX" style="align-self:center">Terminar</button></div>`;return}
+ const c=D.clientes.find(x=>x.id===COLA.ids[i]);
+ b.innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin:0;font-size:1.2em">💬 ${i+1} de ${tot}</h2><button class="btn2 sm" data-act="colaX">Terminar</button></div>
+ <div class="cola-bar"><i style="width:${i/tot*100}%"></i></div>
+ <div class="cola-cli"><div class="cola-av">${esc((c.n||'?').charAt(0).toUpperCase())}</div><div><strong style="font-size:1.15em">${esc(c.n)}</strong><div class="note">${esc(c.tel)}</div></div></div>
+ <div class="cola-prev"><div>${esc(fill(COLA.txt,c))}</div></div>
+ <div class="row" style="gap:.5em"><a class="btn" href="${esc(waLink(c,fill(COLA.txt,c)))}" target="_blank" rel="noopener" data-act="colaEnv">${WA_IC}Abrir chat de ${esc((c.n||'').split(' ')[0])}</a><button class="btn2" data-act="colaSalta">Saltar</button></div>
+ <div class="note">Después de enviar en WhatsApp, vuelve aquí: ya estará listo el siguiente.</div>`}
+document.addEventListener('input',e=>{if(e.target.id!=='colaTxt'||!COLA)return;COLA.txt=e.target.value;const pv=document.querySelector('#colaBox .cola-prev div'),l=colaLista(COLA.g);if(pv&&l.length)pv.textContent=fill(COLA.txt,l[0].c)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#colaDlg').hidden)colaCerrar()});
+document.addEventListener('click',e=>{if(e.target.id==='colaDlg')colaCerrar()});
+
 function vCuentas(){
  const t=new Date(),y=t.getFullYear(),m=t.getMonth(),c=monthData(y,m),pe=pendientes(y,m);
  const mb=c.total?c.bruta/c.total:0,fixed=D.cfg.gastos.reduce((a,g)=>a+(+g.v||0),0)+D.empleados.reduce((a,e)=>a+empCost(e),0),be=mb>0?fixed/mb:0,meta=+D.cfg.meta||0;
@@ -694,7 +732,7 @@ function vCuentas(){
  <div class="hb" style="grid-template-columns:minmax(0,8em) minmax(0,1fr) auto"><span>Entradas</span><span class="t" style="height:16px"><i style="width:${c.total/mxB*100}%"></i></span><b>${fmt(c.total)}</b></div>
  <div class="hb" style="grid-template-columns:minmax(0,8em) minmax(0,1fr) auto"><span>Salidas</span><span class="t" style="height:16px;display:flex"><i style="width:${c.salidas/mxB*100}%;background:#E8833A;border-radius:99px 0 0 99px"></i><i style="width:${pe.total/mxB*100}%;background:light-dark(#F4C9A6,#6B4A30);border-radius:0 99px 99px 0"></i></span><b>${fmt(c.salidas+pe.total)}</b></div>
  <div class="leg" style="margin-left:8.7em"><span style="--c:#E8833A">Pagado</span><span style="--c:#F4C9A6">Por pagar</span></div></div></div>
- <div class="card col" style="gap:.6em"><h2 style="margin:0;font-size:1.15em">Recomendaciones para tu negocio</h2><div class="note">Según tus ventas, gastos, inventario y precios de este mes.</div>${recHTML()}</div>
+ <div class="card col" style="gap:.6em"><h2 style="margin:0;font-size:1.15em">Recomendaciones para tu negocio</h2><div class="note">Según tus ventas, gastos, inventario y precios de este mes.</div>${colaBanner()}${recHTML()}</div>
  <div class="row" style="align-items:stretch;gap:1.2em"><div class="card" style="flex:2 1 460px;padding:1.4em"><h2 style="margin:0 0 .6em;font-size:1.15em">Ganancias y pérdidas de ${mes} (en curso)</h2>
  <div class="pl tot"><span>Ventas</span><span>${fmt(c.total)}</span></div><div class="pl sub"><span>Costo de la mercancía vendida</span><span>-${fmt(c.costo)}</span></div><div class="pl tot"><span>Ganancia bruta</span><span>${fmt(c.bruta)}</span></div>
  ${byCat.filter(x=>x[0]!==COMPRAS).map(x=>`<div class="pl sub"><span>${esc(x[0])}</span><span>-${fmt(x[1])}</span></div>`).join('')||'<div class="pl sub"><span>Gastos registrados</span><span>$0</span></div>'}
@@ -794,7 +832,7 @@ function vMensajes(){
  <div class="card row" style="gap:.5em"><strong style="margin-right:.4em">¿A quién le escribes?</strong>${Object.entries(groups).map(([k,v])=>`<button class="btn2 sm" data-act="plant" data-v="${k}" aria-pressed="${UI.plant===k}">${v[0]} · ${v[3].length}</button>`).join('')}</div>
  <div class="row" style="align-items:flex-start;gap:1.2em"><div class="card col" style="flex:2 1 420px;gap:.6em"><h2 style="margin:0;font-size:1.1em">${g[0]}</h2><div class="mut">${g[1]}. Mensaje base para ${esc(tipo().n.toLowerCase())}:</div><div style="background:var(--g);border-radius:12px;padding:.8em 1em">${esc(g[2].replace('{negocio}',D.cfg.negocio))}</div>
  ${g[3].length?g[3].map(s=>{const msg=fill(g[2],s.c);return `<div class="gl"><div><strong>${esc(s.c.n)}</strong><div class="note">${esc(s.c.tel)} · <span class="chip ${segClass[s.seg]}">${s.seg}</span></div></div><a class="btn sm" href="${esc(waLink(s.c,msg))}" target="_blank" rel="noopener" data-act="sent" data-id="${s.c.id}">${D.mensajes.some(m=>m.cli===s.c.id&&daysAgo(m.fecha)<1)?'Enviado hoy ✓':'Escribir'}</a></div>`}).join(''):'<p class="mut">No hay clientes en este grupo con celular y autorización.</p>'}
- <div class="note">Cada botón abre WhatsApp con el mensaje listo para esa persona.</div></div>
+ <div class="note">Cada botón abre WhatsApp con el mensaje listo para esa persona.</div>${g[3].length>1?`<button class="btn" data-act="colaAbrir" data-v="${UI.plant==='vip'?'vip':UI.plant==='riesgo'||!UI.plant?'riesgo':UI.plant==='gracias'?'recientes':'todos'}" style="align-self:flex-start">${WA_IC}Escribirles a todos (${g[3].length})</button>`:''}</div>
  <div class="card" style="flex:1 1 300px"><h2 style="margin:0 0 .4em;font-size:1.1em">Fechas para preparar mensajes</h2>${calHTML()}</div></div>`}
 
 function vCanales(){
@@ -1376,6 +1414,12 @@ document.addEventListener('click',e=>{
  case 'cliForm':$('#cliFormBox').hidden=false;$('#cliFormBox input')?.focus();break;
  case 'cliDel':if(UI.confirmDel!==+id){UI.confirmDel=+id;render();break}D.clientes=D.clientes.filter(c=>c.id!==+id);UI.sel=null;UI.confirmDel=null;commit('Cliente borrado');break;
  case 'instalar':{if(!INST)break;INST.prompt();INST.userChoice.then(r=>{if(r.outcome!=='accepted')toast('Cuando quieras, aquí sigue el botón');INST=null;render()});break}
+ case 'colaAbrir':colaAbrir(v||'todos');break;
+ case 'colaX':colaCerrar();break;
+ case 'colaGr':COLA.g=v;colaPintar();break;
+ case 'colaIni':{const l=colaLista(COLA.g);if(!l.length)break;COLA.txt=($('#colaTxt')?.value||COLA.txt).trim()||PLANT.novedades[2];COLA.ids=l.map(s=>s.c.id);COLA.i=0;if(window.vmet)vmet('mensaje_masivo',{grupo:COLA.g,n:l.length});colaPintar();break}
+ case 'colaEnv':{const cid=COLA.ids[COLA.i];D.mensajes.push({id:nid(),fecha:new Date().toISOString(),cli:cid});save();COLA.i++;setTimeout(colaPintar,250);break}
+ case 'colaSalta':COLA.i++;colaPintar();break;
  case 'instTab':{UI.instTab=v;render();break}
  case 'instCopiar':{const l=appLink(),ok=()=>toast('Link copiado: pégalo donde quieras');if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(l).then(ok,()=>prompt('Copia este link:',l));else prompt('Copia este link:',l);break}
  case 'instOcultar':{sessionStorage.setItem('vendora.instOculto','1');render();break}
