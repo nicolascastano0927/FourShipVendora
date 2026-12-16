@@ -7,6 +7,13 @@
 <title>Vendora</title>
 <meta name="claude:search" content="Vendora, una app para que el dueño de un negocio que vende productos configure y maneje todo su negocio: registra ventas, clientes, inventario, gastos y empleados, un balance con recomendaciones, importación desde Excel, una página de planes y pago antes de entrar, un estudio de mercado opcional, mensajes por WhatsApp, ventas por canal y envíos. Empieza vacía con una configuración inicial y guarda los datos en el navegador. Se ve como un software de gestión verde con menú lateral y modo de letra grande.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cstyle%3Erect%7Bfill:%2312352B%7D.a%7Bstroke:%237FD3B0%7D.b%7Bstroke:%23fff%7D@media(prefers-color-scheme:dark)%7Brect%7Bfill:%230E1113%7D.a%7Bstroke:%236BB89C%7D.b%7Bstroke:%23E9EDEB%7D%7D%3C/style%3E%3Crect width='120' height='120' rx='26'/%3E%3Cg fill='none' stroke-width='12' stroke-linecap='round' transform='translate(6 6) scale(.9)'%3E%3Cpath class='a' d='M20 26L54 88M40 18L62 60'/%3E%3Cpath class='b' d='M66 102L97 12'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#12352B">
+<link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vendora">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -101,6 +108,96 @@ textarea.in{min-height:7em;resize:vertical}
 .cart{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5em;padding:.5em 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.side{flex-basis:100%;flex-direction:row;overflow-x:auto;padding:.5em .6em}.side>.mut,.side .plan{display:none}#navlist{flex-direction:row!important}.nav{width:auto;white-space:nowrap;flex:none;min-height:44px}.main{flex-basis:100%}}
 @media(max-width:600px){.top{padding:.5em .8em}}
+.cola-ban{display:flex;flex-wrap:wrap;gap:.8em 1em;align-items:center;padding:1em;border-radius:14px;border:1px solid rgba(95,211,168,.45);background:linear-gradient(120deg,rgba(30,122,95,.3),rgba(30,122,95,.06))}
+.cola-prev{background:var(--g);color:var(--gI);border-radius:12px;padding:.8em 1em;white-space:pre-line}
+.cola-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.cola-bar i{display:block;height:100%;background:linear-gradient(90deg,#1E7A5F,#5FD3A8);border-radius:99px;transition:width .4s ease}
+.cola-cli{display:flex;gap:.8em;align-items:center;animation:instIn .3s ease}
+.cola-av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#1E7A5F;color:#fff;font-weight:700;font-size:1.3em;flex:none}
+/* Fondo difuminado de la app: manchas de color suaves y borrosas que se mueven despacio detrás de todo */
+.app{position:relative;isolation:isolate}
+.app::before,.app::after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(80px);opacity:.9;will-change:transform}
+.app::before{width:55vmax;height:55vmax;left:-12vmax;top:8vh;background:radial-gradient(circle,light-dark(rgba(30,122,95,.45),rgba(30,160,120,.7)),transparent 65%);animation:fondoA 22s ease-in-out infinite alternate}
+.app::after{width:48vmax;height:48vmax;right:-14vmax;bottom:-10vh;background:radial-gradient(circle,light-dark(rgba(59,125,216,.3),rgba(59,125,216,.55)),transparent 65%),radial-gradient(circle at 30% 30%,light-dark(rgba(95,211,168,.25),rgba(95,211,168,.3)),transparent 55%);animation:fondoB 26s ease-in-out infinite alternate}
+@keyframes fondoA{to{transform:translate(18vw,22vh) scale(1.15)}}
+@keyframes fondoB{to{transform:translate(-20vw,-18vh) scale(.9)}}
+.main .card{background:color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+@media(prefers-reduced-motion:reduce){.app::before,.app::after{animation:none}}
+.inst{margin-top:1.2em;background:linear-gradient(135deg,rgba(30,122,95,.22),rgba(30,122,95,.04) 60%),var(--card);border-color:rgba(95,211,168,.35)}
+.inst-row{display:flex;flex-wrap:wrap;gap:1.2em;align-items:center}
+.inst-dev{position:relative;width:120px;height:86px;flex:none}
+.inst-pc{position:absolute;left:0;top:0;width:96px;height:64px;border:3px solid #5FD3A8;border-radius:8px;display:grid;place-items:center;background:#0E1113}
+.inst-pc::after{content:"";position:absolute;left:30%;right:30%;bottom:-13px;height:7px;border-radius:0 0 4px 4px;background:#5FD3A8}
+.inst-cel{position:absolute;right:0;bottom:0;width:36px;height:62px;border:3px solid #fff;border-radius:9px;display:grid;place-items:center;background:#0E1113;animation:instFlota 3s ease-in-out infinite}
+.inst-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#12352B;animation:instPop 3s ease-in-out infinite}
+.inst-cel .inst-ic{width:22px;height:22px;border-radius:6px;animation-delay:.4s}
+.inst-ic .logo{width:70%;height:70%}
+.inst-pasos{margin:.6em 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:.3em;font-size:.95em}
+.inst-tabs{display:flex;gap:.4em;margin:1em 0 .7em;flex-wrap:wrap}
+.inst-tab{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:.45em 1em;font:inherit;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.inst-tab:hover{border-color:#2C9C78;transform:translateY(-1px)}
+.inst-tab[aria-selected=true]{background:#1E7A5F;border-color:#1E7A5F;color:#fff}
+.inst-cont{animation:instIn .3s ease}
+@keyframes instIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.inst-link{border:1px dashed rgba(95,211,168,.45);border-radius:12px;padding:.8em}
+.inst-url{display:block;margin-top:.5em;font-size:.85em;color:#5FD3A8;word-break:break-all}
+.inst-k{display:inline-grid;place-items:center;min-width:1.5em;padding:0 .3em;border:1px solid var(--line);border-radius:6px;font-weight:700}
+@keyframes instFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes instPop{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.inst-cel,.inst-ic{animation:none}}
+.menub{transition:transform .2s cubic-bezier(.2,.7,.2,1),border-color .2s,color .2s,box-shadow .25s}
+.menub path{transform-box:fill-box;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.menub .hb1{transform-origin:left center}.menub .hb2{transform-origin:center}.menub .hb3{transform-origin:right center}
+@media(hover:hover){
+.menub:hover{transform:translateY(-2px);border-color:#2C9C78;color:#5FD3A8;box-shadow:0 8px 20px -10px rgba(30,122,95,.6)}
+.menub:hover .hb1{transform:scaleX(.6)}
+.menub:hover .hb2{transform:scaleX(.85);transition-delay:.05s}
+.menub:hover .hb3{transform:scaleX(.6);transition-delay:.1s}
+}
+.menub:active{transform:scale(.92);transition-duration:.08s}
+.menub:active .hb1{transform:translateY(5px)}.menub:active .hb3{transform:translateY(-5px)}
+@media(prefers-reduced-motion:reduce){.menub,.menub path{transition:none}.menub:hover,.menub:active{transform:none}.menub:hover path,.menub:active path{transform:none}}
+.btn,.btn2{position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .2s,border-color .2s,color .2s}
+.btn::after,.btn2::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.btn2::after{background:linear-gradient(110deg,transparent 30%,rgba(95,211,168,.18) 50%,transparent 70%)}
+@media(hover:hover){
+.btn:hover,.btn2:hover{transform:translateY(-2px)}
+.btn:hover{box-shadow:0 8px 20px -8px rgba(30,122,95,.75)}
+.btn2:hover{border-color:#2C9C78;color:#5FD3A8;box-shadow:0 8px 20px -10px rgba(30,122,95,.55)}
+.btn:hover::after,.btn2:hover::after{transform:translateX(120%);transition:transform .7s ease}
+.btn:hover svg,.btn2:hover svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform:scale(1.15) rotate(-8deg)}
+}
+.btn:active,.btn2:active{transform:translateY(0) scale(.96);box-shadow:none;transition-duration:.08s}
+.btn:focus-visible,.btn2:focus-visible{outline:2px solid #5FD3A8;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn,.btn2{transition:background .2s,color .2s}.btn:hover,.btn2:hover,.btn:active,.btn2:active{transform:none}.btn::after,.btn2::after{display:none}}
+.nav{position:relative;transition:background .2s,color .2s}
+.nav svg{transition:transform .4s cubic-bezier(.3,1.6,.5,1),color .2s}
+.nav span:not(.badge){transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.nav .badge{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.nav::after{content:"";position:absolute;left:18%;right:18%;bottom:4px;height:2px;border-radius:2px;background:#5FD3A8;transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){
+.nav:hover svg{transform:translateY(-2px) scale(1.18) rotate(-8deg);color:#5FD3A8}
+.nav:hover span:not(.badge){transform:translateX(2px)}
+.nav:hover .badge{animation:navBadge .5s ease}
+.nav:hover::after{transform:scaleX(1)}
+.nav[href="#venta"]:hover svg{transform:scale(1.2) rotate(90deg)}
+.nav[href="#inicio"]:hover svg{transform:translateY(-3px) scale(1.15)}
+.nav[href="#inventario"]:hover svg{animation:navCaja .6s ease}
+.nav[href="#clientes"]:hover svg,.nav[href="#mensajes"]:hover svg{animation:navSalta .55s ease}
+}
+.nav:active svg{transform:scale(.85)}
+.nav[aria-current=page] svg{animation:navEntra .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes navBadge{0%,100%{transform:scale(1)}40%{transform:scale(1.3)}70%{transform:scale(.92)}}
+@keyframes navCaja{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) scale(1.15)}50%{transform:rotate(10deg) scale(1.15)}75%{transform:rotate(-5deg) scale(1.15)}}
+@keyframes navSalta{0%,100%{transform:translateY(0)}35%{transform:translateY(-5px) scale(1.15)}65%{transform:translateY(1px) scale(1.05)}}
+@keyframes navEntra{0%{transform:scale(.6)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.nav svg,.nav span,.nav .badge,.nav::after{transition:none!important;animation:none!important;transform:none!important}}
+.tile{position:relative;overflow:hidden}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.tile .app-ic{transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.tile .tile-n{transition:color .25s}
+@media(hover:hover){.tile:hover{transform:translateY(-6px);border-color:#2C9C78;box-shadow:0 14px 30px -14px rgba(30,122,95,.6)}.tile:hover::after{transform:translateX(120%);transition:transform .8s ease}.tile:hover .app-ic{transform:scale(1.12) rotate(-6deg);box-shadow:0 10px 22px rgba(0,0,0,.3)}.tile:hover .tile-n{color:#5FD3A8}}
+.tile:active{transform:translateY(-2px) scale(.97)}
+@media(prefers-reduced-motion:reduce){.tile:hover,.tile:active{transform:none}.tile:hover .app-ic{transform:none}.tile::after{display:none}}
 .kpi{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s}
 .kpi::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#1E7A5F,#5FD3A8);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .kpi::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
@@ -175,11 +272,11 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 </head>
 <body>
 <header class="top">
-<button class="menub" data-dw="open" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button class="menub" data-dw="open" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="hb1" d="M4 7h16"/><path class="hb2" d="M4 12h16"/><path class="hb3" d="M4 17h16"/></svg></button>
 <a class="brand" href="/" title="Ir a la página de inicio de Vendora" style="color:inherit;text-decoration:none"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</a>
 <a class="easyb" href="#planes" style="text-decoration:none;display:inline-flex;align-items:center">Planes y pago</a><span id="quien" hidden style="color:#DCEBE4;font-size:.9em;font-weight:600"></span><a class="easyb" id="salir" href="/logout" hidden style="text-decoration:none;display:inline-flex;align-items:center">Cerrar sesión</a>
 </header>
-<div class="aviso-bar" id="setupBar" hidden><span><strong>Te falta configurar tu negocio.</strong> Hazlo cuando quieras: el nombre, tu meta y tus datos.</span><span class="row" style="gap:.5em"><button class="btn sm" type="button" data-act="setupAbrir">Configurar ahora</button><a class="btn2 sm" id="setupLogin" href="/login" hidden>Iniciar sesión</a></span></div>
+<div class="aviso-bar" id="setupBar" hidden><span><strong>Te falta configurar tu negocio.</strong> Hazlo cuando quieras: el nombre, tu meta y tus datos.</span><span class="row" style="gap:.5em"><button class="btn sm" type="button" data-act="setupAbrir">Configurar ahora</button><a class="btn2 sm" id="setupLogin" href="/entrar" hidden>Iniciar sesión</a></span></div>
 
 <div class="app">
 <nav class="side" aria-label="Menú de la app">
@@ -197,6 +294,7 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 
 <div id="drawer" hidden></div>
 <div id="pay" hidden></div>
+<div class="ov" id="colaDlg" hidden role="dialog" aria-modal="true" aria-label="Escribirles a todos"><div class="dlg" id="colaBox"></div></div>
 <div class="ov" id="borrarDlg" hidden role="dialog" aria-modal="true" aria-labelledby="borrarTit">
 <div class="dlg" style="width:min(520px,100%)">
 <h2 id="borrarTit" style="margin:0;font-size:1.3em">¿Borrar todo?</h2>
@@ -441,7 +539,7 @@ function vInicio(){
  ${risk.length?risk.slice(0,5).map(s=>`<div class="gl"><div><strong>${esc(s.c.n)}</strong><div class="note">Última compra hace ${s.days} días${s.every?' · Solía venir cada '+s.every+' días':''}${s.c.gusta?' · Le gusta '+esc(s.c.gusta.toLowerCase()):''}</div></div><div class="row" style="gap:.7em"><span>${fmt(s.tot)}</span><button class="btn2 sm pos" data-act="write" data-id="${s.c.id}">Escribir por WhatsApp</button></div></div>`).join(''):'<p class="mut">Ningún cliente en riesgo por ahora.</p>'}</div>
  <div class="card" style="flex:1 1 280px"><h2 style="margin:0 0 .6em;font-size:1.1em">Tus clientes hoy</h2>${segCount.length?segCount.map(s=>`<div class="li"><span class="chip ${s[2]}">${s[0]}</span><span>${s[1]}</span></div>`).join(''):'<p class="mut">Aún no tienes clientes.</p>'}</div></div>
  <div class="row" style="align-items:stretch;gap:1.2em"><div class="card" style="flex:1 1 380px"><h2 style="margin:0 0 .4em;font-size:1.1em">Lo más vendido (30 días)</h2>${tops.length?tops.map(x=>{const p=D.productos.find(p=>p.id===x.pid);const st=p?stOf(p):null;return `<div class="gl"><div style="flex:1 1 200px"><strong>${esc(x.n)}</strong><div class="note">${x.q} unidades${p?' · Quedan '+p.s:''}${st&&st[0]!=='Disponible'?' · <span class="neg" style="font-weight:700">Reponer</span>':''}</div><div class="bar"><i style="width:${x.t/mt*100}%${st&&st[0]!=='Disponible'?';background:#E8833A':''}"></i></div></div><span>${fmt(x.t)}</span></div>`}).join(''):'<p class="mut">Aparece cuando registres ventas con productos.</p>'}</div>
- <div class="card" style="flex:1 1 380px"><h2 style="margin:0 0 .4em;font-size:1.1em">Calendario de ventas</h2>${gcalHTML()}${calHTML()}</div></div>`}
+ <div class="card" style="flex:1 1 380px"><h2 style="margin:0 0 .4em;font-size:1.1em">Calendario de ventas</h2>${gcalHTML()}${calHTML()}</div></div>${instalarHTML()}`}
 
 function vVenta(){
  const cs=D.clientes,tot=UI.cart.reduce((a,i)=>a+i.p*i.q,0);
@@ -562,6 +660,59 @@ function rapidosCard(){const DIAS=30,vend={};
   :'<p class="mut" style="margin:0">Cuando registres ventas, aquí verás qué se acaba más rápido.</p>';
  return `<div class="card col" style="flex:1 1 320px;gap:.7em"><h2 style="margin:0;font-size:1.1em">Lo que más rápido se acaba</h2>${body}<div class="note">El % es cuánto se vendió en los últimos 30 días de lo que tenías. Rojo: alcanza 7 días o menos.</div></div>`}
 
+// ===== Instalar Vendora como app (celular y PC) =====
+let INST=null;const instalada=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;if(location.hash.replace('#','')==='inicio'||!location.hash)render()});
+addEventListener('appinstalled',()=>{INST=null;toast('¡Listo! Vendora quedó instalada');render()});
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+const esAndroid=/android/i.test(navigator.userAgent),esMovil=esIOS||esAndroid;
+const appLink=()=>location.origin+'/app';
+function instalarHTML(){if(instalada()||sessionStorage.getItem('vendora.instOculto'))return'';
+ const tab=UI.instTab||(esIOS?'iphone':esAndroid?'android':'pc');
+ const DEV=`<div class="inst-dev" aria-hidden="true"><span class="inst-pc"><span class="inst-ic">${LOGO_C}</span></span><span class="inst-cel"><span class="inst-ic">${LOGO_C}</span></span></div>`;
+ const BTN=INST?'<button class="btn" data-act="instalar">⬇ Instalar Vendora</button>':'';
+ const mandar=`<div class="inst-link"><div class="note" style="margin-bottom:.4em">${esMovil?'Comparte el link de Vendora:':'¿Estás en el PC? Mándate el link al celular y ábrelo allá:'}</div><div class="row" style="gap:.4em"><a class="btn sm" href="https://wa.me/?text=${encodeURIComponent('Instala Vendora en tu celular: '+appLink())}" target="_blank" rel="noopener">${WA_IC}Mandarlo por WhatsApp</a><button class="btn2 sm" data-act="instCopiar">Copiar link</button></div><code class="inst-url">${esc(appLink())}</code></div>`;
+ const C={
+  pc:`${BTN}<ol class="inst-pasos"><li><b>Chrome o Edge (Windows o Mac):</b> ${INST?'toca el botón de arriba, o ':''}el ícono <span class="inst-k">⊕</span> al final de la barra de dirección → <b>Instalar</b>.</li><li>O el menú <span class="inst-k">⋮</span> → <b>Instalar Vendora</b> (en Edge: <b>Aplicaciones → Instalar este sitio como aplicación</b>).</li><li><b>Mac con Safari:</b> menú <b>Archivo → Agregar al Dock</b>.</li></ol><div class="note">Queda en el escritorio y en el menú Inicio, y se abre en su propia ventana. Firefox no permite instalar apps: usa Chrome o Edge.</div>`,
+  android:`${esAndroid?BTN:''}<ol class="inst-pasos"><li>Abre el link en <b>Chrome</b>.</li><li>Toca el menú <span class="inst-k">⋮</span> → <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li><li>Toca <b>Instalar</b>. Queda con su ícono, junto a tus otras apps.</li></ol>${mandar}`,
+  iphone:`<ol class="inst-pasos"><li>Abre el link en <b>Safari</b> (no desde WhatsApp ni Instagram: ahí toca <span class="inst-k">⋯</span> → <b>Abrir en Safari</b>).</li><li>Toca <b>Compartir</b> <span class="inst-k">⬆︎</span> en la barra de abajo.</li><li>Baja y elige <b>Agregar a pantalla de inicio</b> → <b>Agregar</b>.</li></ol><div class="note">Apple no deja instalar apps con un solo botón desde un link: siempre es con <b>Compartir</b> en Safari. Son 3 toques y queda con su ícono.</div>${mandar}`};
+ return `<div class="card inst"><div class="inst-row">${DEV}<div style="flex:1 1 260px"><h2 style="margin:0 0 .25em;font-size:1.15em">Instala Vendora en tu celular y en tu PC</h2><p class="mut" style="margin:0">Ábrela con un toque desde tu pantalla, como cualquier app. Ocupa casi nada y se abre aunque se caiga el internet.</p></div><button class="btn2 sm" data-act="instOcultar" style="flex:none;align-self:flex-start">Ahora no</button></div>
+ <div class="inst-tabs" role="tablist">${[['pc','💻 PC'],['android','🤖 Android'],['iphone','🍎 iPhone']].map(([k,t])=>`<button role="tab" class="inst-tab" data-act="instTab" data-v="${k}" aria-selected="${tab===k}">${t}</button>`).join('')}</div>
+ <div class="inst-cont col" style="gap:.6em">${C[tab]}</div></div>`}
+
+// ===== Escribirles a todos: abre los chats de WhatsApp uno tras otro con el mensaje listo =====
+// WhatsApp no deja enviar solo a muchas personas desde un link: por eso cada toque abre el chat siguiente y la persona solo toca "Enviar".
+// Solo clientes con celular que autorizaron mensajes (Ley 1581).
+const colaBanner=()=>{const n=colaLista('todos').length;if(!n)return'';const prox=proxFecha();return `<div class="cola-ban"><div style="flex:1 1 240px"><strong>💬 Escríbeles a todos tus compradores${prox?' antes de '+esc(prox):''}</strong><div class="note">${n} cliente${n===1?'':'s'} con WhatsApp y autorización. Con un clic se abre el chat de cada uno con el mensaje listo.</div></div><button class="btn" data-act="colaAbrir" data-v="todos">${WA_IC}Escribirles a todos</button></div>`};
+const COLA_GR={todos:['Todos los que han comprado',s=>s.n>0],vip:['Clientes VIP',s=>s.seg==='VIP'],riesgo:['Los que se están yendo',s=>s.seg==='En riesgo'||s.seg==='Perdido'],recientes:['Compraron esta semana',s=>s.days!=null&&s.days<=7]};
+let COLA=null;
+const colaLista=g=>cliStats().filter(s=>s.c.tel&&s.c.aut&&telWa(s.c.tel).length>=10&&COLA_GR[g][1](s));
+function colaAbrir(g='todos',txt){const prox=proxFecha();COLA={g,i:0,ids:null,txt:txt||(prox?`Hola {nombre}, se viene ${prox} y en {negocio} tenemos novedades{gusta} para ti. ¿Quieres que te muestre?`:PLANT.novedades[2])};colaPintar();$('#colaDlg').hidden=false;document.body.style.overflow='hidden'}
+function colaCerrar(){$('#colaDlg').hidden=true;document.body.style.overflow='';const n=COLA&&COLA.ids?COLA.i:0;COLA=null;if(n)toast('Le escribiste a '+n+' cliente'+(n===1?'':'s'));render()}
+const proxFecha=()=>{try{const f=fechas()[0];return f&&f.en<=15?f.n:''}catch(e){return''}};
+function colaPintar(){const b=$('#colaBox');if(!b||!COLA)return;
+ if(!COLA.ids){const l=colaLista(COLA.g),sin=cliStats().filter(s=>COLA_GR[COLA.g][1](s)).length-l.length;
+  b.innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin:0;font-size:1.25em">💬 Escribirles a todos</h2><button class="btn2 sm" data-act="colaX" aria-label="Cerrar">✕</button></div>
+  <div><div class="note" style="margin-bottom:.4em">¿A quién le escribes?</div><div class="row" style="gap:.4em">${Object.entries(COLA_GR).map(([k,v])=>`<button class="btn2 sm" data-act="colaGr" data-v="${k}" aria-pressed="${COLA.g===k}">${v[0]} · ${colaLista(k).length}</button>`).join('')}</div></div>
+  <label><span class="note">Mensaje (puedes cambiarlo). <b>{nombre}</b> se cambia por el nombre de cada cliente.</span><textarea class="in" id="colaTxt" rows="4" style="resize:vertical">${esc(COLA.txt)}</textarea></label>
+  <div class="cola-prev"><span class="note">Así le llega al primero:</span><div>${l.length?esc(fill(COLA.txt,l[0].c)):'—'}</div></div>
+  ${sin>0?`<div class="note">${sin} cliente${sin===1?'':'s'} de este grupo no tiene${sin===1?'':'n'} celular o no autorizó mensajes, así que no se incluye${sin===1?'':'n'}.</div>`:''}
+  <div class="note">Se abre WhatsApp con el chat de cada cliente y el mensaje ya escrito: tú solo tocas <b>Enviar</b> y vuelves aquí para el siguiente.</div>
+  <button class="btn" data-act="colaIni" ${l.length?'':'disabled'} style="align-self:flex-start">${WA_IC}Empezar · ${l.length} cliente${l.length===1?'':'s'}</button>`;return}
+ const tot=COLA.ids.length,i=COLA.i;
+ if(i>=tot){b.innerHTML=`<div style="text-align:center;padding:1em 0" class="col"><div style="font-size:3em">🎉</div><h2 style="margin:0">¡Listo! Les escribiste a ${tot}</h2><p class="mut">En Mensajes verás quiénes compraron después de tu mensaje.</p><button class="btn" data-act="colaX" style="align-self:center">Terminar</button></div>`;return}
+ const c=D.clientes.find(x=>x.id===COLA.ids[i]);
+ b.innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin:0;font-size:1.2em">💬 ${i+1} de ${tot}</h2><button class="btn2 sm" data-act="colaX">Terminar</button></div>
+ <div class="cola-bar"><i style="width:${i/tot*100}%"></i></div>
+ <div class="cola-cli"><div class="cola-av">${esc((c.n||'?').charAt(0).toUpperCase())}</div><div><strong style="font-size:1.15em">${esc(c.n)}</strong><div class="note">${esc(c.tel)}</div></div></div>
+ <div class="cola-prev"><div>${esc(fill(COLA.txt,c))}</div></div>
+ <div class="row" style="gap:.5em"><a class="btn" href="${esc(waLink(c,fill(COLA.txt,c)))}" target="_blank" rel="noopener" data-act="colaEnv">${WA_IC}Abrir chat de ${esc((c.n||'').split(' ')[0])}</a><button class="btn2" data-act="colaSalta">Saltar</button></div>
+ <div class="note">Después de enviar en WhatsApp, vuelve aquí: ya estará listo el siguiente.</div>`}
+document.addEventListener('input',e=>{if(e.target.id!=='colaTxt'||!COLA)return;COLA.txt=e.target.value;const pv=document.querySelector('#colaBox .cola-prev div'),l=colaLista(COLA.g);if(pv&&l.length)pv.textContent=fill(COLA.txt,l[0].c)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#colaDlg').hidden)colaCerrar()});
+document.addEventListener('click',e=>{if(e.target.id==='colaDlg')colaCerrar()});
+
 function vCuentas(){
  const t=new Date(),y=t.getFullYear(),m=t.getMonth(),c=monthData(y,m),pe=pendientes(y,m);
  const mb=c.total?c.bruta/c.total:0,fixed=D.cfg.gastos.reduce((a,g)=>a+(+g.v||0),0)+D.empleados.reduce((a,e)=>a+empCost(e),0),be=mb>0?fixed/mb:0,meta=+D.cfg.meta||0;
@@ -581,7 +732,7 @@ function vCuentas(){
  <div class="hb" style="grid-template-columns:minmax(0,8em) minmax(0,1fr) auto"><span>Entradas</span><span class="t" style="height:16px"><i style="width:${c.total/mxB*100}%"></i></span><b>${fmt(c.total)}</b></div>
  <div class="hb" style="grid-template-columns:minmax(0,8em) minmax(0,1fr) auto"><span>Salidas</span><span class="t" style="height:16px;display:flex"><i style="width:${c.salidas/mxB*100}%;background:#E8833A;border-radius:99px 0 0 99px"></i><i style="width:${pe.total/mxB*100}%;background:light-dark(#F4C9A6,#6B4A30);border-radius:0 99px 99px 0"></i></span><b>${fmt(c.salidas+pe.total)}</b></div>
  <div class="leg" style="margin-left:8.7em"><span style="--c:#E8833A">Pagado</span><span style="--c:#F4C9A6">Por pagar</span></div></div></div>
- <div class="card col" style="gap:.6em"><h2 style="margin:0;font-size:1.15em">Recomendaciones para tu negocio</h2><div class="note">Según tus ventas, gastos, inventario y precios de este mes.</div>${recHTML()}</div>
+ <div class="card col" style="gap:.6em"><h2 style="margin:0;font-size:1.15em">Recomendaciones para tu negocio</h2><div class="note">Según tus ventas, gastos, inventario y precios de este mes.</div>${colaBanner()}${recHTML()}</div>
  <div class="row" style="align-items:stretch;gap:1.2em"><div class="card" style="flex:2 1 460px;padding:1.4em"><h2 style="margin:0 0 .6em;font-size:1.15em">Ganancias y pérdidas de ${mes} (en curso)</h2>
  <div class="pl tot"><span>Ventas</span><span>${fmt(c.total)}</span></div><div class="pl sub"><span>Costo de la mercancía vendida</span><span>-${fmt(c.costo)}</span></div><div class="pl tot"><span>Ganancia bruta</span><span>${fmt(c.bruta)}</span></div>
  ${byCat.filter(x=>x[0]!==COMPRAS).map(x=>`<div class="pl sub"><span>${esc(x[0])}</span><span>-${fmt(x[1])}</span></div>`).join('')||'<div class="pl sub"><span>Gastos registrados</span><span>$0</span></div>'}
@@ -681,7 +832,7 @@ function vMensajes(){
  <div class="card row" style="gap:.5em"><strong style="margin-right:.4em">¿A quién le escribes?</strong>${Object.entries(groups).map(([k,v])=>`<button class="btn2 sm" data-act="plant" data-v="${k}" aria-pressed="${UI.plant===k}">${v[0]} · ${v[3].length}</button>`).join('')}</div>
  <div class="row" style="align-items:flex-start;gap:1.2em"><div class="card col" style="flex:2 1 420px;gap:.6em"><h2 style="margin:0;font-size:1.1em">${g[0]}</h2><div class="mut">${g[1]}. Mensaje base para ${esc(tipo().n.toLowerCase())}:</div><div style="background:var(--g);border-radius:12px;padding:.8em 1em">${esc(g[2].replace('{negocio}',D.cfg.negocio))}</div>
  ${g[3].length?g[3].map(s=>{const msg=fill(g[2],s.c);return `<div class="gl"><div><strong>${esc(s.c.n)}</strong><div class="note">${esc(s.c.tel)} · <span class="chip ${segClass[s.seg]}">${s.seg}</span></div></div><a class="btn sm" href="${esc(waLink(s.c,msg))}" target="_blank" rel="noopener" data-act="sent" data-id="${s.c.id}">${D.mensajes.some(m=>m.cli===s.c.id&&daysAgo(m.fecha)<1)?'Enviado hoy ✓':'Escribir'}</a></div>`}).join(''):'<p class="mut">No hay clientes en este grupo con celular y autorización.</p>'}
- <div class="note">Cada botón abre WhatsApp con el mensaje listo para esa persona.</div></div>
+ <div class="note">Cada botón abre WhatsApp con el mensaje listo para esa persona.</div>${g[3].length>1?`<button class="btn" data-act="colaAbrir" data-v="${UI.plant==='vip'?'vip':UI.plant==='riesgo'||!UI.plant?'riesgo':UI.plant==='gracias'?'recientes':'todos'}" style="align-self:flex-start">${WA_IC}Escribirles a todos (${g[3].length})</button>`:''}</div>
  <div class="card" style="flex:1 1 300px"><h2 style="margin:0 0 .4em;font-size:1.1em">Fechas para preparar mensajes</h2>${calHTML()}</div></div>`}
 
 function vCanales(){
@@ -867,13 +1018,13 @@ const seguroHTML=()=>`<div class="seguro">${CANDADO}<span>${SEGURO_TXT()}</span>
 {const _al=window.alSesion;window.alSesion=()=>{cargarPlanServidor().finally(()=>{const el=$('#pay');if(el)el.dataset.k='';if(_al)_al();else showPay()})}}
 
 // ---------- menú de tres rayitas (izquierda) ----------
-const HAMB='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+const HAMB='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="hb1" d="M4 7h16"/><path class="hb2" d="M4 12h16"/><path class="hb3" d="M4 17h16"/></svg>';
 const appAccess=()=>!!(PU.skip||(conSesion()&&PLAN&&(!PAGO.activo||PLAN_SRV)));
 const dwIc=p=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
 function drawerHTML(){const L=[['a','/','Página de inicio de Vendora',ICON.inicio]];
  if(appAccess())L.push(['b','enter','Mi negocio',ICON.cuentas],['a','#config','Configuración',ICON.config],['a','#importar','Importar y exportar',ICON.importar]);
  L.push(['a','#planes','Planes y pago',ICON.gastos]);
- L.push(conSesion()?['a','/logout','Cerrar sesión','M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9']:['a','/login','Iniciar sesión','M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3']);
+ L.push(conSesion()?['a','/logout','Cerrar sesión','M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9']:['a','/entrar','Iniciar sesión','M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3']);
  const quien=window.VSES?`<div class="note" style="padding:.2em .9em .6em">${esc(window.VSES.nombre||window.VSES.correo||'')}</div>`:'';
  return `<div class="dv-bg" data-dw="close"></div><nav class="dv" aria-label="Menú"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-bottom:.4em"><span class="pw-top" style="font-size:1.15em">${LOGO_C}Vendora</span><button class="menub claro" data-dw="close" aria-label="Cerrar menú">${dwIc('M6 6l12 12M18 6L6 18')}</button></div>${quien}
  ${L.map(x=>x[0]==='b'?`<button class="lnk" data-pay="${x[1]}" data-dw="close">${dwIc(x[3])}${x[2]}</button>`:`<a href="${x[1]}">${dwIc(x[3])}${x[2]}</a>`).join('')}</nav>`}
@@ -883,7 +1034,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-dw]');if(t
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#drawer').hidden)closeDrawer()});
 function prefillSetup(){if(D.cfg.negocio)return;const f=$('#setupForm').elements;const L=store.get('vendora.lead',null);if(L&&L.email&&!f.email.value)f.email.value=L.email;if(!PLAN)return;if(!f.negocio.value)f.negocio.value=PLAN.neg||'';if(!f.dueno.value)f.dueno.value=(PLAN.nom||'').split(' ')[0];if(!f.email.value)f.email.value=PLAN.email||''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pay]');if(!b)return;const a=b.dataset.pay;
- if(a==='ciclo')PU.ciclo=b.dataset.v;else if(a==='pick'){PU.plan=b.dataset.v;if(window.vmet)vmet('plan_escogido',{plan:PU.plan,ciclo:PU.ciclo,desde:'app'});PU.step=conSesion()?'pagar':'login'}else if(a==='login'){try{sessionStorage.setItem('vendora.volver',JSON.stringify({plan:PU.plan,ciclo:PU.ciclo}))}catch(err){}location.href='/login';return}else if(a==='back')PU.step='planes';else if(a==='backM')PU.step='pagar';else if(a==='reintentar')PU.step=PAGO.activo?'pagar':'metodo';else if(a==='bancoOk'){PU.procT='Confirmando con tu banco…';PU.procS='Esto toma unos segundos.';payDone({banco:PU.banco});return}else if(a==='bancoNo'){payFail('Rechazaste el pago en la página del banco.');return}else if(a==='copy'){navigator.clipboard?.writeText('@vendora').then(()=>toast('Llave copiada'),()=>toast('La llave es @vendora'));return}else if(a==='entrar'){try{sessionStorage.setItem('vendora.entrarApp','1')}catch(err){}location.href='/login';return}
+ if(a==='ciclo')PU.ciclo=b.dataset.v;else if(a==='pick'){PU.plan=b.dataset.v;if(window.vmet)vmet('plan_escogido',{plan:PU.plan,ciclo:PU.ciclo,desde:'app'});PU.step=conSesion()?'pagar':'login'}else if(a==='login'){try{sessionStorage.setItem('vendora.volver',JSON.stringify({plan:PU.plan,ciclo:PU.ciclo}))}catch(err){}location.href='/entrar';return}else if(a==='back')PU.step='planes';else if(a==='backM')PU.step='pagar';else if(a==='reintentar')PU.step=PAGO.activo?'pagar':'metodo';else if(a==='bancoOk'){PU.procT='Confirmando con tu banco…';PU.procS='Esto toma unos segundos.';payDone({banco:PU.banco});return}else if(a==='bancoNo'){payFail('Rechazaste el pago en la página del banco.');return}else if(a==='copy'){navigator.clipboard?.writeText('@vendora').then(()=>toast('Llave copiada'),()=>toast('La llave es @vendora'));return}else if(a==='entrar'){try{sessionStorage.setItem('vendora.entrarApp','1')}catch(err){}location.href='/entrar';return}
  else if(a==='skip'){PU.skip=true;store.set('vendora.admin',true);PU.open=false;PU.step='planes';if(location.hash==='#planes'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(err){location.hash='#inicio'}}route();return}
  else if(a==='enter'){PU.open=false;PU.step='planes';if(location.hash==='#planes'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(err){location.hash='#inicio'}}route();prefillSetup();return}
  showPay()});
@@ -1262,6 +1413,16 @@ document.addEventListener('click',e=>{
  case 'seg':UI.seg=v;render();break;
  case 'cliForm':$('#cliFormBox').hidden=false;$('#cliFormBox input')?.focus();break;
  case 'cliDel':if(UI.confirmDel!==+id){UI.confirmDel=+id;render();break}D.clientes=D.clientes.filter(c=>c.id!==+id);UI.sel=null;UI.confirmDel=null;commit('Cliente borrado');break;
+ case 'instalar':{if(!INST)break;INST.prompt();INST.userChoice.then(r=>{if(r.outcome!=='accepted')toast('Cuando quieras, aquí sigue el botón');INST=null;render()});break}
+ case 'colaAbrir':colaAbrir(v||'todos');break;
+ case 'colaX':colaCerrar();break;
+ case 'colaGr':COLA.g=v;colaPintar();break;
+ case 'colaIni':{const l=colaLista(COLA.g);if(!l.length)break;COLA.txt=($('#colaTxt')?.value||COLA.txt).trim()||PLANT.novedades[2];COLA.ids=l.map(s=>s.c.id);COLA.i=0;if(window.vmet)vmet('mensaje_masivo',{grupo:COLA.g,n:l.length});colaPintar();break}
+ case 'colaEnv':{const cid=COLA.ids[COLA.i];D.mensajes.push({id:nid(),fecha:new Date().toISOString(),cli:cid});save();COLA.i++;setTimeout(colaPintar,250);break}
+ case 'colaSalta':COLA.i++;colaPintar();break;
+ case 'instTab':{UI.instTab=v;render();break}
+ case 'instCopiar':{const l=appLink(),ok=()=>toast('Link copiado: pégalo donde quieras');if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(l).then(ok,()=>prompt('Copia este link:',l));else prompt('Copia este link:',l);break}
+ case 'instOcultar':{sessionStorage.setItem('vendora.instOculto','1');render();break}
  case 'pedido':{const ids=String(id).split(',').map(Number);D.productos.forEach(p=>{if(ids.includes(p.id))p.ped=new Date().toISOString()});save();toast(String(t.getAttribute('href')).startsWith('mailto:')?'Se abrió tu correo con el pedido':'Se abrió WhatsApp con tu pedido');setTimeout(render,300);break}
  case 'sent':D.mensajes.push({id:nid(),fecha:new Date().toISOString(),cli:+id});save();if(window.vmet)vmet('mensaje_cliente',{plantilla:UI.plant});setTimeout(render,300);break;
  case 'plant':UI.plant=v;render();break;

@@ -144,13 +144,82 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .calc-barra i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--mint),#E8C547);transition:width .5s cubic-bezier(.2,.7,.2,1)}
 @media(max-width:820px){.calc{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.vivo{animation:none}.calc-big,.calc-barra i{transition:none}html{scroll-behavior:auto}.w,.bars i,.blob,.dot,.brillo::after,.h1-brillo{animation:none}.h1-brillo{color:var(--ink);background:none}.rv{opacity:1;transform:none;transition:none}.feat .fi{transition:none}}
+.precios-fondo{position:relative;overflow:hidden;isolation:isolate}
+.precios-fondo::before{content:"";position:absolute;inset:8% -10% 0;z-index:-2;background:radial-gradient(60% 55% at 50% 55%,rgba(30,122,95,.28),transparent 70%),radial-gradient(35% 40% at 15% 80%,rgba(95,211,168,.14),transparent 70%),radial-gradient(35% 40% at 85% 30%,rgba(59,125,216,.14),transparent 70%);filter:blur(30px);pointer-events:none}
+.pf-marca{position:absolute;z-index:-1;left:50%;top:52%;transform:translate(-50%,-50%);font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:clamp(5em,19vw,15em);letter-spacing:-.04em;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(95,211,168,.16);pointer-events:none;user-select:none}
+.pf-marca.cambia{animation:pfMarca .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes pfMarca{from{opacity:0;transform:translate(-50%,-44%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%)}}
+.pf-compra{display:inline-flex;align-items:center;gap:.6em;margin-top:1.6em;padding:.7em 1.3em;border-radius:99px;background:rgba(30,122,95,.18);border:1px solid rgba(95,211,168,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:1.05em}
+.pf-compra b{color:var(--mint,#5FD3A8)}
+.pf-carro{display:inline-block;animation:pfCarro 2.4s ease-in-out infinite}
+@keyframes pfCarro{0%,100%{transform:translateX(0)}50%{transform:translateX(4px) rotate(-6deg)}}
+.pf-pasos{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.4em 1.6em;margin:1.1em 0 0;padding:0;color:var(--mut);font-size:.95em}
+.pf-pasos li{display:flex;align-items:center;gap:.45em;position:relative}
+.pf-pasos li+li::before{content:"→";position:absolute;left:-1.15em;opacity:.5}
+.pf-pasos i{font-style:normal;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;border:1px solid var(--line);font-weight:700;font-size:.85em}
+.pf-pasos li.on{color:var(--ink)}.pf-pasos li.on i{background:#1E7A5F;border-color:#1E7A5F;color:#fff}
+.plan.mira{border-color:rgba(95,211,168,.7)}
+@media(prefers-reduced-motion:reduce){.pf-carro,.pf-marca.cambia{animation:none}}
+.faq-top{display:flex;flex-direction:column;gap:.8em;margin-bottom:.4em}
+.faq-bus{display:flex;align-items:center;gap:.6em;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.2em 1em;transition:border-color .2s,box-shadow .2s}
+.faq-bus:focus-within{border-color:#2C9C78;box-shadow:0 0 0 4px rgba(30,122,95,.18)}
+.faq-bus input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;padding:.75em 0;outline:none;min-width:0}
+.faq-temas{display:flex;gap:.4em;flex-wrap:wrap}
+.faq-temas button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:.4em 1em;font:inherit;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.faq-temas button:hover{border-color:#2C9C78;transform:translateY(-1px)}
+.faq-temas button[aria-selected=true]{background:#1E7A5F;border-color:#1E7A5F;color:#fff}
+.faq-l{display:flex;flex-direction:column;gap:.7em}
+.faq-it{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s;animation:faqIn .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+@keyframes faqIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.faq-it:hover{border-color:rgba(95,211,168,.5);transform:translateX(3px)}
+.faq-it.open{border-color:#2C9C78;box-shadow:0 14px 34px -18px rgba(30,122,95,.7)}
+.faq-q{width:100%;display:flex;align-items:center;gap:.8em;background:transparent;border:0;color:var(--ink);font:inherit;font-weight:700;text-align:left;padding:1.05em 1.3em;cursor:pointer}
+.faq-ic{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:10px;background:rgba(30,122,95,.18);flex:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.faq-it:hover .faq-ic,.faq-it.open .faq-ic{transform:scale(1.12) rotate(-6deg)}
+.faq-tx{flex:1}
+.faq-mas{position:relative;width:16px;height:16px;flex:none}
+.faq-mas::before,.faq-mas::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;border-radius:2px;background:var(--accT,#5FD3A8);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.faq-mas::after{transform:rotate(90deg)}
+.faq-it.open .faq-mas::after{transform:rotate(0)}
+.faq-it.open .faq-mas::before{transform:rotate(180deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.7,.2,1)}
+.faq-a>div{overflow:hidden;padding:0 1.3em 0 4.2em;opacity:0;transition:opacity .25s,padding .35s}
+.faq-it.open .faq-a{grid-template-rows:1fr}
+.faq-it.open .faq-a>div{opacity:1;padding-bottom:1.1em}
+.faq-a p{color:var(--mut);margin:0}
+.faq-a mark,.faq-tx mark{background:rgba(95,211,168,.3);color:inherit;border-radius:3px;padding:0 .1em}
+.faq-ir{display:inline-block;margin-top:.7em;color:#5FD3A8;font-weight:700;text-decoration:none}
+.faq-ir:hover{text-decoration:underline}
+.faq-util{display:flex;align-items:center;gap:.5em;margin-top:.8em;font-size:.9em;color:var(--mut)}
+.faq-util button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:.25em .8em;font:inherit;cursor:pointer;transition:transform .2s,border-color .2s}
+.faq-util button:hover{transform:scale(1.06);border-color:#2C9C78}
+.faq-gracias{color:#5FD3A8;animation:faqIn .3s ease}
+.faq-vacio{text-align:center;color:var(--mut);padding:1em}
+.faq-vacio a{color:#5FD3A8}
+@media(max-width:520px){.faq-a>div{padding-left:1.3em}}
+@media(prefers-reduced-motion:reduce){.faq-it,.faq-a,.faq-a>div,.faq-ic,.faq-mas::before,.faq-mas::after{transition:none;animation:none}}
+/* Linterna difuminada: cada tarjeta tiene su luz de color que sigue el cursor */
+.feat{position:relative;overflow:hidden;isolation:isolate;--mx:85%;--my:-10%}
+.feat::before{content:"";position:absolute;z-index:-1;width:280px;height:280px;left:var(--mx);top:var(--my);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent),transparent 65%);filter:blur(38px);opacity:.35;transition:opacity .4s,width .4s,height .4s;pointer-events:none}
+.feat::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1px;background:radial-gradient(220px circle at var(--mx) var(--my),var(--c),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.feat:hover::before{opacity:.8;width:340px;height:340px}
+.feat:hover::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.feat::before,.feat::after{transition:none}}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#12352B">
+<link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vendora">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 </head>
 <body>
 <header id="top"><div class="wrap nav">
  <a class="brand" href="/" aria-label="Vendora, inicio"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</a>
  <nav class="menu" aria-label="Menú principal"><a href="#funciones">Funciones</a><a href="#calculadora">Calculadora</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
- <div class="right"><a class="btn2 in" href="/login">Iniciar sesión</a><a class="btn" href="#precios">Ver planes</a><button class="hamb" type="button" aria-expanded="false" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="vadm" href="/app#admin" title="Acceso de administrador" aria-label="Acceso de administrador"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg></a></div>
+ <div class="right"><a class="btn2 in" href="/entrar">Iniciar sesión</a><a class="btn" href="#precios">Ver planes</a><button class="hamb" type="button" aria-expanded="false" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="vadm" href="/app#admin" title="Acceso de administrador" aria-label="Acceso de administrador"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg></a></div>
 </div></header>
 
 <main>
@@ -159,7 +228,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
  <div class="tag rv"><span class="dot" aria-hidden="true"></span> Hecho para negocios exitosos</div>
  <h1 id="h1">Todo tu negocio en un solo lugar</h1>
  <p class="rv" style="--i:3">Registra ventas, controla inventario, gastos y empleados, y mira si estás ganando o perdiendo. Con recomendaciones según tus números.</p>
- <div class="cta rv" style="--i:4"><a class="btn brillo" href="#precios">Ver planes y precios</a><a class="btn2" href="/login">Ya tengo cuenta</a></div>
+ <div class="cta rv" style="--i:4"><a class="btn brillo" href="#precios">Ver planes y precios</a><a class="btn2" href="/entrar">Ya tengo cuenta</a></div>
  <div class="shot rv" style="--i:6" aria-hidden="true"><div class="shot-in">
   <div class="vista-top"><div><div class="vista-tag"><span class="vivo"></span>En vivo · así se ve tu negocio</div><div class="vista-tit">Así se ve por dentro</div></div><span class="vista-fecha">Diciembre</span></div>
   <div class="kp"><div>Ventas del mes<b data-n="8.4" data-f="m">$8,4 M</b><span class="up">▲ 23%</span></div><div>Ganancia<b data-n="2.1" data-f="m">$2,1 M</b><span class="up">▲ 18%</span></div><div>Clientes nuevos<b data-n="14">14</b><span class="up">▲ 6</span></div><div>Por agotarse<b data-n="3">3</b><span class="warn">Revisa hoy</span></div></div>
@@ -206,9 +275,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
  </div>
 </div></section>
 
-<section id="precios" style="padding-top:0"><div class="wrap center">
+<section id="precios" class="precios-fondo" style="padding-top:0"><div class="pf-marca" id="pfMarca" aria-hidden="true">Negocio</div><div class="wrap center" style="position:relative">
  <div class="eyebrow rv">Precios</div><h2 class="h2 rv">Escoge el plan para tu negocio</h2>
  <p class="note rv" style="margin-top:1em">Precios en pesos colombianos, IVA incluido. Pagas al mes o el año completo con 2 meses gratis.</p>
+ <div class="pf-compra rv" aria-live="polite"><span class="pf-carro" aria-hidden="true">🛒</span><span>Vas a comprar: <b id="pfPlan">Plan Negocio</b> · <b id="pfPrecio">$129.900</b> / mes</span></div>
+ <ol class="pf-pasos rv"><li class="on"><i>1</i>Escoge tu plan</li><li><i>2</i>Inicia sesión</li><li><i>3</i>Paga seguro</li><li><i>✓</i>Usa Vendora</li></ol>
  <div class="plans" id="plans"></div>
 </div></section>
 
@@ -220,7 +291,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <footer><div class="wrap">
  <a class="brand" href="/" style="font-size:1.05em"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</a>
- <div style="display:flex;gap:1.5em;flex-wrap:wrap"><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a><a href="/login">Iniciar sesión</a></div>
+ <div style="display:flex;gap:1.5em;flex-wrap:wrap"><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a><a href="/entrar">Iniciar sesión</a></div>
  <div>Hecho en Colombia</div>
 </div></footer>
 
@@ -262,15 +333,33 @@ const fmt=n=>'$'+n.toLocaleString('es-CO');
   const paso=t=>{const k=Math.min(1,(t-t0)/500),e=1-Math.pow(1-k,3);pinta(de+(plata-de)*e);if(k<1)raf=requestAnimationFrame(paso)};raf=requestAnimationFrame(paso)};
  ['c-cli','c-tic','c-vue','c-hor'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();}
 
-const FAQ=[['¿Cómo pago?','Escoges tu plan, inicias sesión con Google y pagas con tarjeta de crédito o débito, PSE, Nequi o Bre-B. Puedes pagar mes a mes o el año completo con 2 meses gratis.'],
- ['¿Cuándo puedo entrar a la app?','Apenas se apruebe tu pago entras a Vendora y configuras tu negocio.'],
- ['¿Funciona en el celular?','Sí. Funciona en el navegador del celular, la tablet o el computador. No tienes que instalar nada.'],
- ['¿Puedo subir lo que ya tengo en Excel?','Sí. Vendora reconoce tus productos, clientes, ventas, gastos y empleados. También puedes sacar tus datos en Excel o PDF cuando quieras.']];
+// [pregunta, respuesta, tema, ícono, [texto del botón, link]]
+const FAQ=[['¿Cómo pago?','Escoges tu plan, inicias sesión con Google y pagas con tarjeta de crédito o débito, PSE, Nequi o Bre-B. Puedes pagar mes a mes o el año completo con 2 meses gratis.','pagos','💳',['Ver planes','#precios']],
+ ['¿Cuándo puedo entrar a la app?','Apenas se apruebe tu pago entras a Vendora y configuras tu negocio.','pagos','⏱️',['Escoger mi plan','#precios']],
+ ['¿Funciona en el celular?','Sí. Funciona en el navegador del celular, la tablet o el computador. Y si quieres, la instalas como app con su propio ícono, en Android, iPhone o PC.','app','📱'],
+ ['¿Puedo subir lo que ya tengo en Excel?','Sí. Vendora reconoce tus productos, clientes, ventas, gastos y empleados. También puedes sacar tus datos en Excel o PDF cuando quieras.','datos','📊',['Ver qué hace Vendora','#funciones']]];
+const FAQ_T=[['todas','Todas'],['pagos','Pagos'],['app','La app'],['datos','Mis datos']];
 const COL=['#2FB383','#3B82F6','#A855F7','#F59E0B','#EC4899','#1D9F5F'];
 $('#feats').innerHTML=FEATS.map((f,i)=>`<div class="feat rv" style="--i:${i%3};--c:${COL[i]}"><span class="fi">${fi(f[0])}</span><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+{const fs=$('#feats');fs.addEventListener('pointermove',e=>{const c=e.target.closest('.feat');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});fs.addEventListener('pointerout',e=>{const c=e.target.closest('.feat');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--mx');c.style.removeProperty('--my')}})}
 $('#apps').innerHTML=IC.map((v,i)=>`<div class="rv" style="--i:${i}"><span class="ic" style="background:${v[0]}" aria-hidden="true"><svg viewBox="0 0 24 24" width="35" height="35">${v[1]}</svg></span>${v[2]}<small>${v[3]}</small></div>`).join('');
-$('#plans').innerHTML=PLANES.map((p,i)=>`<div class="plan rv${p[4]?' rec':''}" style="--i:${i}">${p[4]?'<span class="tagp">El más escogido</span>':''}<h3 style="font-size:1.35em">${p[0]}</h3><div class="note" style="font-size:1em">${p[2]}</div><div><span class="price">${fmt(p[1])}</span> <span class="note" style="font-size:1em">/ mes</span></div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="${p[4]?'btn':'btn2'}" href="/app#planes" data-plan="${p[0].toLowerCase()}">Escoger ${p[0]}</a></div>`).join('');
-$('#faq').innerHTML=FAQ.map((q,i)=>`<details class="rv" style="--i:${i%3}"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+$('#plans').innerHTML=PLANES.map((p,i)=>`<div class="plan rv${p[4]?' rec':''}" style="--i:${i}" data-i="${i}">${p[4]?'<span class="tagp">El más escogido</span>':''}<h3 style="font-size:1.35em">${p[0]}</h3><div class="note" style="font-size:1em">${p[2]}</div><div><span class="price">${fmt(p[1])}</span> <span class="note" style="font-size:1em">/ mes</span></div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="${p[4]?'btn':'btn2'}" href="/app#planes" data-plan="${p[0].toLowerCase()}">Escoger ${p[0]}</a></div>`).join('');
+{const pl=$('#plans'),pf=(i)=>{const p=PLANES[i];$('#pfPlan').textContent='Plan '+p[0];$('#pfPrecio').textContent=fmt(p[1]);const m=$('#pfMarca');if(m.textContent!==p[0]){m.classList.remove('cambia');void m.offsetWidth;m.textContent=p[0];m.classList.add('cambia')}pl.querySelectorAll('.plan').forEach(x=>x.classList.toggle('mira',+x.dataset.i===i))};
+ const elige=e=>{const c=e.target.closest('.plan');if(c)pf(+c.dataset.i)};pl.addEventListener('mouseover',elige);pl.addEventListener('focusin',elige);pl.addEventListener('touchstart',elige,{passive:true});pf(PLANES.findIndex(p=>p[4]))}
+{const box=$('#faq');let tema='todas',q='';
+ const sinTilde=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const marca=(t,w)=>{if(!w)return esc(t);const n=sinTilde(t),k=n.indexOf(w);return k<0?esc(t):esc(t.slice(0,k))+'<mark>'+esc(t.slice(k,k+w.length))+'</mark>'+esc(t.slice(k+w.length))};
+ box.innerHTML=`<div class="faq-top rv"><label class="faq-bus"><span aria-hidden="true">🔎</span><input id="faqQ" type="search" placeholder="Busca tu pregunta: pago, celular, Excel…" autocomplete="off" aria-label="Buscar pregunta"></label><div class="faq-temas" role="tablist">${FAQ_T.map(t=>`<button type="button" role="tab" data-t="${t[0]}" aria-selected="${t[0]==='todas'}">${t[1]}</button>`).join('')}</div></div><div id="faqL" class="faq-l"></div><div class="faq-vacio" id="faqV" hidden>No encontramos esa pregunta. <a href="/entrar">Escríbenos desde tu cuenta</a> y te ayudamos.</div>`;
+ const pinta=()=>{const w=sinTilde(q.trim());let n=0;
+  $('#faqL').innerHTML=FAQ.map((f,i)=>{if(tema!=='todas'&&f[2]!==tema)return'';if(w&&!sinTilde(f[0]+' '+f[1]).includes(w))return'';n++;
+   return `<div class="faq-it" data-i="${i}" style="--d:${n*60}ms"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA${i}"><span class="faq-ic" aria-hidden="true">${f[3]}</span><span class="faq-tx">${marca(f[0],w)}</span><span class="faq-mas" aria-hidden="true"></span></button><div class="faq-a" id="faqA${i}" role="region"><div><p>${marca(f[1],w)}</p>${f[4]?`<a class="faq-ir" href="${f[4][1]}">${esc(f[4][0])} →</a>`:''}<div class="faq-util"><span>¿Te sirvió?</span><button type="button" data-u="si">👍 Sí</button><button type="button" data-u="no">👎 No</button></div></div></div></div>`}).join('');
+  $('#faqV').hidden=n>0;if(w&&n===1)abre($('#faqL .faq-it'))};
+ const abre=(it,toggle)=>{const ya=it.classList.contains('open');box.querySelectorAll('.faq-it.open').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-q').setAttribute('aria-expanded','false')});if(!(toggle&&ya)){it.classList.add('open');it.querySelector('.faq-q').setAttribute('aria-expanded','true')}};
+ box.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){tema=t.dataset.t;box.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b===t));pinta();return}
+  const b=e.target.closest('.faq-q');if(b){abre(b.closest('.faq-it'),true);return}
+  const u=e.target.closest('[data-u]');if(u){u.closest('.faq-util').innerHTML=u.dataset.u==='si'?'<span class="faq-gracias">¡Qué bien! Gracias por contarnos 💚</span>':'<span class="faq-gracias">Gracias. Escríbenos desde tu cuenta y te ayudamos con eso.</span>'}});
+ box.addEventListener('input',e=>{if(e.target.id==='faqQ'){q=e.target.value;pinta()}});
+ pinta()}
 $('#bars').innerHTML=[34,48,40,62,55,70,58,76,68,84,79,92].map((h,i)=>`<i class="${i===11?'t':''}" style="height:${h}%;--i:${i}"></i>`).join('');
 const h1=$('#h1'),h1txt=h1.textContent;h1.innerHTML=h1txt.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ');
 // cuando terminan de entrar las palabras, el título queda con el mismo brillo del botón
