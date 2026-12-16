@@ -151,6 +151,7 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 .pasos li.on{color:var(--ink)}.pasos li.on span{background:var(--acc);color:#fff}.pasos li.hecho span{background:var(--g);color:var(--gI)}
 .tcard{border-radius:16px;padding:1.1em 1.3em;color:#fff;background:linear-gradient(135deg,#12352B,#1E7A5F 60%,#2FB383);aspect-ratio:1.586;max-width:340px;width:100%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 30px rgba(18,53,43,.3);font-family:'Space Grotesk',Inter,sans-serif}
 .tcard small{display:block;font-size:.62em;opacity:.75;letter-spacing:.06em;text-transform:uppercase}
+.tcard{transition:color .3s}.mc{display:inline-flex}.mc i{width:26px;height:26px;border-radius:50%;background:#EB001B;display:block}.mc i+i{background:#F79E1B;margin-left:-11px;mix-blend-mode:screen}
 .tchip{width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,#E8D38A,#B89B4A)}
 .tnum{font-size:1.35em;letter-spacing:.08em;white-space:nowrap}
 .pw-ayuda{background:var(--b);color:var(--bI);border-radius:12px;padding:.8em 1em;font-size:.9em}
@@ -673,7 +674,7 @@ function payHTML(){
   const head=(t,s)=>`<div class="row" style="gap:.7em;flex-wrap:nowrap">${appIcon(m,52)}<div><h2 style="margin:0;font-size:1.3em">${reveal(t)}</h2><div class="note">${s}</div></div></div>`;
   const ayuda=t=>`<div class="pw-ayuda"><strong>Modo de prueba.</strong> ${t}</div>`;
   if(m==='tarjeta')body=head('Pago con tarjeta','Crédito o débito: Visa, Mastercard, American Express o Diners')+`
-   <div class="tcard" id="tcard" aria-hidden="true"><div class="row" style="justify-content:space-between"><span class="tchip"></span><b id="tcBrand">Tarjeta</b></div><div class="tnum" id="tcNum">•••• •••• •••• ••••</div><div class="row" style="justify-content:space-between;gap:1em"><span><small>Nombre</small><span id="tcName">TU NOMBRE</span></span><span><small>Vence</small><span id="tcExp">MM/AA</span></span></div></div>
+   <div class="tcard" id="tcard" aria-hidden="true"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="row" style="gap:.6em;flex-wrap:nowrap"><span class="tchip"></span><b id="tcBank" style="font-size:.95em"></b></span><b id="tcBrand"></b></div><div class="tnum" id="tcNum">•••• •••• •••• ••••</div><div class="row" style="justify-content:space-between;gap:1em"><span><small>Nombre</small><span id="tcName">TU NOMBRE</span></span><span><small>Vence</small><span id="tcExp">MM/AA</span></span></div></div>
    <div class="fgrid"><label style="grid-column:1/-1"><span class="note">Número de la tarjeta *</span><input class="in" id="cardNum" name="num" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="0000 0000 0000 0000" required></label>
    <label style="grid-column:1/-1"><span class="note">Nombre como aparece en la tarjeta *</span><input class="in" id="cardName" name="nombre" autocomplete="off" required placeholder="Como está impreso"></label>
    <label><span class="note">Vence (MM/AA) *</span><input class="in" id="cardExp" name="exp" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/AA" required></label>
@@ -732,6 +733,22 @@ const SEGURO_TXT=()=>PAGO.activo?'Pago protegido. Lo procesa Wompi, la pasarela 
 const PASOS=n=>`<ol class="pasos" aria-label="Pasos del pago">${['Plan','Tus datos','Pago','Listo'].map((t,i)=>`<li class="${i+1<n?'hecho':i+1===n?'on':''}"${i+1===n?' aria-current="step"':''}><span>${i+1<n?'✓':i+1}</span>${t}</li>`).join('')}</ol>`;
 const luhn=n=>{let s=0,d=false;for(let i=n.length-1;i>=0;i--){let x=+n[i];if(d){x*=2;if(x>9)x-=9}s+=x;d=!d}return n.length>=13&&s%10===0};
 const marca=n=>/^4/.test(n)?'Visa':/^(5[1-5]|2[2-7])/.test(n)?'Mastercard':/^3[47]/.test(n)?'American Express':/^3(0[0-5]|[68])/.test(n)?'Diners Club':'Tarjeta';
+// Colores de la tarjeta: primero el banco (si se reconoce por los primeros 6 números), si no, la franquicia.
+// Prefijos aproximados tomados de listas públicas no oficiales: para agregar un banco, suma su prefijo aquí.
+const TEMAS={
+ bancolombia:['Bancolombia','linear-gradient(135deg,#FDDA24,#F2B705)','#1A1A1A'],
+ davivienda:['Davivienda','linear-gradient(135deg,#ED1C27,#9E0F17)','#fff'],
+ bogota:['Banco de Bogotá','linear-gradient(135deg,#0A3A8C,#00205B)','#fff'],
+ bbva:['BBVA','linear-gradient(135deg,#1464A5,#072146)','#fff'],
+ Visa:['','linear-gradient(135deg,#2D3BAE,#1A1F71)','#fff'],
+ Mastercard:['','linear-gradient(135deg,#3A3A3A,#111)','#fff'],
+ 'American Express':['','linear-gradient(135deg,#5AA9E6,#2E77BB)','#fff'],
+ 'Diners Club':['','linear-gradient(135deg,#8A9BAE,#3E4C5C)','#fff'],
+ Tarjeta:['','linear-gradient(135deg,#12352B,#1E7A5F 60%,#2FB383)','#fff']};
+const BIN_BANCO={'451308':'bancolombia','377847':'bancolombia','530371':'bancolombia','530373':'bancolombia','455986':'davivienda','491647':'davivienda','547130':'davivienda','552336':'davivienda','433460':'bogota','459419':'bbva'};
+function pintarTarjeta(d){const c=$('#tcard');if(!c)return;const fr=marca(d),bk=BIN_BANCO[d.slice(0,6)],t=TEMAS[bk]||TEMAS[fr]||TEMAS.Tarjeta;
+ c.style.background=t[1];c.style.color=t[2];const b=$('#tcBank');if(b)b.textContent=t[0];
+ const m=$('#tcBrand');if(m)m.innerHTML=fr==='Mastercard'?'<span class="mc" aria-label="Mastercard"><i></i><i></i></span>':fr==='Visa'?'<span style="font-style:italic;font-weight:800;font-size:1.25em;letter-spacing:.02em">VISA</span>':esc(fr==='Tarjeta'?'':fr)}
 function metErr(t){const e=$('#metErr');if(e){e.textContent=t;e.hidden=!t}}
 function payFail(msg){PU.step='fallo';PU.fallo=msg;PU.open=true;showPay()}
 function cargarPlanServidor(){return fetch('/api/plan',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.activo){PLAN_SRV=d.plan;PLAN={...d.plan,modo:'real'};store.set(PK,PLAN)}else PLAN_SRV=null}).catch(()=>{PLAN_SRV=null})}
@@ -753,7 +770,7 @@ async function confirmarWompi(id,intento=0){PU.step='proc';PU.open=true;PU.procT
 {const q=new URLSearchParams(location.search),id=q.get('id');let w=false;try{w=sessionStorage.getItem('vendora.wompi')==='1'}catch(e){}
  if(id&&w){q.delete('id');q.delete('env');const r=q.toString();try{history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash)}catch(e){}setTimeout(()=>confirmarWompi(id),0)}}
 document.addEventListener('input',e=>{const t=e.target,id=t.id;
- if(id==='cardNum'){const d=t.value.replace(/\D/g,'').slice(0,19);t.value=d.replace(/(.{4})/g,'$1 ').trim();const n=$('#tcNum');if(n)n.textContent=(d+'•'.repeat(Math.max(0,16-d.length))).replace(/(.{4})/g,'$1 ').trim();const b=$('#tcBrand');if(b)b.textContent=marca(d);metErr('')}
+ if(id==='cardNum'){const d=t.value.replace(/\D/g,'').slice(0,19);t.value=d.replace(/(.{4})/g,'$1 ').trim();const n=$('#tcNum');if(n)n.textContent=(d+'•'.repeat(Math.max(0,16-d.length))).replace(/(.{4})/g,'$1 ').trim();pintarTarjeta(d);metErr('')}
  else if(id==='cardExp'){let d=t.value.replace(/\D/g,'').slice(0,4);if(d.length>2)d=d.slice(0,2)+'/'+d.slice(2);t.value=d;const x=$('#tcExp');if(x)x.textContent=d||'MM/AA';metErr('')}
  else if(id==='cardName'){const x=$('#tcName');if(x)x.textContent=t.value.toUpperCase()||'TU NOMBRE'}
  else if(id==='cardCvv'||id==='docNum'||id==='nequiCel'){t.value=t.value.replace(/\D/g,'');metErr('')}});
