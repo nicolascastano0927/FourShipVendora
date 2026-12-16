@@ -269,7 +269,7 @@ const FAQ=[['¿Cómo pago?','Escoges tu plan, inicias sesión con Google y pagas
 const COL=['#2FB383','#3B82F6','#A855F7','#F59E0B','#EC4899','#1D9F5F'];
 $('#feats').innerHTML=FEATS.map((f,i)=>`<div class="feat rv" style="--i:${i%3};--c:${COL[i]}"><span class="fi">${fi(f[0])}</span><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
 $('#apps').innerHTML=IC.map((v,i)=>`<div class="rv" style="--i:${i}"><span class="ic" style="background:${v[0]}" aria-hidden="true"><svg viewBox="0 0 24 24" width="35" height="35">${v[1]}</svg></span>${v[2]}<small>${v[3]}</small></div>`).join('');
-$('#plans').innerHTML=PLANES.map((p,i)=>`<div class="plan rv${p[4]?' rec':''}" style="--i:${i}">${p[4]?'<span class="tagp">El más escogido</span>':''}<h3 style="font-size:1.35em">${p[0]}</h3><div class="note" style="font-size:1em">${p[2]}</div><div><span class="price">${fmt(p[1])}</span> <span class="note" style="font-size:1em">/ mes</span></div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="${p[4]?'btn':'btn2'}" href="/app#planes">Escoger ${p[0]}</a></div>`).join('');
+$('#plans').innerHTML=PLANES.map((p,i)=>`<div class="plan rv${p[4]?' rec':''}" style="--i:${i}">${p[4]?'<span class="tagp">El más escogido</span>':''}<h3 style="font-size:1.35em">${p[0]}</h3><div class="note" style="font-size:1em">${p[2]}</div><div><span class="price">${fmt(p[1])}</span> <span class="note" style="font-size:1em">/ mes</span></div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="${p[4]?'btn':'btn2'}" href="/app#planes" data-plan="${p[0].toLowerCase()}">Escoger ${p[0]}</a></div>`).join('');
 $('#faq').innerHTML=FAQ.map((q,i)=>`<details class="rv" style="--i:${i%3}"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 $('#bars').innerHTML=[34,48,40,62,55,70,58,76,68,84,79,92].map((h,i)=>`<i class="${i===11?'t':''}" style="height:${h}%;--i:${i}"></i>`).join('');
 const h1=$('#h1'),h1txt=h1.textContent;h1.innerHTML=h1txt.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ');
@@ -286,6 +286,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const nums=document.
  nums.forEach(b=>b.textContent=fmtN(0,b.dataset.f));
  setTimeout(()=>{const t0=performance.now(),dur=1400,paso=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);nums.forEach(b=>b.textContent=fmtN(+b.dataset.n*e,b.dataset.f));if(k<1)requestAnimationFrame(paso)};requestAnimationFrame(paso)},900)}
 }
+</script>
+<script>
+// Métrica: cuántos tocan "Escoger plan" desde la bienvenida (paso 1 del embudo de compra).
+document.addEventListener('click',e=>{const a=e.target.closest('[data-plan]');if(a&&window.vmet)vmet('plan_escogido',{plan:a.dataset.plan,desde:'bienvenida'})});
 </script>
 </body>
 </html>

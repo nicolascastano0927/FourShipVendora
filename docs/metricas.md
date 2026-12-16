@@ -13,6 +13,7 @@ PostHog es el "contador de nuestro local": nos dice cuánta gente entra a Vendor
 | Negocios que registran ventas cada semana | ¿Cuántos negocios venden con Vendora cada semana? (meta de la ficha: más del 70 %) |
 | Pantallas más usadas | ¿Qué pantallas usan más? (inicio, clientes, inventario, cuentas…) |
 | Ajustes de inventario y mensajes a clientes | ¿Cuántas veces ajustan el inventario o le escriben a un cliente? |
+| Embudo de compra | ¿Cuántos escogen un plan, cuántos tocan Pagar y cuántos terminan pagando? |
 
 Los datos pueden tardar un par de minutos en aparecer.
 
@@ -26,6 +27,9 @@ Además de visitas y clics (automáticos), la app manda estos eventos:
 | `pantalla_abierta` | Al abrir una pantalla de la app | nombre de la pantalla |
 | `inventario_ajustado` | Al sumar o restar unidades, o editar un producto | cambio (+1, −2…), motivo |
 | `mensaje_cliente` | Al escribirle a un cliente por WhatsApp | tipo de mensaje (plantilla) |
+| `plan_escogido` | Al tocar "Escoger plan" (en la bienvenida o en la app) | plan, ciclo, desde dónde |
+| `pago_iniciado` | Al tocar "Pagar" con sus datos llenos | plan, ciclo, método de pago |
+| `pago_exitoso` | Cuando el pago queda confirmado | plan, ciclo, valor, tipo de pago |
 
 ## Privacidad
 
