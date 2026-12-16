@@ -15,7 +15,7 @@
 --side:light-dark(#12352B,#0A0D0F);--mint:#7FD3B0;--tile:light-dark(#E8ECF0,#1B2024);--g:light-dark(#E3F1EB,#142822);--gI:light-dark(#0B5944,#86CBB0);
 --lgA:light-dark(#0E6B52,#6BB89C);--lgB:light-dark(#12352B,#E9EDEB)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.08;margin:0}
 a{color:inherit}
@@ -39,6 +39,13 @@ header.sc{border-bottom-color:var(--line)}
  header.abierto .menu{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--bg);padding:.8em 1em 1.2em;border-bottom:1px solid var(--line)}}
 @media(max-width:520px){.right .in{display:none}.nav{gap:.6em}}
 .hero{text-align:center;padding:clamp(3.5em,9vw,6em) 0 2.5em}
+/* manchas de color borrosas que flotan detrás de la portada */
+.hero{position:relative;isolation:isolate}
+.blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.45;pointer-events:none;animation:flota 14s ease-in-out infinite alternate}
+.blob.b1{width:380px;height:380px;background:var(--mint);top:-40px;left:-80px}
+.blob.b2{width:320px;height:320px;background:var(--acc);top:120px;right:-90px;opacity:.28;animation-duration:18s;animation-delay:-6s}
+.blob.b3{width:260px;height:260px;background:#E8C547;bottom:80px;left:30%;opacity:.16;animation-duration:22s;animation-delay:-3s}
+@keyframes flota{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,30px) scale(1.12)}}
 .hero h1{font-size:clamp(2.5em,6.6vw,4.8em);letter-spacing:-.025em;max-width:15ch;margin:0 auto}
 .hero p{font-size:clamp(1.05em,2vw,1.25em);color:var(--mut);max-width:38em;margin:1.2em auto 0}
 .cta{display:flex;gap:.7em;justify-content:center;flex-wrap:wrap;margin-top:2em}
@@ -97,7 +104,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .feat:hover .fi{background:var(--c);color:#fff;transform:rotate(-8deg) scale(1.1)}
 .plan{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .plan.on:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.w,.bars i,.dot,.brillo::after{animation:none}.rv{opacity:1;transform:none;transition:none}.feat .fi{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.w,.bars i,.blob,.dot,.brillo::after{animation:none}.rv{opacity:1;transform:none;transition:none}.feat .fi{transition:none}}
 </style>
 </head>
 <body>
@@ -109,6 +116,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <main>
 <div class="wrap hero">
+ <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span><span class="blob b3" aria-hidden="true"></span>
  <div class="tag rv"><span class="dot" aria-hidden="true"></span> Hecho para negocios exitosos</div>
  <h1 id="h1">Todo tu negocio en un solo lugar</h1>
  <p class="rv" style="--i:3">Registra ventas, controla inventario, gastos y empleados, y mira si estás ganando o perdiendo. Con recomendaciones según tus números.</p>
