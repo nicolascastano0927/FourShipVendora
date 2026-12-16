@@ -138,7 +138,7 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 <body>
 <header class="top">
 <div class="brand"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</div>
-<a class="easyb" href="#planes" style="text-decoration:none;display:inline-flex;align-items:center">Planes y pago</a><button class="easyb" id="easy" aria-pressed="false">Letra grande: no</button><span id="quien" hidden style="color:#DCEBE4;font-size:.9em;font-weight:600"></span><a class="easyb" id="salir" href="/logout" hidden style="text-decoration:none;display:inline-flex;align-items:center">Cerrar sesión</a>
+<a class="easyb" href="#planes" style="text-decoration:none;display:inline-flex;align-items:center">Planes y pago</a><button class="easyb" id="easy" aria-pressed="false">Letra grande: no</button><a class="easyb" id="entrar" href="/login" hidden style="text-decoration:none;display:inline-flex;align-items:center">Iniciar sesión</a><span id="quien" hidden style="color:#DCEBE4;font-size:.9em;font-weight:600"></span><a class="easyb" id="salir" href="/logout" hidden style="text-decoration:none;display:inline-flex;align-items:center">Cerrar sesión</a>
 </header>
 
 <div class="app">
@@ -606,6 +606,10 @@ const planP=(pl,c)=>c==='anual'?pl.p*10:pl.p;
 const LOGO_C='<svg class="logo oncard" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>';
 {const q=new URLSearchParams(location.search);if(q.get('pago')==='ok'){const pl=PLANES.find(p=>p.id===q.get('plan'))||PLANES[1],c=q.get('ciclo')==='anual'?'anual':'mes';let pend={};try{pend=JSON.parse(sessionStorage.getItem('vendora.pend')||'{}')}catch(e){}
  PLAN={plan:pl.id,ciclo:c,valor:planP(pl,c),nom:pend.nom||'',email:pend.email||'',neg:pend.neg||'',met:pend.met||'',fecha:new Date().toISOString(),ref:q.get('id')||'',modo:'link'};store.set(PK,PLAN);PU.step='ok';PU.open=true;try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}}
+{let v=null;try{v=JSON.parse(sessionStorage.getItem('vendora.volver')||'null');sessionStorage.removeItem('vendora.volver')}catch(e){}
+ if(v&&PLANES.some(p=>p.id===v.plan)){PU.plan=v.plan;PU.ciclo=v.ciclo==='anual'?'anual':'mes';PU.step='pagar';PU.open=true}}
+// Sesión (WorkOS): window.VSES es la persona que inició sesión, o null si no ha entrado.
+const conSesion=()=>!!window.VSES;
 const nextCobro=P=>{const d=new Date(P.fecha);P.trial?d.setDate(d.getDate()+7):P.ciclo==='anual'?d.setFullYear(d.getFullYear()+1):d.setMonth(d.getMonth()+1);return d.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})};
 const reveal=t=>String(t).split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ');
 const METODOS=[['tarjeta','Tarjeta','Crédito o débito'],['pse','PSE','Débito desde tu banco'],['nequi','Nequi','Aceptas en tu celular'],['breb','Bre-B','Transferencia con llave']];
@@ -642,6 +646,10 @@ function payHTML(){
    <ol class="mut" style="margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:.3em"><li>Abre la app de tu banco o billetera y busca Bre-B.</li><li>Pega la llave, pon el valor exacto y el código en el mensaje.</li><li>Cuando lo envíes, vuelve aquí y toca el botón.</li></ol>
    <div><button class="btn" type="submit" style="font-size:1.05em">Ya hice la transferencia</button></div>`;
   return `<div class="pw">${top}<div><button class="btn2 sm" data-pay="backM">← Cambiar método de pago</button></div><div class="row" style="align-items:flex-start;gap:1.2em"><form id="metForm" class="card col" style="flex:2 1 380px;gap:1em">${body}${prueba}</form>${resumen}</div></div>`}
+ if(PU.step==='login')return `<div class="pw">${top}<div><button class="btn2 sm" data-pay="back">← Cambiar de plan</button></div>
+ <div class="row" style="align-items:flex-start;gap:1.2em"><div class="card col" style="flex:2 1 380px;gap:1em"><h2 style="margin:0;font-size:1.3em">${reveal('Para pagar necesitas iniciar sesión')}</h2>
+ <p class="mut" style="margin:0">Así tu plan queda guardado en tu cuenta. Entras con Google en un clic y vuelves aquí con el plan ${pl.n} ya escogido.</p>
+ <div><button class="btn" type="button" data-pay="login" style="font-size:1.05em">Iniciar sesión con Google</button></div></div>${resumen}</div></div>`;
  if(PU.step==='pagar')return `<div class="pw">${top}<div><button class="btn2 sm" data-pay="back">← Cambiar de plan</button></div>
  <div class="row" style="align-items:flex-start;gap:1.2em">
  <form id="payForm" class="card col" style="flex:2 1 380px;gap:1em"><h2 style="margin:0;font-size:1.3em">${reveal('Tus datos')}</h2><div class="fgrid">
@@ -663,11 +671,12 @@ function payDone(extra){PU.step='proc';PU.open=true;showPay();setTimeout(()=>{co
 
 function prefillSetup(){if(D.cfg.negocio||!PLAN)return;const f=$('#setupForm').elements;if(!f.negocio.value)f.negocio.value=PLAN.neg||'';if(!f.dueno.value)f.dueno.value=(PLAN.nom||'').split(' ')[0];if(!f.email.value)f.email.value=PLAN.email||''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pay]');if(!b)return;const a=b.dataset.pay;
- if(a==='ciclo')PU.ciclo=b.dataset.v;else if(a==='pick'){PU.plan=b.dataset.v;PU.step='pagar'}else if(a==='back')PU.step='planes';else if(a==='backM')PU.step='pagar';else if(a==='copy'){navigator.clipboard?.writeText('@vendora').then(()=>toast('Llave copiada'),()=>toast('La llave es @vendora'));return}else if(a==='skip'){PU.skip=true;store.set('vendora.skip',true);PU.open=false;PU.step='planes';if(location.hash==='#planes'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(err){location.hash='#inicio'}}route();return}
+ if(a==='ciclo')PU.ciclo=b.dataset.v;else if(a==='pick'){PU.plan=b.dataset.v;PU.step=conSesion()?'pagar':'login'}else if(a==='login'){try{sessionStorage.setItem('vendora.volver',JSON.stringify({plan:PU.plan,ciclo:PU.ciclo}))}catch(err){}location.href='/login';return}else if(a==='back')PU.step='planes';else if(a==='backM')PU.step='pagar';else if(a==='copy'){navigator.clipboard?.writeText('@vendora').then(()=>toast('Llave copiada'),()=>toast('La llave es @vendora'));return}else if(a==='skip'){PU.skip=true;store.set('vendora.skip',true);PU.open=false;PU.step='planes';if(location.hash==='#planes'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(err){location.hash='#inicio'}}route();return}
  else if(a==='enter'){PU.open=false;PU.step='planes';if(location.hash==='#planes'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(err){location.hash='#inicio'}}route();prefillSetup();return}
  showPay()});
 document.addEventListener('input',e=>{if(e.target.form&&e.target.form.id==='payForm'&&e.target.name in PU)PU[e.target.name]=e.target.value});
 document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='payForm'&&f.id!=='metForm')return;e.preventDefault();const fd=new FormData(f);
+ if(f.id==='payForm'&&!conSesion()){PU.step='login';PU.open=true;showPay();return}
  if(f.id==='payForm'){PU.nom=String(fd.get('nom')).trim();PU.email=String(fd.get('email')).trim();PU.neg=String(fd.get('neg')||'').trim();PU.met=String(fd.get('met')||'tarjeta');
   const pl=PLANES.find(p=>p.id===PU.plan)||PLANES[1],c=PU.ciclo,link=PAGO_LINKS[pl.id]?.[c];
   if(link){try{sessionStorage.setItem('vendora.pend',JSON.stringify({plan:pl.id,ciclo:c,valor:planP(pl,c),nom:PU.nom,email:PU.email,neg:PU.neg,met:PU.met}))}catch(err){}location.href=link;return}
@@ -1147,11 +1156,15 @@ setEasy();route();prefillSetup();addEventListener('hashchange',route);cargarAgen
 </script>
 <script>
 // Cuentas (WorkOS): muestra quién inició sesión y el botón para cerrar sesión.
+// Si no ha iniciado sesión, se ve el botón "Iniciar sesión".
+window.VSES=null;
+const verEntrar=()=>{document.getElementById('entrar').hidden=false};
 fetch('/api/yo',{redirect:'manual',cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
- if(!d||!d.usuario)return;
+ if(!d||!d.usuario){verEntrar();return}
+ window.VSES=d.usuario;
  const q=document.getElementById('quien');q.textContent='Hola, '+(d.usuario.nombre||d.usuario.correo);q.hidden=false;
  document.getElementById('salir').hidden=false;
-}).catch(()=>{});
+}).catch(verEntrar);
 </script>
 </body>
 </html>
