@@ -101,6 +101,12 @@ textarea.in{min-height:7em;resize:vertical}
 .cart{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5em;padding:.5em 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.side{flex-basis:100%;flex-direction:row;overflow-x:auto;padding:.5em .6em}.side>.mut,.side .plan{display:none}#navlist{flex-direction:row!important}.nav{width:auto;white-space:nowrap;flex:none;min-height:44px}.main{flex-basis:100%}}
 @media(max-width:600px){.top{padding:.5em .8em}}
+.kpi{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s}
+.kpi::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#1E7A5F,#5FD3A8);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.kpi::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.kpi .v{display:inline-block;transition:transform .25s cubic-bezier(.2,.7,.2,1),color .25s;transform-origin:left}
+@media(hover:hover){.kpi:hover{transform:translateY(-4px);border-color:#2C9C78;box-shadow:0 10px 26px -12px rgba(30,122,95,.55)}.kpi:hover::before{transform:scaleX(1)}.kpi:hover::after{transform:translateX(120%);transition:transform .8s ease}.kpi:hover .v{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.kpi,.kpi::before,.kpi .v{transition:none}.kpi:hover{transform:none}.kpi:hover .v{transform:none}.kpi::after{display:none}}
 .rap{display:flex;flex-direction:column;gap:.3em}.rap-top{display:flex;justify-content:space-between;gap:1em;align-items:baseline}.rap-top b{font-family:'Space Grotesk';font-size:1.1em}.rap .t{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.rap .t i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
 .bprod{display:inline-block;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;margin-left:.25em}
 .aviso-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6em 1em;padding:.6em 1.2em;background:var(--g,#E3F1EB);color:var(--gI,#0B5944);font-size:.92em;border-bottom:1px solid var(--line)}
