@@ -261,7 +261,24 @@ function normalize(d){const b=blank();d=Object.assign(b,d);d.cfg=Object.assign(b
  d.cfg.gastos=(d.cfg.gastos||[]).filter(g=>!/^n[oó]mina$/i.test(g.n||'')).map(g=>({n:g.n,v:+g.v||0,cat:g.cat||(d.cfg.cats.find(c=>(g.n||'').toLowerCase().includes(c.toLowerCase().split(' ')[0]))||'Otros')}));
  ['empleados','egresos'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});if(!d.mercado||typeof d.mercado!=='object')d.mercado={};return d}
 let D=(()=>{const v=store.get(KEY,null);return v&&v.cfg?normalize(v):blank()})();
-const save=()=>{if(!store.set(KEY,D))toast('No se pudo guardar en este navegador.')};
+const save=()=>{if(!store.set(KEY,D))toast('No se pudo guardar en este navegador.');subirNube()};
+// ---------- la memoria en Supabase (solo con sesión iniciada) ----------
+// Con sesión, los datos del negocio se guardan también en Supabase a nombre de quien entró,
+// así se ven iguales en el celular y en el computador. Sin sesión, solo quedan en este navegador.
+const NUBE={lista:false,t:0,subiendo:false,pendiente:false};
+const hayDatos=d=>!!(d&&d.cfg&&(d.cfg.negocio||(d.ventas&&d.ventas.length)||(d.productos&&d.productos.length)||(d.clientes&&d.clientes.length)));
+function subirNube(){if(!NUBE.lista||!window.VSES)return;clearTimeout(NUBE.t);NUBE.t=setTimeout(enviarNube,700)}
+function enviarNube(){NUBE.t=0;if(NUBE.subiendo){NUBE.pendiente=true;return}NUBE.subiendo=true;
+ fetch('/api/datos',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(D),keepalive:true,cache:'no-store'})
+  .then(r=>{if(!r.ok&&r.status!==503)toast('No se pudo guardar en tu cuenta. Quedó guardado en este navegador.')})
+  .catch(()=>toast('Sin internet: quedó guardado en este navegador.'))
+  .finally(()=>{NUBE.subiendo=false;if(NUBE.pendiente){NUBE.pendiente=false;enviarNube()}})}
+window.cargarNube=()=>fetch('/api/datos',{cache:'no-store',redirect:'manual'}).then(r=>r.ok?r.json():null).then(j=>{
+ if(!j)return;NUBE.lista=true;
+ if(j.datos&&j.datos.cfg){D=normalize(j.datos);store.set(KEY,D);if(typeof render==='function')render();if(typeof prefillSetup==='function')prefillSetup();if(D.cfg.negocio&&$('#setup'))$('#setup').hidden=true}
+ else if(hayDatos(D))enviarNube();
+}).catch(()=>{});
+addEventListener('pagehide',()=>{if(NUBE.t){clearTimeout(NUBE.t);NUBE.t=0;if(NUBE.lista&&window.VSES)enviarNube()}});
 const nid=()=>D.seq++;
 const UI={seg:'Todos',sel:null,cat:'Todas',st:'Todos',q:'',cq:'',cart:[],cli:null,pay:'Efectivo',canal:'Tienda',editP:null,editE:null,editEmp:null,eCat:'Todas',eAll:false,mp:null,lastCat:'Servicios e internet',plant:'riesgo',confirmReset:false,ventaOk:''};
 const easy={v:store.get('vendora.easy',false)};
@@ -1308,7 +1325,7 @@ setEasy();route();prefillSetup();addEventListener('hashchange',route);cargarAgen
 window.VSES=null;
 fetch('/api/yo',{redirect:'manual',cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
  if(!d||!d.usuario)return;
- window.VSES=d.usuario;if(window.alSesion)window.alSesion();
+ window.VSES=d.usuario;if(window.cargarNube)window.cargarNube();if(window.alSesion)window.alSesion();
  const q=document.getElementById('quien');q.textContent='Hola, '+(d.usuario.nombre||d.usuario.correo);q.hidden=false;
  document.getElementById('salir').hidden=false;
 }).catch(()=>{});
