@@ -118,6 +118,14 @@ textarea.in{min-height:7em;resize:vertical}
 .inst-cel .inst-ic{width:22px;height:22px;border-radius:6px;animation-delay:.4s}
 .inst-ic .logo{width:70%;height:70%}
 .inst-pasos{margin:.6em 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:.3em;font-size:.95em}
+.inst-tabs{display:flex;gap:.4em;margin:1em 0 .7em;flex-wrap:wrap}
+.inst-tab{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:.45em 1em;font:inherit;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.inst-tab:hover{border-color:#2C9C78;transform:translateY(-1px)}
+.inst-tab[aria-selected=true]{background:#1E7A5F;border-color:#1E7A5F;color:#fff}
+.inst-cont{animation:instIn .3s ease}
+@keyframes instIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.inst-link{border:1px dashed rgba(95,211,168,.45);border-radius:12px;padding:.8em}
+.inst-url{display:block;margin-top:.5em;font-size:.85em;color:#5FD3A8;word-break:break-all}
 .inst-k{display:inline-grid;place-items:center;min-width:1.5em;padding:0 .3em;border:1px solid var(--line);border-radius:6px;font-weight:700}
 @keyframes instFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes instPop{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.18)}}
@@ -643,12 +651,20 @@ const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;if(location.hash.replace('#','')==='inicio'||!location.hash)render()});
 addEventListener('appinstalled',()=>{INST=null;toast('¡Listo! Vendora quedó instalada');render()});
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+const esAndroid=/android/i.test(navigator.userAgent),esMovil=esIOS||esAndroid;
+const appLink=()=>location.origin+'/app';
 function instalarHTML(){if(instalada()||sessionStorage.getItem('vendora.instOculto'))return'';
+ const tab=UI.instTab||(esIOS?'iphone':esAndroid?'android':'pc');
  const DEV=`<div class="inst-dev" aria-hidden="true"><span class="inst-pc"><span class="inst-ic">${LOGO_C}</span></span><span class="inst-cel"><span class="inst-ic">${LOGO_C}</span></span></div>`;
- const pasos=esIOS?`<ol class="inst-pasos"><li>Toca <b>Compartir</b> <span class="inst-k">⬆︎</span> abajo en Safari.</li><li>Elige <b>Agregar a pantalla de inicio</b>.</li><li>Toca <b>Agregar</b>. ¡Listo!</li></ol>`
-  :INST?'':`<ol class="inst-pasos"><li><b>En el PC (Chrome o Edge):</b> toca el ícono <span class="inst-k">⊕</span> al final de la barra de dirección, o el menú <span class="inst-k">⋮</span> → <b>Instalar Vendora</b>.</li><li><b>En Android (Chrome):</b> menú <span class="inst-k">⋮</span> → <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>.</li></ol>`;
- return `<div class="card inst"><div class="inst-row">${DEV}<div style="flex:1 1 260px"><h2 style="margin:0 0 .25em;font-size:1.15em">Instala Vendora en tu celular y en tu PC</h2><p class="mut" style="margin:0">Ábrela con un toque desde tu pantalla, como cualquier app, sin buscarla en el navegador. Ocupa casi nada y se abre aunque se caiga el internet.</p>${pasos}</div>
- <div class="col" style="gap:.5em;flex:none">${INST?'<button class="btn" data-act="instalar">⬇ Instalar Vendora</button>':''}<button class="btn2 sm" data-act="instOcultar">Ahora no</button></div></div></div>`}
+ const BTN=INST?'<button class="btn" data-act="instalar">⬇ Instalar Vendora</button>':'';
+ const mandar=`<div class="inst-link"><div class="note" style="margin-bottom:.4em">${esMovil?'Comparte el link de Vendora:':'¿Estás en el PC? Mándate el link al celular y ábrelo allá:'}</div><div class="row" style="gap:.4em"><a class="btn sm" href="https://wa.me/?text=${encodeURIComponent('Instala Vendora en tu celular: '+appLink())}" target="_blank" rel="noopener">${WA_IC}Mandarlo por WhatsApp</a><button class="btn2 sm" data-act="instCopiar">Copiar link</button></div><code class="inst-url">${esc(appLink())}</code></div>`;
+ const C={
+  pc:`${BTN}<ol class="inst-pasos"><li><b>Chrome o Edge (Windows o Mac):</b> ${INST?'toca el botón de arriba, o ':''}el ícono <span class="inst-k">⊕</span> al final de la barra de dirección → <b>Instalar</b>.</li><li>O el menú <span class="inst-k">⋮</span> → <b>Instalar Vendora</b> (en Edge: <b>Aplicaciones → Instalar este sitio como aplicación</b>).</li><li><b>Mac con Safari:</b> menú <b>Archivo → Agregar al Dock</b>.</li></ol><div class="note">Queda en el escritorio y en el menú Inicio, y se abre en su propia ventana. Firefox no permite instalar apps: usa Chrome o Edge.</div>`,
+  android:`${esAndroid?BTN:''}<ol class="inst-pasos"><li>Abre el link en <b>Chrome</b>.</li><li>Toca el menú <span class="inst-k">⋮</span> → <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li><li>Toca <b>Instalar</b>. Queda con su ícono, junto a tus otras apps.</li></ol>${mandar}`,
+  iphone:`<ol class="inst-pasos"><li>Abre el link en <b>Safari</b> (no desde WhatsApp ni Instagram: ahí toca <span class="inst-k">⋯</span> → <b>Abrir en Safari</b>).</li><li>Toca <b>Compartir</b> <span class="inst-k">⬆︎</span> en la barra de abajo.</li><li>Baja y elige <b>Agregar a pantalla de inicio</b> → <b>Agregar</b>.</li></ol><div class="note">Apple no deja instalar apps con un solo botón desde un link: siempre es con <b>Compartir</b> en Safari. Son 3 toques y queda con su ícono.</div>${mandar}`};
+ return `<div class="card inst"><div class="inst-row">${DEV}<div style="flex:1 1 260px"><h2 style="margin:0 0 .25em;font-size:1.15em">Instala Vendora en tu celular y en tu PC</h2><p class="mut" style="margin:0">Ábrela con un toque desde tu pantalla, como cualquier app. Ocupa casi nada y se abre aunque se caiga el internet.</p></div><button class="btn2 sm" data-act="instOcultar" style="flex:none;align-self:flex-start">Ahora no</button></div>
+ <div class="inst-tabs" role="tablist">${[['pc','💻 PC'],['android','🤖 Android'],['iphone','🍎 iPhone']].map(([k,t])=>`<button role="tab" class="inst-tab" data-act="instTab" data-v="${k}" aria-selected="${tab===k}">${t}</button>`).join('')}</div>
+ <div class="inst-cont col" style="gap:.6em">${C[tab]}</div></div>`}
 
 function vCuentas(){
  const t=new Date(),y=t.getFullYear(),m=t.getMonth(),c=monthData(y,m),pe=pendientes(y,m);
@@ -1351,6 +1367,8 @@ document.addEventListener('click',e=>{
  case 'cliForm':$('#cliFormBox').hidden=false;$('#cliFormBox input')?.focus();break;
  case 'cliDel':if(UI.confirmDel!==+id){UI.confirmDel=+id;render();break}D.clientes=D.clientes.filter(c=>c.id!==+id);UI.sel=null;UI.confirmDel=null;commit('Cliente borrado');break;
  case 'instalar':{if(!INST)break;INST.prompt();INST.userChoice.then(r=>{if(r.outcome!=='accepted')toast('Cuando quieras, aquí sigue el botón');INST=null;render()});break}
+ case 'instTab':{UI.instTab=v;render();break}
+ case 'instCopiar':{const l=appLink(),ok=()=>toast('Link copiado: pégalo donde quieras');if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(l).then(ok,()=>prompt('Copia este link:',l));else prompt('Copia este link:',l);break}
  case 'instOcultar':{sessionStorage.setItem('vendora.instOculto','1');render();break}
  case 'pedido':{const ids=String(id).split(',').map(Number);D.productos.forEach(p=>{if(ids.includes(p.id))p.ped=new Date().toISOString()});save();toast(String(t.getAttribute('href')).startsWith('mailto:')?'Se abrió tu correo con el pedido':'Se abrió WhatsApp con tu pedido');setTimeout(render,300);break}
  case 'sent':D.mensajes.push({id:nid(),fecha:new Date().toISOString(),cli:+id});save();if(window.vmet)vmet('mensaje_cliente',{plantilla:UI.plant});setTimeout(render,300);break;
