@@ -10,7 +10,9 @@ const SNIPPET = `!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.
 
 // Funciones que usa la app. Si PostHog no está configurado, no hacen nada (la app sigue igual).
 const AYUDANTES = `
-window.vmet = function (evento, datos) { try { if (window.posthog) window.posthog.capture(evento, datos || {}); } catch (e) {} };
+// En el demo (window.VDEMO) solo se cuentan los eventos del demo y del recorrido,
+// para que las ventas de Moda Valentina no se mezclen con las métricas reales.
+window.vmet = function (evento, datos) { try { if (window.VDEMO && !/^(demo_|recorrido_)/.test(evento)) return; if (window.posthog) window.posthog.capture(evento, datos || {}); } catch (e) {} };
 window.vmetQuien = function (id) { try { if (id && window.posthog) window.posthog.identify(id); } catch (e) {} };
 window.vmetSalir = function () { try { if (window.posthog) window.posthog.reset(); } catch (e) {} };
 `;
