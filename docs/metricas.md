@@ -1,0 +1,46 @@
+# Métricas de Vendora (PostHog) · Capa 4
+
+PostHog es el "contador de nuestro local": nos dice cuánta gente entra a Vendora y qué toca.
+
+## Dónde ver los datos
+
+- Proyecto de PostHog: **Vendora** (organización **FourShip**)
+- Panel: **"Vendora: cómo usan la app"**
+  https://us.posthog.com/project/818307/dashboard/2516016
+
+| Gráfica | Qué responde |
+|---|---|
+| Negocios que registran ventas cada semana | ¿Cuántos negocios venden con Vendora cada semana? (meta de la ficha: más del 70 %) |
+| Pantallas más usadas | ¿Qué pantallas usan más? (inicio, clientes, inventario, cuentas…) |
+| Ajustes de inventario y mensajes a clientes | ¿Cuántas veces ajustan el inventario o le escriben a un cliente? |
+
+Los datos pueden tardar un par de minutos en aparecer.
+
+## Qué se mide
+
+Además de visitas y clics (automáticos), la app manda estos eventos:
+
+| Evento | Cuándo pasa | Qué datos lleva |
+|---|---|---|
+| `venta_registrada` | Al registrar una venta | total, productos, unidades, forma de pago, canal, si tiene cliente |
+| `pantalla_abierta` | Al abrir una pantalla de la app | nombre de la pantalla |
+| `inventario_ajustado` | Al sumar o restar unidades, o editar un producto | cambio (+1, −2…), motivo |
+| `mensaje_cliente` | Al escribirle a un cliente por WhatsApp | tipo de mensaje (plantilla) |
+
+## Privacidad
+
+- **Nunca** mandamos nombres, correos ni celulares a PostHog.
+- Los textos de la página se ocultan y la grabación de pantalla está apagada.
+- A cada negocio se le reconoce solo por su id interno de la cuenta (WorkOS).
+
+## Cómo está hecho
+
+- `src/app/metricas.js/route.ts`: sirve `/metricas.js`, que carga PostHog. Lo usan `public/vendora.html` y `public/inicio.html`.
+- Los eventos se mandan con `vmet('nombre_del_evento', { ...datos })` dentro de `public/vendora.html`.
+- Variables de entorno (en `.env.local` y en Vercel): `NEXT_PUBLIC_POSTHOG_KEY` y `NEXT_PUBLIC_POSTHOG_HOST`. La clave es pública por diseño: solo sirve para enviar datos, no para leerlos.
+
+## Para agregar un evento nuevo
+
+1. Busca en `public/vendora.html` el lugar donde pasa la acción.
+2. Agrega `if(window.vmet)vmet('mi_evento',{dato:valor})`, sin datos personales.
+3. Agrega la fila en la tabla de arriba.
