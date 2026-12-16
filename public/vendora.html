@@ -138,7 +138,7 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 <body>
 <header class="top">
 <a class="brand" href="/" title="Ir a la página de inicio de Vendora" style="color:inherit;text-decoration:none"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</a>
-<a class="easyb" href="#planes" style="text-decoration:none;display:inline-flex;align-items:center">Planes y pago</a><a class="easyb" id="entrar" href="/login" hidden style="text-decoration:none;display:inline-flex;align-items:center">Iniciar sesión</a><span id="quien" hidden style="color:#DCEBE4;font-size:.9em;font-weight:600"></span><a class="easyb" id="salir" href="/logout" hidden style="text-decoration:none;display:inline-flex;align-items:center">Cerrar sesión</a>
+<a class="easyb" href="#planes" style="text-decoration:none;display:inline-flex;align-items:center">Planes y pago</a><span id="quien" hidden style="color:#DCEBE4;font-size:.9em;font-weight:600"></span><a class="easyb" id="salir" href="/logout" hidden style="text-decoration:none;display:inline-flex;align-items:center">Cerrar sesión</a>
 </header>
 
 <div class="app">
@@ -613,6 +613,9 @@ const LOGO_C='<svg class="logo oncard" viewBox="8 4 104 112" aria-hidden="true">
  if(v&&PLANES.some(p=>p.id===v.plan)){PU.plan=v.plan;PU.ciclo=v.ciclo==='anual'?'anual':'mes';PU.step='pagar';PU.open=true}}
 // Sesión (WorkOS): window.VSES es la persona que inició sesión, o null si no ha entrado.
 const conSesion=()=>!!window.VSES;
+// Cuando ya se sabe quién inició sesión: si pidió entrar con "Iniciar sesión", pasa a la app completa.
+window.alSesion=()=>{let ir=false;try{ir=sessionStorage.getItem('vendora.entrarApp')==='1';sessionStorage.removeItem('vendora.entrarApp')}catch(e){}
+ if(ir&&PU.step==='planes'){PU.skip=true;store.set('vendora.skip',true);PU.open=false;if(location.hash==='#planes'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(e){}}route()}else showPay()};
 const nextCobro=P=>{const d=new Date(P.fecha);P.trial?d.setDate(d.getDate()+7):P.ciclo==='anual'?d.setFullYear(d.getFullYear()+1):d.setMonth(d.getMonth()+1);return d.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})};
 const reveal=t=>String(t).split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ');
 const METODOS=[['tarjeta','Tarjeta','Crédito o débito'],['pse','PSE','Débito desde tu banco'],['nequi','Nequi','Aceptas en tu celular'],['breb','Bre-B','Transferencia con llave']];
@@ -620,7 +623,7 @@ const BANCOS=['Bancolombia','Banco de Bogotá','Davivienda','BBVA','Banco de Occ
 const metName=k=>(METODOS.find(m=>m[0]===k)||METODOS[0])[1];
 function payHTML(){
  const pl=PLANES.find(p=>p.id===PU.plan)||PLANES[1],c=PU.ciclo,val=planP(pl,c),link=PAGO_LINKS[pl.id]?.[c];
- const top=`<div class="row" style="justify-content:space-between"><div class="pw-top">${LOGO_C}Vendora</div>${(PLAN||PU.skip)?(PU.step!=='ok'?'<button class="btn2" data-pay="enter">Volver a mi negocio</button>':''):'<button data-pay="skip" title="Ir a la app" aria-label="Ir a la app" style="background:none;border:0;padding:4px;cursor:pointer;opacity:.6;line-height:0"><svg class="logo oncard" viewBox="8 4 104 112" style="width:18px;height:18px" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg></button>'}</div>`;
+ const top=`<div class="row" style="justify-content:space-between"><div class="pw-top">${LOGO_C}Vendora</div>${!conSesion()?'<button class="btn" data-pay="entrar">Iniciar sesión</button>':(PLAN||PU.skip)?(PU.step!=='ok'?'<button class="btn2" data-pay="enter">Volver a mi negocio</button>':''):'<button data-pay="skip" title="Ir a la app" aria-label="Ir a la app" style="background:none;border:0;padding:4px;cursor:pointer;opacity:.6;line-height:0"><svg class="logo oncard" viewBox="8 4 104 112" style="width:18px;height:18px" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg></button>'}</div>`;
  const resumen=`<div class="card col" style="flex:1 1 260px;gap:.4em"><h2 style="margin:0 0 .3em;font-size:1.1em">Tu pedido</h2><div class="pl"><span>Plan ${pl.n}</span><span>${fmt(val)}</span></div><div class="pl sub"><span>Cobro</span><span>${c==='anual'?'Anual, 2 meses gratis':'Mensual'}</span></div>${PU.step==='metodo'?`<div class="pl sub"><span>Pagas con</span><span>${metName(PU.met)}</span></div>`:''}<div class="pl tot"><span>Total hoy</span><span>${fmt(val)}</span></div><div class="note">IVA incluido. Cancela cuando quieras.</div><ul class="mut" style="margin:.4em 0 0;padding-left:1.1em">${pl.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  const prueba='<div class="note">Modo de prueba: no se cobra nada. El pago se simula para que pruebes todo el recorrido.</div>';
  if(PU.step==='proc')return `<div class="pw">${top}<div class="card" style="max-width:520px;width:100%;margin:3em auto;text-align:center"><div class="spin" role="status" aria-label="Procesando"></div><h2>${reveal(PU.procT||'Procesando tu pago…')}</h2><p class="mut">${PU.procS||'No cierres esta página.'}</p></div></div>`;
@@ -668,13 +671,14 @@ function payHTML(){
  <div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:1.5em">Escoge tu plan</h2><div class="row" style="gap:.4em" role="group" aria-label="Forma de cobro"><button class="btn2 sm" data-pay="ciclo" data-v="mes" aria-pressed="${c==='mes'}">Mensual</button><button class="btn2 sm" data-pay="ciclo" data-v="anual" aria-pressed="${c==='anual'}">Anual · 2 meses gratis</button></div></div>
  <div class="pw-plans">${PLANES.map((p,i)=>`<div class="card pw-plan${p.rec?' rec':''}" style="--i:${i}">${p.rec?'<span class="pw-tag">El más escogido</span>':''}<h3 style="margin:0;font-size:1.3em">${p.n}</h3><div class="mut">${p.d}</div><div><span class="price">${fmt(planP(p,c))}</span> <span class="mut">/ ${c==='anual'?'año':'mes'}</span>${c==='anual'?`<div class="note">Equivale a ${fmt(p.p*10/12)} al mes</div>`:''}</div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><button class="${p.rec?'btn':'btn2'}" data-pay="pick" data-v="${p.id}">Escoger ${p.n}</button></div>`).join('')}</div>
  <div class="row note" style="justify-content:center;gap:.5em 1.5em"><span>Pagas seguro con tarjeta, PSE, Nequi o Bre-B</span><span>Cancela cuando quieras</span><span>Tus datos son tuyos</span><span>Precios en pesos, IVA incluido</span></div></div>`}
-function showPay(){const on=(!PLAN&&!PU.skip)||PU.open,el=$('#pay');el.hidden=!on;document.body.style.overflow=on?'hidden':'';
- if(on){const k=[PU.step,PU.ciclo,PU.plan,PU.met,PLAN?1:0].join();if(el.dataset.k!==k){el.innerHTML=payHTML();el.dataset.k=k;el.scrollTop=0;const pw=el.firstElementChild;if(pw)[...pw.children].forEach((c,i)=>c.style.setProperty('--i',i))}}else el.dataset.k=''}
+function showPay(){const on=!conSesion()||(!PLAN&&!PU.skip)||PU.open,el=$('#pay');el.hidden=!on;document.body.style.overflow=on?'hidden':'';
+ if(on){const k=[PU.step,PU.ciclo,PU.plan,PU.met,PLAN?1:0,conSesion()?1:0].join();if(el.dataset.k!==k){el.innerHTML=payHTML();el.dataset.k=k;el.scrollTop=0;const pw=el.firstElementChild;if(pw)[...pw.children].forEach((c,i)=>c.style.setProperty('--i',i))}}else el.dataset.k=''}
 function payDone(extra){PU.step='proc';PU.open=true;showPay();setTimeout(()=>{const pl=PLANES.find(p=>p.id===PU.plan)||PLANES[1];PLAN={plan:pl.id,ciclo:PU.ciclo,valor:planP(pl,PU.ciclo),nom:PU.nom,email:PU.email,neg:PU.neg,met:PU.met,...extra,fecha:new Date().toISOString(),ref:'VND-'+Date.now().toString(36).toUpperCase().slice(-6),modo:'prueba'};store.set(PK,PLAN);PU.step='ok';showPay()},PU.met==='nequi'?2600:1700)}
 
 function prefillSetup(){if(D.cfg.negocio)return;const f=$('#setupForm').elements;const L=store.get('vendora.lead',null);if(L&&L.email&&!f.email.value)f.email.value=L.email;if(!PLAN)return;if(!f.negocio.value)f.negocio.value=PLAN.neg||'';if(!f.dueno.value)f.dueno.value=(PLAN.nom||'').split(' ')[0];if(!f.email.value)f.email.value=PLAN.email||''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pay]');if(!b)return;const a=b.dataset.pay;
- if(a==='ciclo')PU.ciclo=b.dataset.v;else if(a==='pick'){PU.plan=b.dataset.v;PU.step=conSesion()?'pagar':'login'}else if(a==='login'){try{sessionStorage.setItem('vendora.volver',JSON.stringify({plan:PU.plan,ciclo:PU.ciclo}))}catch(err){}location.href='/login';return}else if(a==='back')PU.step='planes';else if(a==='backM')PU.step='pagar';else if(a==='copy'){navigator.clipboard?.writeText('@vendora').then(()=>toast('Llave copiada'),()=>toast('La llave es @vendora'));return}else if(a==='skip'){PU.skip=true;store.set('vendora.skip',true);PU.open=false;PU.step='planes';if(location.hash==='#planes'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(err){location.hash='#inicio'}}route();return}
+ if(a==='ciclo')PU.ciclo=b.dataset.v;else if(a==='pick'){PU.plan=b.dataset.v;PU.step=conSesion()?'pagar':'login'}else if(a==='login'){try{sessionStorage.setItem('vendora.volver',JSON.stringify({plan:PU.plan,ciclo:PU.ciclo}))}catch(err){}location.href='/login';return}else if(a==='back')PU.step='planes';else if(a==='backM')PU.step='pagar';else if(a==='copy'){navigator.clipboard?.writeText('@vendora').then(()=>toast('Llave copiada'),()=>toast('La llave es @vendora'));return}else if(a==='entrar'||(a==='skip'&&!conSesion())){try{sessionStorage.setItem('vendora.entrarApp','1')}catch(err){}location.href='/login';return}
+ else if(a==='skip'){PU.skip=true;store.set('vendora.skip',true);PU.open=false;PU.step='planes';if(location.hash==='#planes'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(err){location.hash='#inicio'}}route();return}
  else if(a==='enter'){PU.open=false;PU.step='planes';if(location.hash==='#planes'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(err){location.hash='#inicio'}}route();prefillSetup();return}
  showPay()});
 document.addEventListener('input',e=>{if(e.target.form&&e.target.form.id==='payForm'&&e.target.name in PU)PU[e.target.name]=e.target.value});
@@ -1161,15 +1165,14 @@ setEasy();route();prefillSetup();addEventListener('hashchange',route);cargarAgen
 </script>
 <script>
 // Cuentas (WorkOS): muestra quién inició sesión y el botón para cerrar sesión.
-// Si no ha iniciado sesión, se ve el botón "Iniciar sesión".
+// Sin sesión se queda en la pantalla de precios (ahí está el botón "Iniciar sesión").
 window.VSES=null;
-const verEntrar=()=>{document.getElementById('entrar').hidden=false};
 fetch('/api/yo',{redirect:'manual',cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
- if(!d||!d.usuario){verEntrar();return}
- window.VSES=d.usuario;
+ if(!d||!d.usuario)return;
+ window.VSES=d.usuario;if(window.alSesion)window.alSesion();
  const q=document.getElementById('quien');q.textContent='Hola, '+(d.usuario.nombre||d.usuario.correo);q.hidden=false;
  document.getElementById('salir').hidden=false;
-}).catch(verEntrar);
+}).catch(()=>{});
 </script>
 </body>
 </html>
