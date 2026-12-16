@@ -206,6 +206,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .feat:hover::before{opacity:.8;width:340px;height:340px}
 .feat:hover::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.feat::before,.feat::after{transition:none}}
+.vid-sec{padding-top:0}
+.vid-box{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0E1113;box-shadow:0 30px 70px -30px rgba(0,0,0,.55);aspect-ratio:16/9}
+.vid-box video{display:block;width:100%;height:100%;object-fit:cover;background:#0E1113}
+.vid-play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.45));cursor:pointer;color:#fff;font:inherit}
+.vid-play span{display:flex;align-items:center;gap:.6em;background:var(--acc);padding:.9em 1.5em;border-radius:999px;font-weight:700;font-size:1.05em;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);transition:transform .2s,background .2s}
+.vid-play:hover span,.vid-play:focus-visible span{transform:scale(1.06);background:var(--acc2)}
+.vid-play svg{width:22px;height:22px}
+.vid-box.jugando .vid-play{display:none}
+.vid-nota{margin:.9em 0 0;color:var(--mut);font-size:.95em}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#12352B">
@@ -219,7 +228,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <body>
 <header id="top"><div class="wrap nav">
  <a class="brand" href="/" aria-label="Vendora, inicio"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</a>
- <nav class="menu" aria-label="Menú principal"><a href="#funciones">Funciones</a><a href="#calculadora">Calculadora</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
+ <nav class="menu" aria-label="Menú principal"><a href="#funciones">Funciones</a><a href="#calculadora">Calculadora</a><a href="#video">Video</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
  <div class="right"><a class="btn2 in" href="/entrar">Iniciar sesión</a><a class="btn" href="#precios">Ver planes</a><button class="hamb" type="button" aria-expanded="false" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="vadm" href="/app#admin" title="Acceso de administrador" aria-label="Acceso de administrador"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg></a></div>
 </div></header>
 
@@ -274,6 +283,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
    <p class="note" style="color:#9FC2B3;margin:0;font-size:.8em">Es una cuenta con los números que tú pones, no una promesa.</p>
   </div>
  </div>
+</div></section>
+
+<section id="video" class="vid-sec"><div class="wrap center">
+ <div class="eyebrow rv">Mira cómo funciona</div><h2 class="h2 rv">Vendora en 37 segundos</h2>
+ <div class="vid-box rv" id="vidBox" style="margin-top:1.6em">
+  <video id="vid" src="/video/vendora.mp4" poster="/video/portada.jpg" preload="none" playsinline controls aria-label="Video: cómo funciona Vendora"></video>
+  <button class="vid-play" id="vidPlay" type="button" aria-label="Ver el video"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver el video</span></button>
+ </div>
+ <p class="vid-nota rv">Registra ventas, mira qué se te acaba y escríbeles a tus clientes, todo desde un solo lugar.</p>
 </div></section>
 
 <section id="precios" class="precios-fondo" style="padding-top:0"><div class="pf-marca" id="pfMarca" aria-hidden="true">Negocio</div><div class="wrap center" style="position:relative">
@@ -379,6 +397,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const nums=document.
 <script>
 // Métrica: cuántos tocan "Escoger plan" desde la bienvenida (paso 1 del embudo de compra).
 document.addEventListener('click',e=>{const a=e.target.closest('[data-plan]');if(a&&window.vmet)vmet('plan_escogido',{plan:a.dataset.plan,desde:'bienvenida'})});
+</script>
+<script>
+(()=>{const b=document.getElementById('vidBox'),v=document.getElementById('vid'),p=document.getElementById('vidPlay');if(!b)return;
+p.addEventListener('click',()=>{b.classList.add('jugando');v.play().catch(()=>{})});
+v.addEventListener('play',()=>b.classList.add('jugando'));})();
 </script>
 </body>
 </html>

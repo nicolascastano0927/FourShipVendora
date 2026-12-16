@@ -15,7 +15,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.startsWith('/api') || ['/login', '/logout', '/callback', '/entrar'].some(p => url.pathname.startsWith(p))) return;
+  if (url.pathname.startsWith('/api') || url.pathname.startsWith('/video/') || ['/login', '/logout', '/callback', '/entrar'].some(p => url.pathname.startsWith(p))) return;
   e.respondWith(
     fetch(req).then(res => {
       if (res.ok && res.type === 'basic') { const copia = res.clone(); caches.open(CACHE).then(c => c.put(req, copia)); }
