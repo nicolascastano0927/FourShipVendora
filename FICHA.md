@@ -32,10 +32,10 @@ Registrar una venta en 3 pasos (quién compra, qué lleva y cómo paga) y que to
 - **Hacer que los clientes vuelvan:** mensajes de WhatsApp listos según el tipo de negocio y el momento (cumpleaños, temporada, "se le acaba el producto"), con resultados en pesos.
 - **Vender en línea:** tienda física, MercadoLibre, Shopify y catálogo de WhatsApp e Instagram con un solo inventario, y estadísticas de pedidos en línea.
 - **Enviar pedidos:** comparar transportadoras, crear la guía, avisar al cliente y ver estadísticas de envíos.
-- **Conectar lo que ya usa:** activar o quitar con un botón WhatsApp, Instagram, MercadoLibre, Shopify, Tiendanube, WooCommerce, transportadoras, Wompi, Bold, Mercado Pago, Alegra, Siigo, Excel y Google Sheets.
+- **Conectar lo que ya usa:** WhatsApp (mensajes listos para sus clientes), Google Calendar (su agenda y las fechas que más venden), Excel y Google Sheets (cargar productos y clientes), su perfil de Instagram y su propia IA (Claude, ChatGPT u otra) para preguntarle cómo va el negocio. Solo aparece lo que funciona de verdad; las demás conexiones llegan una por una (ver "Qué sigue").
 - **Usarla fácil, a cualquier edad:** letra grande con un botón, botones grandes, modo claro y oscuro, funciona en el celular y tiene ayuda por WhatsApp.
 
-En el prototipo los datos y las conexiones son de ejemplo. En el MVP se trabaja con datos propios del negocio y las conexiones externas se hacen de verdad después, una por una.
+En el MVP se trabaja con datos propios del negocio. Las conexiones externas que aún no funcionan no se muestran: se hacen de verdad después, una por una.
 
 ## Pantallas (del boceto)
 Boceto: prototipo navegable de Vendora, con la app, la página de venta y el plan de negocio.
@@ -65,7 +65,7 @@ Boceto: prototipo navegable de Vendora, con la app, la página de venta y el pla
 - Capa 5 · Agente de voz: asistente de ElevenLabs que responde las preguntas frecuentes.
 
 ## Qué sigue (fuera del MVP)
-- Conexiones reales: MercadoLibre, Shopify, Tiendanube y WooCommerce (publicar y sincronizar inventario), transportadoras y Mercado Envíos, pagos con Wompi, Bold y Mercado Pago, y factura electrónica con Alegra o Siigo.
+- Conexiones reales, una por una y con botón "Iniciar sesión con…" (Vendora nunca pide contraseñas de otras apps): primero Shopify (ventas y productos para el estudio de mercado y las sugerencias), después MercadoLibre, Tiendanube y WooCommerce (publicar y sincronizar inventario), transportadoras y Mercado Envíos, pagos con Wompi, Bold y Mercado Pago, factura electrónica con Alegra o Siigo, y crédito para inventario.
 - API oficial de WhatsApp para mensajes programados (al inicio se usan enlaces gratuitos).
 - Invitar vendedoras con un enlace (sin acceso a Cuentas ni Conexiones), varias sedes y comisiones.
 - Cargar clientes y productos desde Excel, Google Sheets o los contactos del celular.
