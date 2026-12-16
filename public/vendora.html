@@ -7,6 +7,13 @@
 <title>Vendora</title>
 <meta name="claude:search" content="Vendora, una app para que el dueño de un negocio que vende productos configure y maneje todo su negocio: registra ventas, clientes, inventario, gastos y empleados, un balance con recomendaciones, importación desde Excel, una página de planes y pago antes de entrar, un estudio de mercado opcional, mensajes por WhatsApp, ventas por canal y envíos. Empieza vacía con una configuración inicial y guarda los datos en el navegador. Se ve como un software de gestión verde con menú lateral y modo de letra grande.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cstyle%3Erect%7Bfill:%2312352B%7D.a%7Bstroke:%237FD3B0%7D.b%7Bstroke:%23fff%7D@media(prefers-color-scheme:dark)%7Brect%7Bfill:%230E1113%7D.a%7Bstroke:%236BB89C%7D.b%7Bstroke:%23E9EDEB%7D%7D%3C/style%3E%3Crect width='120' height='120' rx='26'/%3E%3Cg fill='none' stroke-width='12' stroke-linecap='round' transform='translate(6 6) scale(.9)'%3E%3Cpath class='a' d='M20 26L54 88M40 18L62 60'/%3E%3Cpath class='b' d='M66 102L97 12'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#12352B">
+<link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vendora">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -101,6 +108,20 @@ textarea.in{min-height:7em;resize:vertical}
 .cart{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5em;padding:.5em 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.side{flex-basis:100%;flex-direction:row;overflow-x:auto;padding:.5em .6em}.side>.mut,.side .plan{display:none}#navlist{flex-direction:row!important}.nav{width:auto;white-space:nowrap;flex:none;min-height:44px}.main{flex-basis:100%}}
 @media(max-width:600px){.top{padding:.5em .8em}}
+.inst{margin-top:1.2em;background:linear-gradient(135deg,rgba(30,122,95,.22),rgba(30,122,95,.04) 60%),var(--card);border-color:rgba(95,211,168,.35)}
+.inst-row{display:flex;flex-wrap:wrap;gap:1.2em;align-items:center}
+.inst-dev{position:relative;width:120px;height:86px;flex:none}
+.inst-pc{position:absolute;left:0;top:0;width:96px;height:64px;border:3px solid #5FD3A8;border-radius:8px;display:grid;place-items:center;background:#0E1113}
+.inst-pc::after{content:"";position:absolute;left:30%;right:30%;bottom:-13px;height:7px;border-radius:0 0 4px 4px;background:#5FD3A8}
+.inst-cel{position:absolute;right:0;bottom:0;width:36px;height:62px;border:3px solid #fff;border-radius:9px;display:grid;place-items:center;background:#0E1113;animation:instFlota 3s ease-in-out infinite}
+.inst-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#12352B;animation:instPop 3s ease-in-out infinite}
+.inst-cel .inst-ic{width:22px;height:22px;border-radius:6px;animation-delay:.4s}
+.inst-ic .logo{width:70%;height:70%}
+.inst-pasos{margin:.6em 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:.3em;font-size:.95em}
+.inst-k{display:inline-grid;place-items:center;min-width:1.5em;padding:0 .3em;border:1px solid var(--line);border-radius:6px;font-weight:700}
+@keyframes instFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes instPop{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.inst-cel,.inst-ic{animation:none}}
 .menub{transition:transform .2s cubic-bezier(.2,.7,.2,1),border-color .2s,color .2s,box-shadow .25s}
 .menub path{transform-box:fill-box;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
 .menub .hb1{transform-origin:left center}.menub .hb2{transform-origin:center}.menub .hb3{transform-origin:right center}
@@ -495,7 +516,7 @@ function vInicio(){
  ${risk.length?risk.slice(0,5).map(s=>`<div class="gl"><div><strong>${esc(s.c.n)}</strong><div class="note">Última compra hace ${s.days} días${s.every?' · Solía venir cada '+s.every+' días':''}${s.c.gusta?' · Le gusta '+esc(s.c.gusta.toLowerCase()):''}</div></div><div class="row" style="gap:.7em"><span>${fmt(s.tot)}</span><button class="btn2 sm pos" data-act="write" data-id="${s.c.id}">Escribir por WhatsApp</button></div></div>`).join(''):'<p class="mut">Ningún cliente en riesgo por ahora.</p>'}</div>
  <div class="card" style="flex:1 1 280px"><h2 style="margin:0 0 .6em;font-size:1.1em">Tus clientes hoy</h2>${segCount.length?segCount.map(s=>`<div class="li"><span class="chip ${s[2]}">${s[0]}</span><span>${s[1]}</span></div>`).join(''):'<p class="mut">Aún no tienes clientes.</p>'}</div></div>
  <div class="row" style="align-items:stretch;gap:1.2em"><div class="card" style="flex:1 1 380px"><h2 style="margin:0 0 .4em;font-size:1.1em">Lo más vendido (30 días)</h2>${tops.length?tops.map(x=>{const p=D.productos.find(p=>p.id===x.pid);const st=p?stOf(p):null;return `<div class="gl"><div style="flex:1 1 200px"><strong>${esc(x.n)}</strong><div class="note">${x.q} unidades${p?' · Quedan '+p.s:''}${st&&st[0]!=='Disponible'?' · <span class="neg" style="font-weight:700">Reponer</span>':''}</div><div class="bar"><i style="width:${x.t/mt*100}%${st&&st[0]!=='Disponible'?';background:#E8833A':''}"></i></div></div><span>${fmt(x.t)}</span></div>`}).join(''):'<p class="mut">Aparece cuando registres ventas con productos.</p>'}</div>
- <div class="card" style="flex:1 1 380px"><h2 style="margin:0 0 .4em;font-size:1.1em">Calendario de ventas</h2>${gcalHTML()}${calHTML()}</div></div>`}
+ <div class="card" style="flex:1 1 380px"><h2 style="margin:0 0 .4em;font-size:1.1em">Calendario de ventas</h2>${gcalHTML()}${calHTML()}</div></div>${instalarHTML()}`}
 
 function vVenta(){
  const cs=D.clientes,tot=UI.cart.reduce((a,i)=>a+i.p*i.q,0);
@@ -615,6 +636,19 @@ function rapidosCard(){const DIAS=30,vend={};
   return `<div class="rap"><div class="rap-top"><span><strong>${esc(r.p.n)}</strong>${r.p.var?' <span class="note">'+esc(r.p.var)+'</span>':''}</span><b style="color:${c}">${r.pct}%</b></div><span class="t"><i style="width:${r.pct}%;background:${c}"></i></span><div class="note">${r.sold} vendidos en 30 días · quedan ${r.st} · <span style="color:${c};font-weight:700">${d}</span></div></div>`}).join('')
   :'<p class="mut" style="margin:0">Cuando registres ventas, aquí verás qué se acaba más rápido.</p>';
  return `<div class="card col" style="flex:1 1 320px;gap:.7em"><h2 style="margin:0;font-size:1.1em">Lo que más rápido se acaba</h2>${body}<div class="note">El % es cuánto se vendió en los últimos 30 días de lo que tenías. Rojo: alcanza 7 días o menos.</div></div>`}
+
+// ===== Instalar Vendora como app (celular y PC) =====
+let INST=null;const instalada=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;if(location.hash.replace('#','')==='inicio'||!location.hash)render()});
+addEventListener('appinstalled',()=>{INST=null;toast('¡Listo! Vendora quedó instalada');render()});
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+function instalarHTML(){if(instalada()||sessionStorage.getItem('vendora.instOculto'))return'';
+ const DEV=`<div class="inst-dev" aria-hidden="true"><span class="inst-pc"><span class="inst-ic">${LOGO_C}</span></span><span class="inst-cel"><span class="inst-ic">${LOGO_C}</span></span></div>`;
+ const pasos=esIOS?`<ol class="inst-pasos"><li>Toca <b>Compartir</b> <span class="inst-k">⬆︎</span> abajo en Safari.</li><li>Elige <b>Agregar a pantalla de inicio</b>.</li><li>Toca <b>Agregar</b>. ¡Listo!</li></ol>`
+  :INST?'':`<ol class="inst-pasos"><li><b>En el PC (Chrome o Edge):</b> toca el ícono <span class="inst-k">⊕</span> al final de la barra de dirección, o el menú <span class="inst-k">⋮</span> → <b>Instalar Vendora</b>.</li><li><b>En Android (Chrome):</b> menú <span class="inst-k">⋮</span> → <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>.</li></ol>`;
+ return `<div class="card inst"><div class="inst-row">${DEV}<div style="flex:1 1 260px"><h2 style="margin:0 0 .25em;font-size:1.15em">Instala Vendora en tu celular y en tu PC</h2><p class="mut" style="margin:0">Ábrela con un toque desde tu pantalla, como cualquier app, sin buscarla en el navegador. Ocupa casi nada y se abre aunque se caiga el internet.</p>${pasos}</div>
+ <div class="col" style="gap:.5em;flex:none">${INST?'<button class="btn" data-act="instalar">⬇ Instalar Vendora</button>':''}<button class="btn2 sm" data-act="instOcultar">Ahora no</button></div></div></div>`}
 
 function vCuentas(){
  const t=new Date(),y=t.getFullYear(),m=t.getMonth(),c=monthData(y,m),pe=pendientes(y,m);
@@ -1316,6 +1350,8 @@ document.addEventListener('click',e=>{
  case 'seg':UI.seg=v;render();break;
  case 'cliForm':$('#cliFormBox').hidden=false;$('#cliFormBox input')?.focus();break;
  case 'cliDel':if(UI.confirmDel!==+id){UI.confirmDel=+id;render();break}D.clientes=D.clientes.filter(c=>c.id!==+id);UI.sel=null;UI.confirmDel=null;commit('Cliente borrado');break;
+ case 'instalar':{if(!INST)break;INST.prompt();INST.userChoice.then(r=>{if(r.outcome!=='accepted')toast('Cuando quieras, aquí sigue el botón');INST=null;render()});break}
+ case 'instOcultar':{sessionStorage.setItem('vendora.instOculto','1');render();break}
  case 'pedido':{const ids=String(id).split(',').map(Number);D.productos.forEach(p=>{if(ids.includes(p.id))p.ped=new Date().toISOString()});save();toast(String(t.getAttribute('href')).startsWith('mailto:')?'Se abrió tu correo con el pedido':'Se abrió WhatsApp con tu pedido');setTimeout(render,300);break}
  case 'sent':D.mensajes.push({id:nid(),fecha:new Date().toISOString(),cli:+id});save();if(window.vmet)vmet('mensaje_cliente',{plantilla:UI.plant});setTimeout(render,300);break;
  case 'plant':UI.plant=v;render();break;
