@@ -101,6 +101,28 @@ textarea.in{min-height:7em;resize:vertical}
 .cart{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5em;padding:.5em 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.side{flex-basis:100%;flex-direction:row;overflow-x:auto;padding:.5em .6em}.side>.mut,.side .plan{display:none}#navlist{flex-direction:row!important}.nav{width:auto;white-space:nowrap;flex:none;min-height:44px}.main{flex-basis:100%}}
 @media(max-width:600px){.top{padding:.5em .8em}}
+.nav{position:relative;transition:background .2s,color .2s}
+.nav svg{transition:transform .4s cubic-bezier(.3,1.6,.5,1),color .2s}
+.nav span:not(.badge){transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.nav .badge{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.nav::after{content:"";position:absolute;left:18%;right:18%;bottom:4px;height:2px;border-radius:2px;background:#5FD3A8;transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){
+.nav:hover svg{transform:translateY(-2px) scale(1.18) rotate(-8deg);color:#5FD3A8}
+.nav:hover span:not(.badge){transform:translateX(2px)}
+.nav:hover .badge{animation:navBadge .5s ease}
+.nav:hover::after{transform:scaleX(1)}
+.nav[href="#venta"]:hover svg{transform:scale(1.2) rotate(90deg)}
+.nav[href="#inicio"]:hover svg{transform:translateY(-3px) scale(1.15)}
+.nav[href="#inventario"]:hover svg{animation:navCaja .6s ease}
+.nav[href="#clientes"]:hover svg,.nav[href="#mensajes"]:hover svg{animation:navSalta .55s ease}
+}
+.nav:active svg{transform:scale(.85)}
+.nav[aria-current=page] svg{animation:navEntra .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes navBadge{0%,100%{transform:scale(1)}40%{transform:scale(1.3)}70%{transform:scale(.92)}}
+@keyframes navCaja{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) scale(1.15)}50%{transform:rotate(10deg) scale(1.15)}75%{transform:rotate(-5deg) scale(1.15)}}
+@keyframes navSalta{0%,100%{transform:translateY(0)}35%{transform:translateY(-5px) scale(1.15)}65%{transform:translateY(1px) scale(1.05)}}
+@keyframes navEntra{0%{transform:scale(.6)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.nav svg,.nav span,.nav .badge,.nav::after{transition:none!important;animation:none!important;transform:none!important}}
 .tile{position:relative;overflow:hidden}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
 .tile .app-ic{transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
