@@ -34,6 +34,8 @@ Además de visitas y clics (automáticos), la app manda estos eventos:
 | `recorrido_paso` | Al ver cada paso del recorrido guiado | número y nombre del paso |
 | `recorrido_terminado` | Al llegar al último paso del recorrido | — |
 | `demo_salir` | Al salir del demo | paso del recorrido en el que iba |
+| `ia_llave_creada` | Al crear una llave en Conexiones → Conecta tu IA | cuántas llaves tiene ahora (nunca la llave ni su nombre) |
+| `ia_llave_borrada` | Al borrar una llave | cuántas llaves le quedan |
 
 Dentro del demo solo se mandan los eventos `demo_*` y `recorrido_*`: las ventas y clics de Moda Valentina no se cuentan como uso real.
 
