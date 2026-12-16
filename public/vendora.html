@@ -291,6 +291,23 @@ function fechas(){const t=new Date();t.setHours(0,0,0,0);const out=[];
 const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
 function gcalURL(f){const fin=new Date(f.d);fin.setDate(fin.getDate()+1);const neg=D.cfg.negocio||'mi negocio';
  return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:f.n+' · '+neg,dates:ymd(f.d)+'/'+ymd(fin),details:f.t+'. Prepara tu inventario y escríbeles a tus clientes desde Vendora.'})}
+// ---------- Google Calendar: tu agenda de los próximos 7 días (solo lectura) ----------
+const GC={estado:'cargando',eventos:[],vencido:false};
+const gcFecha=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?(([y,m,d])=>new Date(y,m-1,d))(v.split('-').map(Number)):new Date(v);
+const gcHora=d=>d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
+function cargarAgenda(){fetch('/api/calendario',{redirect:'manual',cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+ if(d&&d.vinculado){GC.estado=d.error?'error':'si';GC.eventos=d.eventos||[]}else{GC.estado='no';GC.vencido=!!(d&&d.vencido)}
+ }).catch(()=>{GC.estado='no'}).finally(()=>{if(typeof render==='function')render()})}
+function gcalHTML(){
+ const sub=t=>`<div class="note" style="font-weight:700;margin:.3em 0 .1em">${t}</div>`;
+ if(GC.estado==='cargando')return sub('Tu agenda de Google')+'<div class="note" style="padding:.4em 0">Buscando tu agenda…</div>'+sub('Fechas para vender más');
+ if(GC.estado==='no')return `<div class="cal" style="align-items:center"><div class="d" aria-hidden="true" style="font-size:1.3em;padding:.35em 0">📅</div><div style="flex:1 1 auto"><strong>Tu agenda de Google</strong><div class="note">${GC.vencido?'El permiso venció. Vuelve a vincular para ver tus eventos.':'Vincula tu Google Calendar y aquí verás tus eventos de los próximos 7 días.'}</div></div><a class="btn sm" href="/login">Vincular Google Calendar</a></div>`+sub('Fechas para vender más');
+ if(GC.estado==='error')return sub('Tu agenda de Google')+'<div class="note" style="padding:.4em 0">No pudimos traer tu agenda ahora. Intenta más tarde.</div>'+sub('Fechas para vender más');
+ const hoy=new Date();hoy.setHours(0,0,0,0);
+ const filas=GC.eventos.map(e=>{const i=gcFecha(e.inicio),f=e.fin?gcFecha(e.fin):null;const dia=new Date(i);dia.setHours(0,0,0,0);const en=Math.round((dia-hoy)/864e5);
+  const cuando=e.todoElDia?'Todo el día':gcHora(i)+(f?' – '+gcHora(f):'');
+  return `<div class="cal"><div class="d"><small>${MES[i.getMonth()].toUpperCase()}</small>${i.getDate()}</div><div style="flex:1 1 auto"><strong>${esc(e.titulo)}</strong> <span class="note">${en<=0?'Hoy':en===1?'Mañana':'En '+en+' días'}</span><div class="note">${esc(cuando)}${e.lugar?' · '+esc(e.lugar):''}</div></div>${/^https:\/\/(www\.)?google\.com\/calendar\//.test(e.enlace)||/^https:\/\/calendar\.google\.com\//.test(e.enlace)?`<a class="btn2 sm" href="${esc(e.enlace)}" target="_blank" rel="noopener" aria-label="Ver ${esc(e.titulo)} en Google Calendar">Ver</a>`:''}</div>`}).join('');
+ return sub('Tu agenda de Google · próximos 7 días')+(filas||'<div class="note" style="padding:.4em 0">No tienes eventos en los próximos 7 días.</div>')+sub('Fechas para vender más')}
 const calHTML=()=>fechas().map(f=>`<div class="cal"><div class="d"><small>${MES[f.d.getMonth()].toUpperCase()}</small>${f.d.getDate()}</div><div style="flex:1 1 auto"><strong>${f.n}</strong> <span class="note">${f.en===0?'Hoy':f.en===1?'Mañana':'En '+f.en+' días'}</span><div class="note">${f.t}</div></div><a class="btn2 sm" href="${esc(gcalURL(f))}" target="_blank" rel="noopener" aria-label="Agregar ${esc(f.n)} a Google Calendar">+ Google Calendar</a></div>`).join('');
 const hbHTML=(rows,color)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="hb"><span>${esc(r[0])}</span><span class="t"><i style="width:${r[1]/mx*100}%${color?';background:'+color:''}"></i></span><b>${r[2]??r[1]}</b></div>`).join('')};
 const empty=(t,s,btn)=>`<div class="card empty"><strong>${t}</strong>${s}${btn?`<div style="margin-top:1em">${btn}</div>`:''}</div>`;
@@ -307,7 +324,7 @@ function vInicio(){
  <div class="card"><div class="h" style="font-size:2em;font-weight:700;color:var(--accT)">2</div><h3 style="margin:.3em 0">Pon tus gastos fijos</h3><p class="mut">Arriendo, nómina, servicios. Así sabes si ganas o pierdes.</p><a class="btn" href="#gastos">Ir a Gastos</a></div>
  <div class="card"><div class="h" style="font-size:2em;font-weight:700;color:var(--accT)">3</div><h3 style="margin:.3em 0">Registra tu primera venta</h3><p class="mut">El cliente queda guardado y el inventario se descuenta solo.</p><a class="btn" href="#venta">Registrar venta</a></div></div>
  <div class="card row" style="justify-content:space-between"><div style="flex:1 1 280px"><h2 style="margin:0 0 .2em;font-size:1.1em">¿Ya tienes tus datos en Excel?</h2><div class="mut">Súbelo y Vendora carga tus productos, clientes, ventas, gastos y empleados de una vez.</div></div><a class="btn" href="#importar">Importar de Excel</a></div>
- <div class="card"><h2 style="margin:0 0 .4em;font-size:1.1em">Próximas fechas para vender más</h2>${calHTML()}</div>`;
+ <div class="card"><h2 style="margin:0 0 .4em;font-size:1.1em">Próximas fechas para vender más</h2>${gcalHTML()}${calHTML()}</div>`;
  const t=new Date(),y=t.getFullYear(),m=t.getMonth(),day=t.getDate(),dim=new Date(y,m+1,0).getDate();
  const cur=monthData(y,m);
  const prevVs=D.ventas.filter(v=>{const d=new Date(v.fecha);return sameMonth(d,m?y:y-1,m?m-1:11)&&d.getDate()<=day});const prev=prevVs.reduce((a,v)=>a+v.total,0);
@@ -343,7 +360,7 @@ function vInicio(){
  ${risk.length?risk.slice(0,5).map(s=>`<div class="gl"><div><strong>${esc(s.c.n)}</strong><div class="note">Última compra hace ${s.days} días${s.every?' · Solía venir cada '+s.every+' días':''}${s.c.gusta?' · Le gusta '+esc(s.c.gusta.toLowerCase()):''}</div></div><div class="row" style="gap:.7em"><span>${fmt(s.tot)}</span><button class="btn2 sm pos" data-act="write" data-id="${s.c.id}">Escribir por WhatsApp</button></div></div>`).join(''):'<p class="mut">Ningún cliente en riesgo por ahora.</p>'}</div>
  <div class="card" style="flex:1 1 280px"><h2 style="margin:0 0 .6em;font-size:1.1em">Tus clientes hoy</h2>${segCount.length?segCount.map(s=>`<div class="li"><span class="chip ${s[2]}">${s[0]}</span><span>${s[1]}</span></div>`).join(''):'<p class="mut">Aún no tienes clientes.</p>'}</div></div>
  <div class="row" style="align-items:stretch;gap:1.2em"><div class="card" style="flex:1 1 380px"><h2 style="margin:0 0 .4em;font-size:1.1em">Lo más vendido (30 días)</h2>${tops.length?tops.map(x=>{const p=D.productos.find(p=>p.id===x.pid);const st=p?stOf(p):null;return `<div class="gl"><div style="flex:1 1 200px"><strong>${esc(x.n)}</strong><div class="note">${x.q} unidades${p?' · Quedan '+p.s:''}${st&&st[0]!=='Disponible'?' · <span class="neg" style="font-weight:700">Reponer</span>':''}</div><div class="bar"><i style="width:${x.t/mt*100}%${st&&st[0]!=='Disponible'?';background:#E8833A':''}"></i></div></div><span>${fmt(x.t)}</span></div>`}).join(''):'<p class="mut">Aparece cuando registres ventas con productos.</p>'}</div>
- <div class="card" style="flex:1 1 380px"><h2 style="margin:0 0 .4em;font-size:1.1em">Calendario de ventas</h2>${calHTML()}</div></div>`}
+ <div class="card" style="flex:1 1 380px"><h2 style="margin:0 0 .4em;font-size:1.1em">Calendario de ventas</h2>${gcalHTML()}${calHTML()}</div></div>`}
 
 function vVenta(){
  const cs=D.clientes,tot=UI.cart.reduce((a,i)=>a+i.p*i.q,0);
@@ -1124,7 +1141,7 @@ function demo(){
 $('#tipoSel').innerHTML=Object.entries(TIPOS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
 const setEasy=()=>{document.body.classList.toggle('easy',easy.v);$('#easy').textContent='Letra grande: '+(easy.v?'sí':'no');$('#easy').setAttribute('aria-pressed',String(easy.v))};
 $('#easy').addEventListener('click',()=>{easy.v=!easy.v;store.set('vendora.easy',easy.v);setEasy()});
-setEasy();route();prefillSetup();addEventListener('hashchange',route);
+setEasy();route();prefillSetup();addEventListener('hashchange',route);cargarAgenda();
 }
 </script>
 <script>

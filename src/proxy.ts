@@ -10,4 +10,4 @@ export default authkitProxy({
   },
 });
 
-export const config = { matcher: ["/", "/app", "/api/yo", "/logout"] };
+export const config = { matcher: ["/", "/app", "/api/yo", "/api/calendario", "/logout"] };
