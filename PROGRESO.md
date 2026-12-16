@@ -7,7 +7,7 @@ Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver
 - [x] Capa 2 · Cuentas de usuario (WorkOS) — `/capa-2-cuentas` · Login con Google funcionando en el link publicado
 - [x] Pantalla principal (tiempo de producto) — `/coding-agent`
 - [x] Capa 3 · Datos reales (Supabase) — `/capa-3-datos` · Datos en 8 tablas (negocios, productos, clientes, ventas, venta_productos, movimientos_inventario, gastos, mensajes), cada negocio ve solo lo suyo
-- [ ] Capa 4 · Métricas (PostHog) — `/capa-4-metricas`
+- [ ] Capa 4 · Métricas (PostHog) — `/capa-4-metricas` · Construida: PostHog instalado, 4 eventos y panel "Vendora: cómo usan la app" (ver `docs/metricas.md`). Falta verla funcionando en el link publicado.
 - [ ] Capa 5 · Agente de voz (ElevenLabs) — `/capa-5-voz`
 - [ ] Pitch — `/pitch`
 
@@ -21,4 +21,4 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 
 ## Notas
 
-- Pendiente: Vercel llegó al límite de 100 publicaciones del día (16 dic). Hacer "Redeploy" en Vercel y después borrar el puente temporal `datos_negocio` en Supabase.
+- Pendiente: Vercel llegó al límite de 100 publicaciones del día (16 dic). Hacer "Redeploy" en Vercel (publica las Capas 3 y 4) y después borrar el puente temporal `datos_negocio` en Supabase.
