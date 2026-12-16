@@ -108,6 +108,15 @@ textarea.in{min-height:7em;resize:vertical}
 .cart{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5em;padding:.5em 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.side{flex-basis:100%;flex-direction:row;overflow-x:auto;padding:.5em .6em}.side>.mut,.side .plan{display:none}#navlist{flex-direction:row!important}.nav{width:auto;white-space:nowrap;flex:none;min-height:44px}.main{flex-basis:100%}}
 @media(max-width:600px){.top{padding:.5em .8em}}
+/* Fondo difuminado de la app: manchas de color suaves y borrosas que se mueven despacio detrás de todo */
+.app{position:relative;isolation:isolate}
+.app::before,.app::after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(80px);opacity:.9;will-change:transform}
+.app::before{width:55vmax;height:55vmax;left:-12vmax;top:8vh;background:radial-gradient(circle,light-dark(rgba(30,122,95,.45),rgba(30,160,120,.7)),transparent 65%);animation:fondoA 22s ease-in-out infinite alternate}
+.app::after{width:48vmax;height:48vmax;right:-14vmax;bottom:-10vh;background:radial-gradient(circle,light-dark(rgba(59,125,216,.3),rgba(59,125,216,.55)),transparent 65%),radial-gradient(circle at 30% 30%,light-dark(rgba(95,211,168,.25),rgba(95,211,168,.3)),transparent 55%);animation:fondoB 26s ease-in-out infinite alternate}
+@keyframes fondoA{to{transform:translate(18vw,22vh) scale(1.15)}}
+@keyframes fondoB{to{transform:translate(-20vw,-18vh) scale(.9)}}
+.main .card{background:color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+@media(prefers-reduced-motion:reduce){.app::before,.app::after{animation:none}}
 .inst{margin-top:1.2em;background:linear-gradient(135deg,rgba(30,122,95,.22),rgba(30,122,95,.04) 60%),var(--card);border-color:rgba(95,211,168,.35)}
 .inst-row{display:flex;flex-wrap:wrap;gap:1.2em;align-items:center}
 .inst-dev{position:relative;width:120px;height:86px;flex:none}
