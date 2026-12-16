@@ -285,6 +285,15 @@ body.en-demo .top{position:relative}
 @keyframes guiaPulso{0%,100%{box-shadow:0 0 0 0 rgba(127,211,176,.6)}50%{box-shadow:0 0 0 8px rgba(127,211,176,0)}}
 @media(max-width:600px){.guia{right:.6em;left:.6em;bottom:.6em;width:auto;max-height:62vh}}
 @media(prefers-reduced-motion:reduce){.guia,.nav.guia-foco{animation:none}}
+.ia-card{border:2px solid color-mix(in srgb,#7FD3B0 70%,transparent)}
+.ia-ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#12352B;color:#7FD3B0}
+.ia-nueva{display:flex;flex-direction:column;gap:.55em;padding:1em;border-radius:16px;background:var(--card2);border:2px dashed #0E6B52}
+.ia-nueva input{font-family:ui-monospace,Menlo,monospace;font-size:.85em}
+.ia-aviso{margin:0;padding:.6em .8em;border-radius:12px;background:color-mix(in srgb,#E8833A 16%,transparent);font-size:.92em}
+.ia-pasos summary{cursor:pointer;font-weight:600;color:var(--accT)}.ia-pasos ol{margin:.6em 0;padding-left:1.3em;display:grid;gap:.45em}
+.ia-h{margin:0;font-size:1em}.ia-llave{display:flex;justify-content:space-between;align-items:center;gap:.8em;padding:.7em .9em;border-radius:14px;background:var(--card2)}
+.ia-llave strong{overflow-wrap:anywhere}.ia-borrar{background:#B3261E;border-color:#B3261E}
+@media(max-width:600px){.ia-llave{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -1035,7 +1044,7 @@ document.addEventListener('input',e=>{const t=e.target,id=t.id;
  else if(id==='cardName'){const x=$('#tcName');if(x)x.textContent=t.value.toUpperCase()||'TU NOMBRE'}
  else if(id==='cardCvv'||id==='docNum'||id==='nequiCel'){t.value=t.value.replace(/\D/g,'');metErr('')}});
 const seguroHTML=()=>`<div class="seguro">${CANDADO}<span>${SEGURO_TXT()}</span></div>`;
-{const _al=window.alSesion;window.alSesion=()=>{cargarPlanServidor().finally(()=>{const el=$('#pay');if(el)el.dataset.k='';if(_al)_al();else showPay()})}}
+{const _al=window.alSesion;window.alSesion=()=>{return cargarPlanServidor().finally(()=>{const el=$('#pay');if(el)el.dataset.k='';if(_al)_al();else showPay()})}}
 
 // ---------- menú de tres rayitas (izquierda) ----------
 const HAMB='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="hb1" d="M4 7h16"/><path class="hb2" d="M4 12h16"/><path class="hb3" d="M4 17h16"/></svg>';
@@ -1291,8 +1300,38 @@ const APPS={
 const appIcon=(k,s=64)=>{const a=APPS[k]||['#4A4F4C',TX('?')];return `<span class="app-ic" style="width:${s}px;height:${s}px;background:${a[0]}" aria-hidden="true"><svg viewBox="0 0 24 24" width="${Math.round(s*.62)}" height="${Math.round(s*.62)}">${a[1]}</svg></span>`};
 function gcalCard(x){const on=typeof GC!=='undefined'&&GC.estado==='si',n=on?GC.eventos.length:0;
  return `<div class="tile">${appIcon('gcal')}<strong class="tile-n">Google Calendar</strong><div class="note">${on?(n?n+' evento'+(n===1?'':'s')+' en los próximos 7 días':'Sin eventos en los próximos 7 días'):x[2]}</div>${on?'<span class="chip cg">Conectado</span>':''}<div class="row" style="justify-content:center;gap:.4em">${on?'<a class="btn sm" href="#inicio">Ver mi agenda</a>':'<a class="btn sm" href="/login">Vincular</a>'}${abrir(x[6])}</div></div>`}
+// ---------- Conecta tu IA (MCP): la IA del dueño puede MIRAR su negocio con una llave ----------
+// La llave se crea en el servidor (/api/llaves) y se muestra una sola vez. Vendora solo guarda su huella.
+const IA={llaves:null,max:5,cargando:false,creando:false,nueva:null,borrar:null,err:''};
+const IA_ICO='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>';
+function iaCargar(){if(!window.VSES||DEMO.on||IA.cargando)return;IA.cargando=true;IA.err='';
+ fetch('/api/llaves',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{IA.llaves=d.llaves||[];IA.max=d.max||5}).catch(()=>{IA.err='No pudimos traer tus llaves. Revisa tu internet e inténtalo de nuevo.'})
+ .finally(()=>{IA.cargando=false;if(location.hash==='#conexiones')render()})}
+// Cuando llega la sesión, si estás en Conexiones la tarjeta se actualiza sola (y trae tus llaves).
+{const _al=window.alSesion;window.alSesion=()=>{Promise.resolve(_al?_al():0).finally(()=>{if(location.hash==='#conexiones'&&!DEMO.on&&appAccess())render()})}}
+const iaFecha=iso=>iso?new Date(iso).toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'}):'';
+function iaCard(){
+ const ses=!!window.VSES&&!DEMO.on;if(ses&&IA.llaves===null&&!IA.cargando&&!IA.err)setTimeout(iaCargar,0);
+ const lista=IA.llaves||[],lleno=lista.length>=IA.max;
+ const nueva=IA.nueva?`<div class="ia-nueva" role="status"><strong>Tu link de conexión</strong>
+  <div class="row" style="gap:.5em;flex-wrap:nowrap"><input id="iaLink" readonly value="${esc(IA.nueva)}" aria-label="Tu link de conexión" style="flex:1 1 auto;min-width:0"><button class="btn sm" type="button" data-act="iaCopiar">Copiar</button></div>
+  <p class="ia-aviso"><strong>Guárdalo como una contraseña:</strong> quien lo tenga puede ver los datos de tu negocio. Solo se muestra esta vez.</p>
+  <button class="btn2 sm" type="button" data-act="iaListo">Ya lo pegué en mi IA</button></div>`:'';
+ const crear=ses?(lleno?`<p class="note">Tienes ${IA.max} llaves, el máximo. Borra una para crear otra.</p>`:`<div class="row" style="gap:.5em;align-items:flex-end"><label style="flex:1 1 200px"><span class="note">Nombre de la llave (para reconocerla)</span><input id="iaNom" maxlength="40" placeholder="Mi Claude" autocomplete="off"></label><button class="btn" type="button" data-act="iaCrear"${IA.creando?' disabled':''}>${IA.creando?'Creando…':'Crear llave'}</button></div>`)
+  :`<div class="row" style="gap:.5em;align-items:center"><button class="btn" type="button" data-act="iaCrear">Crear llave</button><span class="note">${DEMO.on?'En el demo no se crean llaves: entra con tu cuenta para conectar tu IA.':'Entra con tu cuenta para crear tu llave.'}</span></div>`;
+ const llaves=!ses?'':IA.err?`<p class="note">${esc(IA.err)} <button class="btn2 sm" type="button" data-act="iaReintentar">Reintentar</button></p>`:IA.llaves===null?'<p class="note">Cargando tus llaves…</p>':lista.length?`<div class="col" style="gap:.5em"><h3 class="ia-h">Tus llaves (${lista.length} de ${IA.max})</h3>${lista.map(k=>`<div class="ia-llave"><div style="min-width:0"><strong>${esc(k.nombre)}</strong><div class="note">Creada el ${iaFecha(k.creada)} · ${k.ultimo_uso?'Último uso: '+iaFecha(k.ultimo_uso):'Aún no se ha usado'}</div></div>${IA.borrar===k.id?`<span class="row" style="gap:.4em;flex-wrap:nowrap"><button class="btn sm ia-borrar" type="button" data-act="iaBorrar" data-id="${esc(k.id)}">Sí, borrar</button><button class="btn2 sm" type="button" data-act="iaNoBorrar">No</button></span>`:`<button class="btn2 sm" type="button" data-act="iaBorrar" data-id="${esc(k.id)}" aria-label="Borrar la llave ${esc(k.nombre)}">Borrar</button>`}</div>`).join('')}</div>`:'<p class="note">Aún no tienes llaves.</p>';
+ return `<section class="card col ia-card" style="gap:.9em" aria-labelledby="iaTit">
+ <div class="row" style="gap:.8em;flex-wrap:nowrap;align-items:flex-start"><div class="ia-ico">${IA_ICO}</div><div><h2 id="iaTit" style="margin:0;font-size:1.35em">Conecta tu IA</h2><div class="mut">Pregúntale a tu IA (Claude, ChatGPT u otra) cómo va tu negocio: “¿cuánto vendí este mes?”, “¿qué se me está acabando?”, “¿a qué clientes debería escribirles?”. <strong>Solo puede mirar:</strong> no cambia nada y no ve celulares ni correos de tus clientes.</div></div></div>
+ ${nueva}${crear}
+ <details class="ia-pasos"><summary>Cómo pegar el link en tu IA</summary><ol>
+  <li><strong>Claude:</strong> Configuración → Conectores → “Agregar conector personalizado”. Ponle un nombre, pega el link y guarda.</li>
+  <li><strong>ChatGPT:</strong> Configuración → Aplicaciones y conectores → activa el modo desarrollador y crea un conector. Pega el link y escoge “Sin autenticación”.</li>
+  <li><strong>Otras IA compatibles con MCP:</strong> busca “Agregar servidor MCP” o “conector” y pega el link.</li>
+ </ol><p class="note">¿Ya no quieres que tu IA vea tu negocio? Borra la llave aquí y deja de funcionar al instante.</p></details>
+ ${llaves}</section>`}
 function vConexiones(){
  return `<div class="card row" style="gap:.8em;background:var(--card2)">${appIcon('whatsapp',40)}<div style="flex:1 1 280px">WhatsApp ya funciona: desde Clientes y Mensajes se abre el chat con el mensaje listo. Las demás conexiones están en construcción: marca las que usas y las priorizamos.</div></div>
+ ${iaCard()}
  ${CONNS.map(g=>`<section class="col" style="gap:.7em"><h2 style="margin:0;font-size:1.35em">${g[0]}</h2><div class="tiles">${g[1].map(x=>{if(x[0]==='instagram')return igCard(x);if(x[0]==='gcal')return gcalCard(x);const on=x[5]||!!D.conn[x[0]];return `<div class="tile">${appIcon(x[0])}<strong class="tile-n">${x[1]}</strong><div class="note">${x[2]}</div><div class="row" style="justify-content:center;gap:.4em">${x[5]?'<span class="chip cg">Activo</span>':`<button class="${on?'btn2':'btn'} sm" data-act="conn" data-id="${x[0]}" aria-pressed="${on}">${on?'Lo uso ✓':'Lo uso'}</button>`}${abrir(x[6])}</div></div>`}).join('')}</div></section>`).join('')}`}
 
 // ---------- exportar a Excel y PDF ----------
@@ -1465,6 +1504,18 @@ document.addEventListener('click',e=>{
  case 'canal':UI.canal=v;render();break;
  case 'envSt':{const en=D.envios.find(x=>x.id===+id);en.st=(en.st+1)%3;commit();break}
  case 'conn':D.conn[id]=!D.conn[id];commit();break;
+ case 'iaCrear':{if(DEMO.on||!window.VSES){toast(DEMO.on?'En el demo no se crean llaves. Entra con tu cuenta para conectar tu IA.':'Entra con tu cuenta para crear tu llave.');break}
+  if(IA.creando)break;const nom=(($('#iaNom')||{}).value||'').trim()||'Mi IA';IA.creando=true;render();
+  fetch('/api/llaves',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:nom}),cache:'no-store'}).then(r=>r.json().then(d=>({ok:r.ok,d})))
+   .then(({ok,d})=>{if(!ok){toast(d&&d.error||'No se pudo crear la llave. Inténtalo de nuevo.');return}IA.nueva=d.link;(IA.llaves=IA.llaves||[]).push(d.llave);if(window.vmet)vmet('ia_llave_creada',{llaves:IA.llaves.length})})
+   .catch(()=>toast('No se pudo crear la llave. Revisa tu internet.')).finally(()=>{IA.creando=false;render();setTimeout(()=>{const i=$('#iaLink');if(i){i.focus();i.select()}},0)});break}
+ case 'iaCopiar':{const l=IA.nueva||'',ok=()=>toast('Link copiado: pégalo en tu IA');if(!l)break;if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(l).then(ok,()=>prompt('Copia este link:',l));else prompt('Copia este link:',l);break}
+ case 'iaListo':IA.nueva=null;render();break;
+ case 'iaReintentar':IA.err='';IA.llaves=null;iaCargar();render();break;
+ case 'iaNoBorrar':IA.borrar=null;render();break;
+ case 'iaBorrar':{if(IA.borrar!==id){IA.borrar=id;render();break}IA.borrar=null;
+  fetch('/api/llaves?id='+encodeURIComponent(id),{method:'DELETE',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;IA.llaves=(IA.llaves||[]).filter(k=>k.id!==id);toast('Llave borrada: esa IA ya no puede ver tu negocio');if(window.vmet)vmet('ia_llave_borrada',{llaves:IA.llaves.length})})
+   .catch(()=>toast('No se pudo borrar. Inténtalo de nuevo.')).finally(()=>render());break}
  case 'igEdit':UI.igEdit=true;render();setTimeout(()=>{const i=document.querySelector('#igForm input');if(i)i.focus()},0);break;
  case 'igCancel':UI.igEdit=false;render();break;
  case 'igQuitar':D.cfg.ig='';D.conn.instagram=false;UI.igEdit=false;commit('Instagram quitado');break;
@@ -1612,7 +1663,7 @@ const AYUDA={
  cuentas:{t:'Cuentas y balance',para:'Te dice si estás ganando o perdiendo de verdad: lo que entra, lo que sale y cuánto necesitas vender para cubrir tus gastos.',como:'Mira la ganancia del mes, el punto de equilibrio (lo mínimo que debes vender para no perder) y cuánto te deja cada producto. Más abajo ves cómo te ha ido los últimos meses.',ej:'Valentina ve qué productos le dejan más ganancia y cuánto le falta vender para cubrir el arriendo y el sueldo de su vendedora.'},
  mensajes:{t:'Mensajes WhatsApp',para:'Te ayuda a que tus clientes vuelvan, con mensajes de WhatsApp ya escritos para cada momento.',como:'Escoge un tipo de mensaje (te extrañamos, VIP, novedades o gracias), revisa el texto y toca Escribir: se abre WhatsApp con el mensaje listo. Solo salen los clientes que autorizaron mensajes.',ej:'Valentina les escribió "te extrañamos" a 4 clientas y una volvió a comprar: Vendora le muestra esa plata recuperada.'},
  envios:{t:'Vender en línea y envíos',para:'Te ayuda a vender por internet y a despachar pedidos sin enredarte: ves por qué canal vendes más y en qué va cada envío.',como:'En "Ventas por canal" comparas tienda, WhatsApp, Instagram y MercadoLibre. En "Envíos" anotas cada pedido con su transportadora y su guía, y lo marcas cuando sale y cuando llega.',ej:'Moda Valentina tiene un pedido en camino a Envigado por Coordinadora, y ve que Instagram le trae buenas ventas.'},
- conexiones:{t:'Conexiones',para:'Conecta Vendora con lo que ya usas, para no hacer el mismo trabajo dos veces.',como:'Activa con un botón WhatsApp, tus tiendas en línea, pagos y facturación. WhatsApp ya funciona; las demás las marcas para que te avisemos cuando estén listas.',ej:'Valentina usa WhatsApp para escribirles a sus clientas y marcó MercadoLibre y Bold para conectarlos pronto.'},
+ conexiones:{t:'Conexiones',para:'Conecta Vendora con lo que ya usas, para no hacer el mismo trabajo dos veces. También puedes conectar tu propia IA (Claude, ChatGPT u otra) para preguntarle cómo va tu negocio.',como:'Activa con un botón WhatsApp, tus tiendas en línea, pagos y facturación. WhatsApp ya funciona; las demás las marcas para que te avisemos cuando estén listas. En “Conecta tu IA” crea una llave, copia el link y pégalo en tu IA: solo puede mirar, y si borras la llave deja de funcionar.',ej:'Valentina usa WhatsApp para escribirles a sus clientas y marcó MercadoLibre y Bold para conectarlos pronto.'},
  gastos:{t:'Gastos y empleados',para:'Anota todo lo que pagas: arriendo, servicios, compras al proveedor y el sueldo de tus empleados.',como:'Agrega cada gasto con su recibo. Tus gastos fijos te salen como pendientes cada mes y con un toque los marcas como pagados.',ej:'Valentina paga arriendo, internet, publicidad y el sueldo de Sandra; Vendora le avisa cuáles le faltan este mes.'},
  mercado:{t:'Estudio de mercado',para:'Compara tus precios con los de otras tiendas y mira cómo han cambiado tus costos.',como:'En cada producto anota el precio de la competencia. Vendora te dice si estás caro, barato o en el punto.',ej:'Valentina vio que su jean wide leg está más barato que en el almacén del centro, así que tiene espacio para subirlo un poco.'},
  canales:{t:'Ventas por canal',para:'Te muestra cuánto vendes por cada canal: tienda, WhatsApp, Instagram, MercadoLibre…',como:'Cada vez que registras una venta escoges el canal. Aquí ves cuál te deja más y dónde vale la pena poner tu tiempo y tu publicidad.',ej:'Moda Valentina vende casi todo en la tienda, pero Instagram y WhatsApp ya le traen buenas ventas.'},

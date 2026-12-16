@@ -5,12 +5,13 @@ import { authkitProxy } from "@workos-inc/authkit-nextjs";
 // quién entró (así /api/yo y /api/calendario responden según la persona).
 // Iniciar sesión es obligatorio solo para pagar un plan (eso lo revisa vendora.html).
 // "/logout" también queda libre: así cerrar sesión siempre vuelve a la página de inicio, aunque la sesión ya haya vencido.
-// Las rutas de pago (/api/pago/*, /api/plan) revisan la sesión ellas mismas y responden 401 si falta.
+// Las rutas de pago (/api/pago/*, /api/plan), /api/datos y /api/llaves revisan la sesión ellas mismas y responden 401 si falta.
+// /api/mcp (la IA conectada del dueño) no pasa por el portero: usa su propia llave de conexión.
 export default authkitProxy({
   middlewareAuth: {
     enabled: true,
-    unauthenticatedPaths: ["/", "/app", "/api/yo", "/api/calendario", "/logout", "/api/pago/config", "/api/pago/iniciar", "/api/pago/confirmar", "/api/plan", "/api/datos"],
+    unauthenticatedPaths: ["/", "/app", "/api/yo", "/api/calendario", "/logout", "/api/pago/config", "/api/pago/iniciar", "/api/pago/confirmar", "/api/plan", "/api/datos", "/api/llaves"],
   },
 });
 
-export const config = { matcher: ["/", "/app", "/api/yo", "/api/calendario", "/logout", "/api/pago/config", "/api/pago/iniciar", "/api/pago/confirmar", "/api/plan", "/api/datos"] };
+export const config = { matcher: ["/", "/app", "/api/yo", "/api/calendario", "/logout", "/api/pago/config", "/api/pago/iniciar", "/api/pago/confirmar", "/api/plan", "/api/datos", "/api/llaves"] };
