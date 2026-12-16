@@ -9,8 +9,8 @@ import { authkitProxy } from "@workos-inc/authkit-nextjs";
 export default authkitProxy({
   middlewareAuth: {
     enabled: true,
-    unauthenticatedPaths: ["/", "/app", "/api/yo", "/api/calendario", "/logout", "/api/pago/config", "/api/pago/iniciar", "/api/pago/confirmar", "/api/plan"],
+    unauthenticatedPaths: ["/", "/app", "/api/yo", "/api/calendario", "/logout", "/api/pago/config", "/api/pago/iniciar", "/api/pago/confirmar", "/api/plan", "/api/datos"],
   },
 });
 
-export const config = { matcher: ["/", "/app", "/api/yo", "/api/calendario", "/logout", "/api/pago/config", "/api/pago/iniciar", "/api/pago/confirmar", "/api/plan"] };
+export const config = { matcher: ["/", "/app", "/api/yo", "/api/calendario", "/logout", "/api/pago/config", "/api/pago/iniciar", "/api/pago/confirmar", "/api/plan", "/api/datos"] };
