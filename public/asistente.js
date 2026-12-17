@@ -41,34 +41,34 @@
       const link = 'https://wa.me/' + WSP + '?text=' + encodeURIComponent('Hola, necesito ayuda con Vendora');
       const w = window.open(link, '_blank', 'noopener');
       botonWhatsApp(link);
-      return (w ? 'Listo: abrí WhatsApp en otra pestaña.' : 'El navegador no dejó abrir WhatsApp solo.')
+      return (w ? 'Listo: Abrí WhatsApp en otra pestaña.' : 'El navegador no dejó abrir WhatsApp solo.')
         + ' También dejé un botón verde en la pantalla. El número es +57 310 626 3298.';
     }
 
     if (destino === 'pagar') {
       const plan = PLANES.includes(String(p.plan).toLowerCase()) ? String(p.plan).toLowerCase() : 'negocio';
       const ciclo = String(p.ciclo).toLowerCase() === 'anual' ? 'anual' : 'mes';
-      if (pagina === 'app' && escogerPlan(plan, ciclo)) return 'Listo: abrí el pago del plan ' + plan + ' (' + ciclo + ').';
+      if (pagina === 'app' && escogerPlan(plan, ciclo)) return 'Listo: Abrí el pago del plan ' + plan + ' (' + ciclo + ').';
       try { sessionStorage.setItem('vendora.agentePlan', JSON.stringify({ plan, ciclo })); } catch (e) {}
       ir('/app#planes');
-      return 'Listo: la llevo al pago del plan ' + plan + '. Al cambiar de página la conversación se cierra.';
+      return 'Listo: La llevo al pago del plan ' + plan + '. Al cambiar de página la conversación se cierra.';
     }
 
-    if (destino === 'planes' && pagina === 'app') { location.hash = '#planes'; return 'Listo: abrí los planes y precios.'; }
+    if (destino === 'planes' && pagina === 'app') { location.hash = '#planes'; return 'Listo: Abrí los planes y precios.'; }
 
     if (SECCIONES[destino]) {
       const id = SECCIONES[destino];
       const el = enInicio && document.getElementById(id);
       if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return 'Listo: le mostré la sección de ' + destino + ' en esta misma página.'; }
       ir('/#' + id);
-      return 'Listo: la llevo a la sección de ' + destino + '. Al cambiar de página la conversación se cierra.';
+      return 'Listo: La llevo a la sección de ' + destino + '. Al cambiar de página la conversación se cierra.';
     }
 
     const PAGINAS = { inicio: '/', iniciar_sesion: '/entrar', demo: '/app#demo', app: '/app' };
     if (PAGINAS[destino]) {
-      if (destino === 'demo' && pagina === 'app') { location.hash = '#demo'; return 'Listo: abrí el demo.'; }
+      if (destino === 'demo' && pagina === 'app') { location.hash = '#demo'; return 'Listo: Abrí el demo.'; }
       ir(PAGINAS[destino]);
-      return 'Listo: la llevo a ' + destino.replace('_', ' ') + '. Al cambiar de página la conversación se cierra.';
+      return 'Listo: La llevo a ' + destino.replace('_', ' ') + '. Al cambiar de página la conversación se cierra.';
     }
 
     return 'No conozco ese destino. Puedo llevarla a: planes, pagar, iniciar_sesion, demo, video, funciones, calculadora, preguntas, inicio, app o whatsapp.';
@@ -118,7 +118,7 @@
       if (sessionStorage.getItem('vendora.saludoVoz') || pagina === 'iniciar_sesion') return;
       if (!document.getElementById('vozSaludoCss')) { const st = document.createElement('style'); st.id = 'vozSaludoCss'; st.textContent = SALUDO_CSS; document.head.appendChild(st); }
       const g = document.createElement('div'); g.className = 'voz-saludo'; g.setAttribute('role', 'status');
-      g.innerHTML = '<button class="voz-x" type="button" aria-label="Cerrar">×</button><b>👋 ¿Tienes dudas?</b><span>' + (pagina === 'app' ? 'Habla con la asesora de Vendora: te ayuda con tu plan, el pago o cómo usar la app 🎙️' : 'Habla con la asesora de Vendora y te ayuda a escoger tu plan 🎙️') + '</span>';
+      g.innerHTML = '<button class="voz-x" type="button" aria-label="Cerrar">×</button><b>👋 ¿Tienes dudas?</b><span>' + (pagina === 'app' ? 'Habla con la asesora de Vendora: Te ayuda con tu plan, el pago o cómo usar la app 🎙️' : 'Habla con la asesora de Vendora y te ayuda a escoger tu plan 🎙️') + '</span>';
       document.body.appendChild(g);
       const quitar = () => { g.classList.remove('ver'); sessionStorage.setItem('vendora.saludoVoz', '1'); setTimeout(() => g.remove(), 400); };
       setTimeout(() => { if (tocado) { g.remove(); return; } g.classList.add('ver'); }, 2500);

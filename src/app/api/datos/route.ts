@@ -11,33 +11,33 @@ const MAX_BYTES = 4_000_000;
 
 export const GET = async () => {
   const { user } = await withAuth();
-  if (!user) return Response.json({ error: "sin sesión" }, { status: 401, headers: sinCache });
+  if (!user) return Response.json({ error: "Sin sesión" }, { status: 401, headers: sinCache });
   const db = supabaseServidor();
-  if (!db) return Response.json({ error: "sin conexión" }, { status: 503, headers: sinCache });
+  if (!db) return Response.json({ error: "Sin conexión" }, { status: 503, headers: sinCache });
 
   const { data, error } = await db.rpc("leer_negocio", { p_user: user.id });
-  if (error) return Response.json({ error: "no se pudo leer" }, { status: 500, headers: sinCache });
+  if (error) return Response.json({ error: "No se pudo leer" }, { status: 500, headers: sinCache });
   return Response.json({ datos: data ?? null }, { headers: sinCache });
 };
 
 export const PUT = async (req: Request) => {
   const { user } = await withAuth();
-  if (!user) return Response.json({ error: "sin sesión" }, { status: 401, headers: sinCache });
+  if (!user) return Response.json({ error: "Sin sesión" }, { status: 401, headers: sinCache });
   const db = supabaseServidor();
-  if (!db) return Response.json({ error: "sin conexión" }, { status: 503, headers: sinCache });
+  if (!db) return Response.json({ error: "Sin conexión" }, { status: 503, headers: sinCache });
 
   const texto = await req.text();
-  if (texto.length > MAX_BYTES) return Response.json({ error: "muy grande" }, { status: 413, headers: sinCache });
+  if (texto.length > MAX_BYTES) return Response.json({ error: "Muy grande" }, { status: 413, headers: sinCache });
   let datos: unknown;
   try {
     datos = JSON.parse(texto);
   } catch {
-    return Response.json({ error: "datos inválidos" }, { status: 400, headers: sinCache });
+    return Response.json({ error: "Datos inválidos" }, { status: 400, headers: sinCache });
   }
   if (!datos || typeof datos !== "object" || Array.isArray(datos) || !("cfg" in datos))
-    return Response.json({ error: "datos inválidos" }, { status: 400, headers: sinCache });
+    return Response.json({ error: "Datos inválidos" }, { status: 400, headers: sinCache });
 
   const { data, error } = await db.rpc("guardar_negocio", { p_user: user.id, p_datos: datos });
-  if (error) return Response.json({ error: "no se pudo guardar" }, { status: 500, headers: sinCache });
+  if (error) return Response.json({ error: "No se pudo guardar" }, { status: 500, headers: sinCache });
   return Response.json({ ok: true, actualizado: data }, { headers: sinCache });
 };

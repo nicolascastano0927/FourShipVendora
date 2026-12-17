@@ -140,7 +140,7 @@ export async function atenderMcp(req: Request, llaveDelLink?: string): Promise<R
   const llave = llaveDelLink || llaveDelEncabezado(req);
   if (!llave) return noPermiso();
   const db = supabaseServidor();
-  if (!db) return Response.json({ error: "sin conexión" }, { status: 503, headers: sinCache });
+  if (!db) return Response.json({ error: "Sin conexión" }, { status: 503, headers: sinCache });
 
   const userId = await negocioDeLlave(db, llave);
   if (!userId) return noPermiso();
