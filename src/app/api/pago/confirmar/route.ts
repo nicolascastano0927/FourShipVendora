@@ -12,6 +12,7 @@ import {
   valorPlan,
   wompi,
 } from "@/lib/pagos";
+import { guardarPlan } from "@/lib/planes";
 
 type TransaccionWompi = {
   id: string;
@@ -79,7 +80,11 @@ export const GET = async (request: Request) => {
     vence: vence.getTime(),
     ref: tx.id,
     metodo: NOMBRE_METODO[tx.payment_method_type || ""] || "otro",
+    modo: (w.real ? "real" : "prueba") as "real" | "prueba",
   };
+  // Queda en el "libro de recibos" (Supabase), así el plan no se pierde si cambia de celular.
+  // La cookie sellada queda solo como respaldo por si Supabase no responde.
+  await guardarPlan(plan);
   tarro.set(COOKIE_PLAN, await cerrar(plan, TTL_PLAN), opcionesCookie(TTL_PLAN));
   tarro.delete(COOKIE_PAGO);
   const { usuario: _u, ...visible } = plan;
