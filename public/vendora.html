@@ -262,6 +262,14 @@ button.tile{cursor:pointer}.tile:hover{transform:translateY(-3px);box-shadow:0 1
 .tcard{border-radius:16px;padding:1.1em 1.3em;color:#fff;background:linear-gradient(135deg,#12352B,#1E7A5F 60%,#2FB383);aspect-ratio:1.586;max-width:340px;width:100%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 30px rgba(18,53,43,.3);font-family:'Space Grotesk',Inter,sans-serif}
 .tcard small{display:block;font-size:.62em;opacity:.75;letter-spacing:.06em;text-transform:uppercase}
 .tcard{transition:color .3s}.mc{display:inline-flex}.mc i{width:26px;height:26px;border-radius:50%;background:#EB001B;display:block}.mc i+i{background:#F79E1B;margin-left:-11px;mix-blend-mode:screen}
+.fq{display:inline-flex;align-items:center;font-weight:800;line-height:1;white-space:nowrap}
+.fq-visa{font-style:italic;font-size:1.25em;letter-spacing:.02em}
+.fq-amex{flex-direction:column;background:#fff;color:#2E77BB;font-size:.55em;letter-spacing:.06em;padding:.45em .5em;border-radius:4px;text-align:center}
+.fq-din{gap:.35em;font-size:.8em;font-weight:700}.fq-din i{width:18px;height:18px;border-radius:50%;border:3px solid currentColor;box-sizing:border-box;display:block}
+.fq-disc{font-size:.9em;letter-spacing:.04em}.fq-disc i{width:.8em;height:.8em;border-radius:50%;background:#FF6000;box-shadow:0 0 0 2px #fff;display:inline-block;margin:0 .08em}
+.fq-jcb{gap:2px}.fq-jcb i{font-style:normal;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.7);padding:.25em .3em;border-radius:3px;font-size:.85em}.fq-jcb i:nth-child(1){background:#0E4C96}.fq-jcb i:nth-child(2){background:#E21836}.fq-jcb i:nth-child(3){background:#007B40}
+.fq-up{font-style:italic;font-size:.8em}.fq-up i{font-style:italic;padding:.3em .35em;background:#E21836}.fq-up i+i{background:#00447C}
+.fq-cod{font-size:.85em;letter-spacing:.08em;background:#fff;color:#00843D;padding:.3em .45em;border-radius:4px}
 .tchip{width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,#E8D38A,#B89B4A)}
 .tnum{font-size:1.35em;letter-spacing:.08em;white-space:nowrap}
 .pw-ayuda{background:var(--b);color:var(--bI);border-radius:12px;padding:.8em 1em;font-size:.9em}
@@ -939,7 +947,7 @@ function payHTML(){
  if(PU.step==='metodo'){const m=PU.met;let body='';
   const head=(t,s)=>`<div class="row" style="gap:.7em;flex-wrap:nowrap">${appIcon(m,52)}<div><h2 style="margin:0;font-size:1.3em">${reveal(t)}</h2><div class="note">${s}</div></div></div>`;
   const ayuda=t=>`<div class="pw-ayuda"><strong>Modo de prueba.</strong> ${t}</div>`;
-  if(m==='tarjeta')body=head('Pago con tarjeta','Crédito o débito: Visa, Mastercard, American Express o Diners')+`
+  if(m==='tarjeta')body=head('Pago con tarjeta','Crédito o débito: Visa, Mastercard, American Express, Diners, Codensa y más')+`
    <div class="tcard" id="tcard" aria-hidden="true"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="row" style="gap:.6em;flex-wrap:nowrap"><span class="tchip"></span><b id="tcBank" style="font-size:.95em"></b></span><b id="tcBrand"></b></div><div class="tnum" id="tcNum">•••• •••• •••• ••••</div><div class="row" style="justify-content:space-between;gap:1em"><span><small>Nombre</small><span id="tcName">TU NOMBRE</span></span><span><small>Vence</small><span id="tcExp">MM/AA</span></span></div></div>
    <div class="fgrid"><label style="grid-column:1/-1"><span class="note">Número de la tarjeta *</span><input class="in" id="cardNum" name="num" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="0000 0000 0000 0000" required></label>
    <label style="grid-column:1/-1"><span class="note">Nombre como aparece en la tarjeta *</span><input class="in" id="cardName" name="nombre" autocomplete="off" required placeholder="Como está impreso"></label>
@@ -1000,7 +1008,18 @@ const CANDADO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 const SEGURO_TXT=()=>PAGO.activo?'Pago protegido. Lo procesa Wompi, la pasarela de Bancolombia. Vendora nunca ve ni guarda los datos de tu tarjeta o de tu banco.':'Cuando el cobro esté activo, el pago lo procesa Wompi, la pasarela de Bancolombia. Vendora nunca guarda los datos de tu tarjeta o de tu banco.';
 const PASOS=n=>`<ol class="pasos" aria-label="Pasos del pago">${['Plan','Tus datos','Pago','Listo'].map((t,i)=>`<li class="${i+1<n?'hecho':i+1===n?'on':''}"${i+1===n?' aria-current="step"':''}><span>${i+1<n?'✓':i+1}</span>${t}</li>`).join('')}</ol>`;
 const luhn=n=>{let s=0,d=false;for(let i=n.length-1;i>=0;i--){let x=+n[i];if(d){x*=2;if(x>9)x-=9}s+=x;d=!d}return n.length>=13&&s%10===0};
-const marca=n=>/^4/.test(n)?'Visa':/^(5[1-5]|2[2-7])/.test(n)?'Mastercard':/^3[47]/.test(n)?'American Express':/^3(0[0-5]|[68])/.test(n)?'Diners Club':'Tarjeta';
+// Franquicia por los primeros números de la tarjeta (el orden importa: Codensa empieza por 59, UnionPay por 62).
+const marca=n=>/^590712/.test(n)?'Codensa':/^4/.test(n)?'Visa':/^(5[1-5]|2[2-7])/.test(n)?'Mastercard':/^3[47]/.test(n)?'American Express':/^3(0[0-5]|[689])/.test(n)?'Diners Club':/^35/.test(n)?'JCB':/^(6011|65|64[4-9])/.test(n)?'Discover':/^62/.test(n)?'UnionPay':'Tarjeta';
+// Logo de cada franquicia, hecho con texto y CSS (sin imágenes).
+const LOGOS={
+ Visa:'<span class="fq fq-visa">VISA</span>',
+ Mastercard:'<span class="mc"><i></i><i></i></span>',
+ 'American Express':'<span class="fq fq-amex">AMERICAN<br>EXPRESS</span>',
+ 'Diners Club':'<span class="fq fq-din"><i></i>Diners Club</span>',
+ Discover:'<span class="fq fq-disc">DISC<i></i>VER</span>',
+ JCB:'<span class="fq fq-jcb"><i>J</i><i>C</i><i>B</i></span>',
+ UnionPay:'<span class="fq fq-up"><i>Union</i><i>Pay</i></span>',
+ Codensa:'<span class="fq fq-cod">CODENSA</span>'};
 // Colores de la tarjeta: primero el banco (si se reconoce por los primeros 6 números), si no, la franquicia.
 // Prefijos aproximados tomados de listas públicas no oficiales: para agregar un banco, suma su prefijo aquí.
 const TEMAS={
@@ -1012,11 +1031,15 @@ const TEMAS={
  Mastercard:['','linear-gradient(135deg,#3A3A3A,#111)','#fff'],
  'American Express':['','linear-gradient(135deg,#5AA9E6,#2E77BB)','#fff'],
  'Diners Club':['','linear-gradient(135deg,#8A9BAE,#3E4C5C)','#fff'],
+ Discover:['','linear-gradient(135deg,#FF8A3D,#C2410C)','#fff'],
+ JCB:['','linear-gradient(135deg,#1F6FB5,#0B3D6E)','#fff'],
+ UnionPay:['','linear-gradient(135deg,#D7263D,#1B4F8C)','#fff'],
+ Codensa:['','linear-gradient(135deg,#00A651,#00632F)','#fff'],
  Tarjeta:['','linear-gradient(135deg,#12352B,#1E7A5F 60%,#2FB383)','#fff']};
 const BIN_BANCO={'451308':'bancolombia','377847':'bancolombia','530371':'bancolombia','530373':'bancolombia','455986':'davivienda','491647':'davivienda','547130':'davivienda','552336':'davivienda','433460':'bogota','459419':'bbva'};
 function pintarTarjeta(d){const c=$('#tcard');if(!c)return;const fr=marca(d),bk=BIN_BANCO[d.slice(0,6)],t=TEMAS[bk]||TEMAS[fr]||TEMAS.Tarjeta;
  c.style.background=t[1];c.style.color=t[2];const b=$('#tcBank');if(b)b.textContent=t[0];
- const m=$('#tcBrand');if(m)m.innerHTML=fr==='Mastercard'?'<span class="mc" aria-label="Mastercard"><i></i><i></i></span>':fr==='Visa'?'<span style="font-style:italic;font-weight:800;font-size:1.25em;letter-spacing:.02em">VISA</span>':esc(fr==='Tarjeta'?'':fr)}
+ const m=$('#tcBrand');if(m)m.innerHTML=LOGOS[fr]||'';if(m)m.setAttribute('aria-label',fr==='Tarjeta'?'':fr)}
 function metErr(t){const e=$('#metErr');if(e){e.textContent=t;e.hidden=!t}}
 function payFail(msg){PU.step='fallo';PU.fallo=msg;PU.open=true;showPay()}
 function cargarPlanServidor(){return fetch('/api/plan',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.activo){PLAN_SRV=d.plan;PLAN={...d.plan,modo:'real'};store.set(PK,PLAN)}else PLAN_SRV=null}).catch(()=>{PLAN_SRV=null})}
