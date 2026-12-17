@@ -1,7 +1,6 @@
 import { handleAuth } from "@workos-inc/authkit-nextjs";
 import { cookies } from "next/headers";
-import { after } from "next/server";
-import { correoBienvenida, correoInicioSesion } from "@/lib/correo";
+import { conTiempo, correoBienvenida, correoInicioSesion } from "@/lib/correo";
 import {
   COOKIE_CALENDARIO,
   COOKIE_MOTIVO,
@@ -21,7 +20,7 @@ export const GET = handleAuth({
     const nombre = user.firstName || null;
     const creada = new Date(user.createdAt).getTime();
     const nueva = Number.isFinite(creada) && Date.now() - creada < 10 * 60 * 1000;
-    after(() => (nueva ? correoBienvenida(user.email, nombre) : correoInicioSesion(user.email, nombre)));
+    await conTiempo(nueva ? correoBienvenida(user.email, nombre) : correoInicioSesion(user.email, nombre));
 
     const tarro = await cookies();
     const anotar = (motivo: string) => {

@@ -22,7 +22,7 @@ const fechaCorta = (d: Date | number) =>
 
 let cartero: Transporter | null = null;
 function carteroGmail() {
-  const user = process.env.GMAIL_USER;
+  const user = process.env.GMAIL_USER?.trim();
   const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, "");
   if (!user || !pass) return null;
   cartero ??= nodemailer.createTransport({ service: "gmail", auth: { user, pass } });
@@ -57,17 +57,42 @@ function plantilla(o: { titulo: string; saludo: string; cuerpo: string; boton?: 
 const fila = (k: string, v: string) =>
   `<tr><td style="padding:8px 0;color:#5b6b66;border-bottom:1px solid #EEF2F0">${k}</td><td style="padding:8px 0;text-align:right;font-weight:700;border-bottom:1px solid #EEF2F0">${v}</td></tr>`;
 
-async function enviar(para: string, asunto: string, html: string, texto: string) {
+export type Resultado = { enviado: boolean; error?: string };
+async function enviar(para: string, asunto: string, html: string, texto: string): Promise<Resultado> {
   const c = carteroGmail();
-  if (!c || !correoValido(para)) return false;
+  if (!c) return { enviado: false, error: "faltan-claves" };
+  if (!correoValido(para)) return { enviado: false, error: "correo-no-valido" };
   try {
-    await c.sendMail({ from: `"Vendora" <${process.env.GMAIL_USER}>`, to: para, subject: asunto, html, text: texto });
-    return true;
+    await c.sendMail({ from: `"Vendora" <${process.env.GMAIL_USER?.trim()}>`, to: para, subject: asunto, html, text: texto });
+    return { enviado: true };
   } catch (e) {
-    // Sin datos personales en el registro: solo el tipo de error.
-    console.error("[correo] no se pudo enviar:", (e as Error)?.name || "error");
-    return false;
+    // Sin datos personales en el registro: solo el código del error (por ejemplo EAUTH = contraseña mala).
+    const codigo = String((e as { code?: string })?.code || (e as Error)?.name || "error");
+    console.error("[correo] no se pudo enviar:", codigo);
+    return { enviado: false, error: codigo };
   }
+}
+
+// Espera el envío, pero máximo unos segundos, para que entrar o pagar nunca se quede pegado.
+export const conTiempo = (p: Promise<Resultado>, ms = 5000) =>
+  Promise.race([p, new Promise<Resultado>((ok) => setTimeout(() => ok({ enviado: false, error: "tiempo" }), ms))]);
+
+// Estado de las claves (sin mostrarlas): sirve para revisar la configuración.
+export const estadoClaves = () => ({
+  usuario: !!process.env.GMAIL_USER,
+  usuarioEsCorreo: correoValido(process.env.GMAIL_USER?.trim()),
+  contrasena: !!process.env.GMAIL_APP_PASSWORD,
+  letrasContrasena: process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, "").length ?? 0,
+});
+
+// Correo de prueba: solo a la propia cuenta de quien inició sesión.
+export function correoPrueba(para: string, nombre?: string | null) {
+  const html = plantilla({
+    titulo: "Correo de prueba",
+    saludo: hola(nombre),
+    cuerpo: `<p style="margin:0">Si lees esto, los correos de Vendora están funcionando. ✅</p>`,
+  });
+  return enviar(para, "Prueba de correos de Vendora", html, "Si lees esto, los correos de Vendora están funcionando.");
 }
 
 const hola = (nombre?: string | null) => (nombre ? `Hola, <strong>${esc(nombre)}</strong>:` : "¡Hola!");
