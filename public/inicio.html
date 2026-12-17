@@ -9,12 +9,14 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var t=JSON.parse(localStorage.getItem('vendora.tema'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#F7F5F0,#0E1113);--card:light-dark(#fff,#161A1D);--line:light-dark(#E4E0D6,#272D32);
 --ink:light-dark(#17201C,#E9EDEB);--mut:light-dark(#55605A,#9BA6A1);--acc:light-dark(#0E6B52,#1E7A5F);--acc2:light-dark(#09503D,#24906F);--accT:light-dark(#0E6B52,#6BB89C);
 --side:light-dark(#12352B,#0A0D0F);--mint:#7FD3B0;--tile:light-dark(#E8ECF0,#1B2024);--g:light-dark(#E3F1EB,#142822);--gI:light-dark(#0B5944,#86CBB0);
 --lgA:light-dark(#0E6B52,#6BB89C);--lgB:light-dark(#12352B,#E9EDEB)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}

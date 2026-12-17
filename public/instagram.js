@@ -25,7 +25,8 @@
 #vendoraIg small{font-weight:500;font-size:12px;opacity:.7}
 #vendoraIg .ig-x{margin-left:4px;border:0;background:none;color:inherit;opacity:.45;font:700 16px/1 system-ui;cursor:pointer;padding:4px}
 #vendoraIg .ig-x:hover{opacity:.9}
-@media (prefers-color-scheme:dark){#vendoraIg{background:#1f2a26;color:#f1f5f3;border-color:rgba(255,255,255,.08)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #vendoraIg{background:#1f2a26;color:#f1f5f3;border-color:rgba(255,255,255,.08)}}
+:root[data-theme=dark] #vendoraIg{background:#1f2a26;color:#f1f5f3;border-color:rgba(255,255,255,.08)}
 
 @media (max-width:640px){#vendoraIg{padding:6px;left:12px;bottom:12px}#vendoraIg .ig-t,#vendoraIg .ig-x{display:none}#vendoraIg .ig-i{width:42px;height:42px}}
 @media print{#vendoraIg{display:none}}`;
