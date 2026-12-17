@@ -14,6 +14,10 @@ PostHog es el "contador de nuestro local": nos dice cuánta gente entra a Vendor
 | Pantallas más usadas | ¿Qué pantallas usan más? (inicio, clientes, inventario, cuentas…) |
 | Ajustes de inventario y mensajes a clientes | ¿Cuántas veces ajustan el inventario o le escriben a un cliente? |
 | Embudo de compra | ¿Cuántos escogen un plan, cuántos tocan Pagar y cuántos terminan pagando? |
+| Ventas por tipo de negocio | ¿Cuántas ventas y cuánta plata registra cada tipo (ropa, mascotas, cosmética…)? |
+| Plata vendida con Vendora cada semana | ¿Cuánta plata pasa por Vendora cada semana? (suma del total de las ventas) |
+| Camino de una cuenta nueva | De iniciar sesión → terminar la configuración → primera venta → pagar el plan: ¿dónde se quedan? |
+| Negocios activos por tipo | ¿Cuántos negocios de cada tipo vendieron al menos una vez en la semana? |
 
 Los datos pueden tardar un par de minutos en aparecer.
 
@@ -44,6 +48,18 @@ Además de visitas y clics (automáticos), la app manda estos eventos:
 | `asistente_minimizado` | Al tocar el botón "–" que achica la asesora a una bolita | desde dónde: bienvenida, entrar o app |
 | `instagram_clic` | Al tocar el botón de Instagram (@fourshipvendora), que solo sale en la bienvenida | desde dónde: bienvenida |
 
+## Datos del negocio (características)
+
+Cuando alguien entra con su cuenta, la app le pone a la persona en PostHog estas 3 características, y viajan con todos sus eventos. Así cualquier gráfica se puede separar por tipo de negocio o por plan:
+
+| Característica | Valores | Para qué sirve |
+|---|---|---|
+| `tipo_negocio` | ropa, mascotas, cosmetica… o `sin_escoger` | Comparar cómo usan Vendora los distintos tipos de negocio |
+| `plan` | negocio, prueba, prueba_vencida o `sin_plan` | Ver quién paga, quién está en la prueba gratis y a quién se le venció |
+| `configuracion_lista` | sí / no | Saber quién terminó la configuración inicial |
+
+Se actualizan solas: al entrar, al terminar la configuración, al cambiar el tipo en Configuración y al pagar. Se mandan con `vmetNegocio({...})` (en `/metricas.js`) y en el demo no se manda nada.
+
 Dentro del demo solo se mandan los eventos `demo_*` y `recorrido_*`: las ventas y clics de Moda Valentina no se cuentan como uso real.
 
 ## Privacidad
@@ -51,6 +67,7 @@ Dentro del demo solo se mandan los eventos `demo_*` y `recorrido_*`: las ventas 
 - **Nunca** mandamos nombres, correos ni celulares a PostHog.
 - Los textos de la página se ocultan y la grabación de pantalla está apagada.
 - A cada negocio se le reconoce solo por su id interno de la cuenta (WorkOS).
+- De cada negocio solo mandamos el tipo, el plan y si terminó la configuración. Nunca el nombre del negocio, la ciudad, ni nombres de clientes o productos.
 
 ## Cómo está hecho
 

@@ -1019,7 +1019,7 @@ function showPay(){const on=PU.open||!appAccess(),el=$('#pay');el.hidden=!on;doc
 function vmetPago(){if(window.vmet&&PLAN)vmet('pago_exitoso',{plan:PLAN.plan,ciclo:PLAN.ciclo,valor:PLAN.valor,modo:PLAN.modo})}
 function payDone(extra){PU.step='proc';PU.open=true;showPay();setTimeout(()=>{const pl=PLANES.find(p=>p.id===PU.plan)||PLANES[0];PLAN={plan:pl.id,ciclo:PU.ciclo,valor:planP(pl,PU.ciclo),nom:PU.nom,email:PU.email,neg:PU.neg,met:PU.met,...extra,fecha:new Date().toISOString(),ref:'VND-'+Date.now().toString(36).toUpperCase().slice(-6),modo:'prueba'};store.set(PK,PLAN);vmetPago();PU.step='ok';showPay()},PU.met==='nequi'?2600:1700)}
 // ---------- pagos: Wompi de verdad (si está activo) y modo de prueba ----------
-const PAGO={activo:false,real:false};let PLAN_SRV=null;
+const PAGO={activo:false,real:false};let PLAN_SRV=null;let PLAN_REV=false;
 const CANDADO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="margin-right:.35em"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const SEGURO_TXT=()=>PAGO.activo?'Pago protegido. Lo procesa Wompi, la pasarela de Bancolombia. Vendora nunca ve ni guarda los datos de tu tarjeta o de tu banco.':'Cuando el cobro esté activo, el pago lo procesa Wompi, la pasarela de Bancolombia. Vendora nunca guarda los datos de tu tarjeta o de tu banco.';
 const PASOS=n=>`<ol class="pasos" aria-label="Pasos del pago">${['Plan','Tus datos','Pago','Listo'].map((t,i)=>`<li class="${i+1<n?'hecho':i+1===n?'on':''}"${i+1===n?' aria-current="step"':''}><span>${i+1<n?'✓':i+1}</span>${t}</li>`).join('')}</ol>`;
@@ -1058,7 +1058,7 @@ function pintarTarjeta(d){const c=$('#tcard');if(!c)return;const fr=marca(d),bk=
  const m=$('#tcBrand');if(m)m.innerHTML=LOGOS[fr]||'';if(m)m.setAttribute('aria-label',fr==='Tarjeta'?'':fr)}
 function metErr(t){const e=$('#metErr');if(e){e.textContent=t;e.hidden=!t}}
 function payFail(msg){PU.step='fallo';PU.fallo=msg;PU.open=true;showPay()}
-function cargarPlanServidor(){return fetch('/api/plan',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.activo){PLAN_SRV=d.plan;PLAN={...d.plan,modo:d.plan.modo||'real'};store.set(PK,PLAN)}else PLAN_SRV=null}).catch(()=>{PLAN_SRV=null})}
+function cargarPlanServidor(){return fetch('/api/plan',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.activo){PLAN_SRV=d.plan;PLAN={...d.plan,modo:d.plan.modo||'real'};store.set(PK,PLAN)}else PLAN_SRV=null}).catch(()=>{PLAN_SRV=null}).finally(()=>{PLAN_REV=true;if(typeof metNegocio==='function')metNegocio()})}
 fetch('/api/pago/config',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d){PAGO.activo=!!d.activo;PAGO.real=!!d.real}}).catch(()=>{}).finally(()=>{const el=$('#pay');if(el)el.dataset.k='';if(typeof showPay==='function')showPay()});
 const cargarScript=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 async function pagarWompi(){PU.step='proc';PU.open=true;PU.procT='Abriendo el pago seguro…';PU.procS='Se abre la ventana de Wompi para que pagues con tarjeta, PSE, Nequi u otro medio.';showPay();
@@ -1494,6 +1494,7 @@ function render(keepFocus){
  if(keepFocus&&fid){const el=document.getElementById(fid);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
  {let salto=false;try{salto=sessionStorage.getItem('vendora.saltarSetup')==='1'}catch(e){}
   void salto;suPintar()}
+ metNegocio();
  showPay();
 }
 function route(){let h=location.hash.slice(1);if(h==='demo'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(e){}entrarDemo('bienvenida');return}if(GUIA.modo==='ayuda')cerrarGuia();if(h==='admin'){PU.skip=true;store.set('vendora.admin',true);PU.open=false;h='inicio';try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(e){}}if(h==='planes'){PU.open=true;if(PU.step==='ok')PU.step='planes'}const nx=VIEWS[h]?h:'inicio';if(nx!==cur){UI.q='';UI.editP=null;UI.editE=null;UI.editEmp=null}cur=nx;UI.confirmDel=null;UI.confirmReset=false;if(cur!=='venta')UI.ventaOk='';render();animView();window.scrollTo(0,0);if(window.vmet)vmet('pantalla_abierta',{pantalla:cur})}
@@ -1575,6 +1576,13 @@ function suHTML(){const p=suPaso(),solo=!!SU.solo,fin=p===8;
  <button type="button" class="btn2 sm" data-su="luego">${solo?'Ahora no':'Terminar después'}</button></div>
  ${solo||p>1?'':'<div class="note">Con tu cuenta, todo se guarda en la nube. Puedes cambiarlo después en Configuración.</div>'}</form>`}
 // Pinta el paso a paso sin borrar lo que la persona ya escribió
+// Métricas: solo 3 datos generales del negocio (nada personal), para separar las gráficas de PostHog por tipo de negocio.
+// Se mandan cuando cambian (al entrar, al terminar la configuración, al cambiar el tipo o al pagar). En el demo no.
+let MET_NEG='';
+function metNegocio(){if(DEMO.on||!window.VSES||!window.vmetNegocio||!NUBE.revisada||!PLAN_REV)return;
+ const c=D.cfg||{},plan=!PLAN?'sin_plan':PLAN.trial?(trialVencido()?'prueba_vencida':'prueba'):(PLAN.plan||'sin_plan');
+ const d={tipo_negocio:TIPOS[c.tipo]?c.tipo:'sin_escoger',plan,configuracion_lista:!!(c.setup&&c.setup.listo)};
+ const k=JSON.stringify(d);if(k===MET_NEG)return;MET_NEG=k;vmetNegocio(d)}
 function suPintar(){const ov=$('#setup');if(!ov)return;let salto=false;try{salto=sessionStorage.getItem('vendora.saltarSetup')==='1'}catch(e){}
  const lista=!window.VSES||NUBE.revisada,nec=lista&&suNecesita(),ver=lista&&!DEMO.on&&(SU.solo?true:nec&&!salto);
  const comp=lista&&!DEMO.on&&!nec&&!SU.solo&&!!D.cfg.negocio&&suFalta();
