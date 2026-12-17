@@ -33,7 +33,7 @@ Registrar una venta en 3 pasos (quién compra, qué lleva y cómo paga) y que to
 - **Vender en línea:** tienda física, MercadoLibre, Shopify y catálogo de WhatsApp e Instagram con un solo inventario, y estadísticas de pedidos en línea.
 - **Enviar pedidos:** comparar transportadoras, crear la guía, avisar al cliente y ver estadísticas de envíos.
 - **Conectar lo que ya usa:** WhatsApp (mensajes listos para sus clientes), Google Calendar (su agenda y las fechas que más venden), Excel y Google Sheets (cargar productos y clientes), su perfil de Instagram y su propia IA (Claude, ChatGPT u otra) para preguntarle cómo va el negocio. Solo aparece lo que funciona de verdad; las demás conexiones llegan una por una (ver "Qué sigue").
-- **Usarla fácil, a cualquier edad:** letra grande con un botón, botones grandes, modo claro y oscuro, funciona en el celular y tiene ayuda por WhatsApp (+57 310 626 3298) y una asesora de voz en todas las pantallas.
+- **Usarla fácil, a cualquier edad:** letra grande con un botón, botones grandes, modo claro y oscuro, funciona en el celular y tiene ayuda por WhatsApp (+57 310 626 3298 o +57 300 420 8511) y una asesora de voz en todas las pantallas.
 
 En el MVP se trabaja con datos propios del negocio. Las conexiones externas que aún no funcionan no se muestran: se hacen de verdad después, una por una.
 
