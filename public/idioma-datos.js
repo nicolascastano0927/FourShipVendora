@@ -509,6 +509,14 @@ Prueba gratis||Free trial||Teste grátis||Essai gratuit
 / {} días||/ {} days||/ {} dias||/ {} jours
 Ventas, clientes e inventario||Sales, customers and inventory||Vendas, clientes e estoque||Ventes, clients et stock
 Sin tarjeta, con tu cuenta||No card, with your account||Sem cartão, com sua conta||Sans carte, avec ton compte
+Desbloquear con el plan {}||Unlock with the {} plan||Desbloquear com o plano {}||Débloquer avec le forfait {}
+Disponible con el plan {}.||Available with the {} plan.||Disponível com o plano {}.||Disponible avec le forfait {}.
+Desbloquear||Unlock||Desbloquear||Débloquer
+Recomendaciones de hoy||Today’s recommendations||Recomendações de hoje||Conseils du jour
+Clientes que se están yendo y grupos||Customers who are leaving and groups||Clientes que estão indo embora e grupos||Clients qui partent et groupes
+Lo más vendido y calendario de ventas||Best sellers and sales calendar||Mais vendidos e calendário de vendas||Meilleures ventes et calendrier des ventes
+Mensajes listos por WhatsApp||Ready-made WhatsApp messages||Mensagens prontas por WhatsApp||Messages WhatsApp prêts
+Pedir al proveedor en un toque||Order from your supplier in one tap||Pedir ao fornecedor com um toque||Commander au fournisseur en un geste
 Activar el plan {}||Activate the {} plan||Ativar o plano {}||Activer le forfait {}
 {} es del plan {}||{} is part of the {} plan||{} faz parte do plano {}||{} fait partie du forfait {}
 En la prueba gratis puedes usar Inicio, Ventas, Clientes e Inventario. Activa el plan para desbloquear todo.||In the free trial you can use Home, Sales, Customers and Inventory. Activate the plan to unlock everything.||No teste grátis você pode usar Início, Vendas, Clientes e Estoque. Ative o plano para desbloquear tudo.||Pendant l’essai gratuit tu peux utiliser Accueil, Ventes, Clients et Stock. Active le forfait pour tout débloquer.
