@@ -24,7 +24,7 @@
       b.target = '_blank';
       b.rel = 'noopener';
       b.textContent = 'Escribir por WhatsApp a Vendora';
-      b.style.cssText = 'position:fixed;right:20px;bottom:150px;z-index:2147483646;background:#25D366;color:#06281a;font:700 15px/1.2 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)';
+      b.style.cssText = 'position:fixed;right:20px;bottom:160px;z-index:2147483646;background:#25D366;color:#06281a;font:700 15px/1.2 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)';
       b.addEventListener('click', () => setTimeout(() => b.remove(), 300));
       document.body.appendChild(b);
     }
@@ -90,6 +90,45 @@
     return true;
   }
 
+
+  // Botón más llamativo (idea del socio): brillo que late, saltito y un globito de saludo la primera vez.
+  const SALUDO_CSS = '.voz-saludo{position:fixed;right:24px;bottom:152px;z-index:2147483646;max-width:270px;display:flex;flex-direction:column;gap:.25em;padding:.9em 2.2em .9em 1em;border-radius:16px 16px 4px 16px;background:linear-gradient(135deg,#1E7A5F,#12352B);color:#fff;font:15px/1.35 system-ui,sans-serif;box-shadow:0 16px 40px -10px rgba(0,0,0,.6),0 0 0 1px rgba(95,211,168,.5);opacity:0;transform:translateY(14px) scale(.9);transform-origin:100% 100%;transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none}'
+    + '.voz-saludo.ver{opacity:1;transform:none;pointer-events:auto}.voz-saludo b{font-size:1.05em}.voz-saludo span{color:#D7F5E8}'
+    + '.voz-saludo::after{content:"";position:absolute;right:26px;bottom:-8px;border:8px solid transparent;border-top-color:#12352B;border-bottom:0}'
+    + '.voz-x{position:absolute;top:.35em;right:.45em;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.1em;line-height:1;cursor:pointer}.voz-x:hover{background:rgba(255,255,255,.25)}'
+    + '@media(prefers-reduced-motion:reduce){.voz-saludo{transition:opacity .2s}}';
+
+  function llamativo(a) {
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let tocado = false;
+    a.addEventListener('click', () => { tocado = true; });
+    const CSS = '.launcher,button.w-12.h-12.rounded-full{position:relative;transition:transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 0 2px rgba(95,211,168,.6),0 12px 30px -8px rgba(30,122,95,.7);' + (quieto ? '' : 'animation:vLatido 2.6s ease-in-out infinite,vSalta 7s ease-in-out 2s infinite;') + '}'
+      + '.launcher:hover,button.w-12.h-12.rounded-full:hover{transform:translateY(-4px) scale(1.04);animation-play-state:paused}'
+      + '.launcher button{transition:transform .2s,filter .2s}.launcher button:hover{transform:scale(1.06);filter:brightness(1.12)}.launcher button:active{transform:scale(.94)}'
+      + '@keyframes vLatido{0%,100%{box-shadow:0 0 0 2px rgba(95,211,168,.55),0 0 0 0 rgba(95,211,168,.5),0 12px 30px -8px rgba(30,122,95,.7)}60%{box-shadow:0 0 0 2px rgba(95,211,168,.95),0 0 0 16px rgba(95,211,168,0),0 12px 30px -8px rgba(30,122,95,.7)}}'
+      + '@keyframes vSalta{0%,88%,100%{translate:0 0}91%{translate:0 -8px}94%{translate:0 0}96%{translate:0 -4px}}';
+    let n = 0;
+    const t = setInterval(() => {
+      const sr = a.shadowRoot; n++;
+      if (sr && !sr.getElementById('vEstilo')) { const st = document.createElement('style'); st.id = 'vEstilo'; st.textContent = CSS; sr.appendChild(st); }
+      if (sr && sr.querySelector('.launcher,button.w-12.h-12.rounded-full')) { clearInterval(t); saludo(); }
+      else if (n > 120) clearInterval(t);
+    }, 500);
+    function saludo() {
+      if (sessionStorage.getItem('vendora.saludoVoz') || pagina === 'iniciar_sesion') return;
+      if (!document.getElementById('vozSaludoCss')) { const st = document.createElement('style'); st.id = 'vozSaludoCss'; st.textContent = SALUDO_CSS; document.head.appendChild(st); }
+      const g = document.createElement('div'); g.className = 'voz-saludo'; g.setAttribute('role', 'status');
+      g.innerHTML = '<button class="voz-x" type="button" aria-label="Cerrar">×</button><b>👋 ¿Tienes dudas?</b><span>' + (pagina === 'app' ? 'Habla con la asesora de Vendora: te ayuda con tu plan, el pago o cómo usar la app 🎙️' : 'Habla con la asesora de Vendora y te ayuda a escoger tu plan 🎙️') + '</span>';
+      document.body.appendChild(g);
+      const quitar = () => { g.classList.remove('ver'); sessionStorage.setItem('vendora.saludoVoz', '1'); setTimeout(() => g.remove(), 400); };
+      setTimeout(() => { if (tocado) { g.remove(); return; } g.classList.add('ver'); }, 2500);
+      setTimeout(quitar, 14000);
+      g.querySelector('.voz-x').addEventListener('click', quitar);
+      a.addEventListener('click', quitar);
+      a.addEventListener('elevenlabs-convai:call', quitar);
+    }
+  }
+
   function montar() {
     // Si la asesora mandó a la persona a pagar desde otra página, aquí se abre el plan que pidió.
     if (pagina === 'app') {
@@ -117,6 +156,7 @@
       e.detail.config.clientTools = { redirigir };
     });
     document.body.appendChild(w);
+    llamativo(w);
 
     if (!document.querySelector('script[src*="convai-widget-embed"]')) {
       const s = document.createElement('script');
