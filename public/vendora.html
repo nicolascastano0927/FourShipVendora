@@ -1089,7 +1089,7 @@ document.addEventListener('input',e=>{const t=e.target,id=t.id;
  else if(id==='cardExp'){let d=t.value.replace(/\D/g,'').slice(0,4);if(d.length>2)d=d.slice(0,2)+'/'+d.slice(2);t.value=d;const x=$('#tcExp');if(x)x.textContent=d||'MM/AA';metErr('')}
  else if(id==='cardName'){const x=$('#tcName');if(x)x.textContent=t.value.toUpperCase()||'TU NOMBRE'}
  else if(id==='cardCvv'||id==='docNum'||id==='nequiCel'){t.value=t.value.replace(/\D/g,'');metErr('')}});
-const seguroHTML=()=>`<div class="seguro">${CANDADO}<span>${SEGURO_TXT()}</span></div><div class="note" style="margin-top:.6em;text-align:center">¿Dudas con el pago? Habla con la asesora (abajo a la derecha) o escríbenos por <a href="https://wa.me/573106263298?text=Hola%2C%20tengo%20una%20duda%20con%20el%20pago%20de%20Vendora" target="_blank" rel="noopener" style="color:inherit;font-weight:700">WhatsApp: +57 310 626 3298</a></div>`;
+const seguroHTML=()=>`<div class="seguro">${CANDADO}<span>${SEGURO_TXT()}</span></div><div class="note" style="margin-top:.6em;text-align:center">¿Dudas con el pago? Habla con la asesora (abajo a la derecha) o escríbenos por WhatsApp: <a href="https://wa.me/573106263298?text=Hola%2C%20tengo%20una%20duda%20con%20el%20pago%20de%20Vendora" target="_blank" rel="noopener" style="color:inherit;font-weight:700">+57 310 626 3298</a> o <a href="https://wa.me/573004208511?text=Hola%2C%20tengo%20una%20duda%20con%20el%20pago%20de%20Vendora" target="_blank" rel="noopener" style="color:inherit;font-weight:700">+57 300 420 8511</a></div>`;
 {const _al=window.alSesion;window.alSesion=()=>{return cargarPlanServidor().finally(()=>{const el=$('#pay');if(el)el.dataset.k='';if(_al)_al();else showPay()})}}
 
 // ---------- menú de tres rayitas (izquierda) ----------

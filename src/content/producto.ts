@@ -199,6 +199,9 @@ export const producto = {
   whatsapp: {
     numero: "+57 310 626 3298",
     enlace: "573106263298",
+    // Segundo número de ayuda (se muestran los dos).
+    numero2: "+57 300 420 8511",
+    enlace2: "573004208511",
     mensajePrueba: "Hola, quiero probar Vendora 30 días gratis",
   },
 

@@ -6,7 +6,7 @@
   window.__vendoraVoz = true;
 
   const AGENTE = 'agent_9001ma21m5eze9ss2qdw3g20pmh9';
-  const WSP = '573106263298'; // WhatsApp de ayuda: +57 310 626 3298
+  const WSP = '573106263298'; // WhatsApp de ayuda: +57 310 626 3298 (también +57 300 420 8511)
   const ruta = location.pathname;
   const pagina = ruta.startsWith('/app') ? 'app' : ruta.startsWith('/entrar') ? 'iniciar_sesion' : 'bienvenida';
   const enInicio = pagina === 'bienvenida';
@@ -42,7 +42,7 @@
       const w = window.open(link, '_blank', 'noopener');
       botonWhatsApp(link);
       return (w ? 'Listo: Abrí WhatsApp en otra pestaña.' : 'El navegador no dejó abrir WhatsApp solo.')
-        + ' También dejé un botón verde en la pantalla. El número es +57 310 626 3298.';
+        + ' También dejé un botón verde en la pantalla. Los números son +57 310 626 3298 y +57 300 420 8511.';
     }
 
     if (destino === 'pagar') {
