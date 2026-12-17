@@ -1,5 +1,7 @@
 import { handleAuth } from "@workos-inc/authkit-nextjs";
 import { cookies } from "next/headers";
+import { after } from "next/server";
+import { correoBienvenida, correoInicioSesion } from "@/lib/correo";
 import {
   COOKIE_CALENDARIO,
   COOKIE_MOTIVO,
@@ -14,6 +16,13 @@ import {
 export const GET = handleAuth({
   returnPathname: "/app",
   onSuccess: async ({ user, oauthTokens, authenticationMethod }) => {
+    // Correo: bienvenida si la cuenta es nueva (creada hace menos de 10 minutos); si no, aviso de inicio de sesión.
+    // Se manda después de responder, así entrar no se demora.
+    const nombre = user.firstName || null;
+    const creada = new Date(user.createdAt).getTime();
+    const nueva = Number.isFinite(creada) && Date.now() - creada < 10 * 60 * 1000;
+    after(() => (nueva ? correoBienvenida(user.email, nombre) : correoInicioSesion(user.email, nombre)));
+
     const tarro = await cookies();
     const anotar = (motivo: string) => {
       tarro.set(COOKIE_MOTIVO, motivo, opcionesCookie);

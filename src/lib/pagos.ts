@@ -35,7 +35,16 @@ export const COOKIE_PLAN = "vd-plan"; // plan pagado y confirmado con Wompi
 const UN_DIA = 60 * 60 * 24;
 const UN_ANO = UN_DIA * 400;
 
-export type PagoPendiente = { usuario: string; referencia: string; centavos: number; plan: PlanId; ciclo: Ciclo };
+export type PagoPendiente = {
+  usuario: string;
+  referencia: string;
+  centavos: number;
+  plan: PlanId;
+  ciclo: Ciclo;
+  correo?: string; // a dónde mandar la confirmación de compra (lo escribe la persona al pagar)
+  nombre?: string;
+  negocio?: string;
+};
 export type PlanPagado = {
   usuario: string;
   plan: PlanId;

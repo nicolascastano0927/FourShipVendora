@@ -1003,7 +1003,7 @@ function payHTML(){
  <div class="row" style="align-items:flex-start;gap:1.2em">
  <form id="payForm" class="card col" style="flex:2 1 380px;gap:1em"><h2 style="margin:0;font-size:1.3em">${reveal('Tus datos')}</h2><div class="fgrid">
  <label><span class="note">Tu nombre *</span><input class="in" name="nom" required autocomplete="name" value="${esc(PU.nom)}"></label>
- <label><span class="note">Correo *</span><input class="in" type="email" name="email" required autocomplete="email" inputmode="email" value="${esc(PU.email)}"></label>
+ <label><span class="note">Correo * <span class="mut">(te llega la confirmación de compra)</span></span><input class="in" type="email" name="email" required autocomplete="email" inputmode="email" value="${esc(PU.email)}"></label>
  <label><span class="note">Nombre del negocio</span><input class="in" name="neg" value="${esc(PU.neg)}"></label></div>
  ${PAGO.activo?`<h2 style="margin:.2em 0 0;font-size:1.1em">Así puedes pagar</h2><div class="metlogos">${METODOS.filter(m=>m[0]!=='breb').map(m=>`<span>${appIcon(m[0],30)}${m[1]}</span>`).join('')}</div><div class="note">Al continuar se abre la ventana segura de Wompi y ahí escoges cómo pagar.</div>${PAGO.real?'':'<div class="pw-ayuda"><strong>Modo de prueba:</strong> Usa las tarjetas de prueba de Wompi, no se cobra plata de verdad.</div>'}`:`<h2 style="margin:.2em 0 0;font-size:1.1em">¿Cómo quieres pagar?</h2><div class="pw-met">${METODOS.map(m=>`<label><input type="radio" name="met" value="${m[0]}"${PU.met===m[0]?' checked':''}>${appIcon(m[0],40)}<span><strong>${m[1]}</strong><span class="note" style="display:block">${m[2]}</span></span></label>`).join('')}</div>${link?'<div class="note">Te llevamos a la página segura de pagos para terminar.</div>':prueba}`}
  <div><button class="btn" type="submit" style="font-size:1.05em">${PAGO.activo?CANDADO+'Ir a pagar '+fmt(val):'Continuar'}</button></div>${seguroHTML()}</form>${resumen}</div></div>`;
@@ -1062,7 +1062,7 @@ function cargarPlanServidor(){return fetch('/api/plan',{cache:'no-store'}).then(
 fetch('/api/pago/config',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d){PAGO.activo=!!d.activo;PAGO.real=!!d.real}}).catch(()=>{}).finally(()=>{const el=$('#pay');if(el)el.dataset.k='';if(typeof showPay==='function')showPay()});
 const cargarScript=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 async function pagarWompi(){PU.step='proc';PU.open=true;PU.procT='Abriendo el pago seguro…';PU.procS='Se abre la ventana de Wompi para que pagues con tarjeta, PSE, Nequi u otro medio.';showPay();
- try{const r=await fetch('/api/pago/iniciar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:PU.plan,ciclo:PU.ciclo})});
+ try{const r=await fetch('/api/pago/iniciar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:PU.plan,ciclo:PU.ciclo,correo:PU.email,nombre:PU.nom,negocio:PU.neg})});
   if(r.status===401){PU.step='login';showPay();return}if(!r.ok)throw new Error('iniciar');const d=await r.json();
   await cargarScript('https://checkout.wompi.co/widget.js');
   try{sessionStorage.setItem('vendora.wompi','1')}catch(e){}

@@ -13,6 +13,8 @@ import {
   wompi,
 } from "@/lib/pagos";
 import { guardarPlan } from "@/lib/planes";
+import { after } from "next/server";
+import { correoCompra } from "@/lib/correo";
 
 type TransaccionWompi = {
   id: string;
@@ -87,6 +89,10 @@ export const GET = async (request: Request) => {
   await guardarPlan(plan);
   tarro.set(COOKIE_PLAN, await cerrar(plan, TTL_PLAN), opcionesCookie(TTL_PLAN));
   tarro.delete(COOKIE_PAGO);
+  // Recibo por correo (una sola vez: el pago pendiente ya se borró). Se manda después de responder.
+  const para = pendiente.correo || user.email;
+  const nombre = pendiente.nombre || user.firstName || null;
+  after(() => correoCompra(para, { ...plan, nombre, negocio: pendiente.negocio }));
   const { usuario: _u, ...visible } = plan;
   void _u;
   return Response.json({ estado: "APPROVED", plan: visible }, { headers: sinCache });
