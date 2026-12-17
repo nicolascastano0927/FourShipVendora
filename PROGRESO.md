@@ -8,7 +8,7 @@ Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver
 - [x] Pantalla principal (tiempo de producto) — `/coding-agent`
 - [x] Capa 3 · Datos reales (Supabase) — `/capa-3-datos` · Datos en 8 tablas (negocios, productos, clientes, ventas, venta_productos, movimientos_inventario, gastos, mensajes), cada negocio ve solo lo suyo
 - [ ] Capa 4 · Métricas (PostHog) — `/capa-4-metricas` · Construida: PostHog instalado, 4 eventos y panel "Vendora: cómo usan la app" (ver `docs/metricas.md`). Falta verla funcionando en el link publicado.
-- [ ] Capa 5 · Agente de voz (ElevenLabs) — `/capa-5-voz`
+- [ ] Capa 5 · Agente de voz (ElevenLabs) — `/capa-5-voz` · Construida: "Asistente de Vendora" (voz de Estefanía, tono amable, solo habla de Vendora, no inventa, da el WhatsApp de ayuda 300 420 8511), 4 pruebas pasadas y burbuja en la bienvenida. Falta probarla en el link publicado.
 - [ ] Pitch — `/pitch`
 
 ## Link publicado
