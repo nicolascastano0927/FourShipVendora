@@ -907,9 +907,9 @@ function igCard(x){const u=D.cfg.ig||'';
 
 // ---------- planes y pago (pantalla antes de la app) ----------
 const PLANES=[
- {id:'emprende',n:'Emprende',p:69900,d:'Para empezar a ordenar tu negocio.',f:['Ventas, clientes e inventario','Cuentas y balance del mes','Importar y exportar en Excel y PDF']},
- {id:'negocio',n:'Negocio',p:129900,rec:1,d:'Para manejar todo en un solo lugar.',f:['Todo lo de Emprende','Gastos, recibos y empleados','Recomendaciones según tus números','Estudio de mercado y competencia','Mensajes a clientes por WhatsApp']},
- {id:'crece',n:'Crece',p:249900,d:'Para vender en varios canales.',f:['Todo lo de Negocio','Ventas por canal y control de envíos','Tu agenda de Google Calendar','Tu perfil de Instagram en tu app']}];
+ {id:'emprende',n:'Emprende',p:49900,d:'Para empezar a ordenar tu negocio.',f:['Ventas, clientes e inventario','Cuentas y balance del mes','Importar y exportar en Excel y PDF']},
+ {id:'negocio',n:'Negocio',p:99900,rec:1,d:'Para manejar todo en un solo lugar.',f:['Todo lo de Emprende','Gastos, recibos y empleados','Recomendaciones según tus números','Estudio de mercado y competencia','Mensajes a clientes por WhatsApp']},
+ {id:'crece',n:'Crece',p:179900,d:'Para vender en varios canales.',f:['Todo lo de Negocio','Ventas por canal y control de envíos','Tu agenda de Google Calendar','Tu perfil de Instagram en tu app']}];
 // Para cobrar de verdad: crea en Wompi o Mercado Pago un link de pago por plan y pégalo aquí.
 // Como página de regreso pon: https://four-ship-vendora.vercel.app/app?pago=ok&plan=<id>&ciclo=<mes|anual>
 // Mientras estén vacíos, el pago se simula (modo de prueba).
@@ -1067,7 +1067,7 @@ document.addEventListener('input',e=>{const t=e.target,id=t.id;
  else if(id==='cardExp'){let d=t.value.replace(/\D/g,'').slice(0,4);if(d.length>2)d=d.slice(0,2)+'/'+d.slice(2);t.value=d;const x=$('#tcExp');if(x)x.textContent=d||'MM/AA';metErr('')}
  else if(id==='cardName'){const x=$('#tcName');if(x)x.textContent=t.value.toUpperCase()||'TU NOMBRE'}
  else if(id==='cardCvv'||id==='docNum'||id==='nequiCel'){t.value=t.value.replace(/\D/g,'');metErr('')}});
-const seguroHTML=()=>`<div class="seguro">${CANDADO}<span>${SEGURO_TXT()}</span></div>`;
+const seguroHTML=()=>`<div class="seguro">${CANDADO}<span>${SEGURO_TXT()}</span></div><div class="note" style="margin-top:.6em;text-align:center">¿Dudas con el pago? Habla con la asesora (abajo a la derecha) o escríbenos por <a href="https://wa.me/573106263298?text=Hola%2C%20tengo%20una%20duda%20con%20el%20pago%20de%20Vendora" target="_blank" rel="noopener" style="color:inherit;font-weight:700">WhatsApp: +57 310 626 3298</a></div>`;
 {const _al=window.alSesion;window.alSesion=()=>{return cargarPlanServidor().finally(()=>{const el=$('#pay');if(el)el.dataset.k='';if(_al)_al();else showPay()})}}
 
 // ---------- menú de tres rayitas (izquierda) ----------
@@ -1789,5 +1789,6 @@ fetch('/api/yo',{redirect:'manual',cache:'no-store'}).then(r=>r.ok?r.json():null
  const s=document.getElementById('salir');s.hidden=false;s.addEventListener('click',()=>{if(window.vmetSalir)vmetSalir()});
 }).catch(()=>{});
 </script>
+<script src="/asistente.js" defer></script>
 </body>
 </html>

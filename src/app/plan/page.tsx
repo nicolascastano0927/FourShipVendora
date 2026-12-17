@@ -17,7 +17,7 @@ const resumen = [
 ];
 
 const ingresos = [
-  ["Mensualidad", "Planes Empieza, Crece y Pro según funciones y tamaño", "$149.000 a $299.000", "Mes 1"],
+  ["Mensualidad", "Planes Emprende, Negocio y Crece según funciones y tamaño", "$49.900 a $179.900 al mes ($499.000 a $1.799.000 al año)", "Mes 1"],
   ["Envíos", "Tarifa por volumen con agregadores y un margen pequeño por guía", "Por validar con agregadores", "Mes 3"],
   ["Mensajes masivos", "API oficial de WhatsApp cobrada al costo (unos US$0,0125 por mensaje de marketing en Colombia)", "Sin margen: es un servicio", "Mes 3"],
   ["Punto de venta y factura", "Sistema completo con factura electrónica de un proveedor autorizado", "Incluido en Pro", "Mes 8 a 18"],
