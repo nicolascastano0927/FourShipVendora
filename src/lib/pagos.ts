@@ -6,7 +6,7 @@ import { sealData, unsealData } from "iron-session";
 // Para activar el cobro real, en Vercel van WOMPI_PUBLIC_KEY y WOMPI_INTEGRITY_SECRET
 // (pub_test_… para pruebas, pub_prod_… para cobrar de verdad). Nunca en el código.
 
-export const PRECIOS = { emprende: 49900, negocio: 99900, crece: 179900 } as const;
+export const PRECIOS = { negocio: 99900 } as const; // un solo plan con todas las funciones
 export type PlanId = keyof typeof PRECIOS;
 export type Ciclo = "mes" | "anual";
 export const esPlan = (p: unknown): p is PlanId => typeof p === "string" && p in PRECIOS;

@@ -99,10 +99,9 @@ Pronto llegarán más conexiones, una por una: Shopify, MercadoLibre, transporta
 Tus datos son tuyos y privados: solo tú ves tu negocio. Cada negocio ve únicamente su propia información. Entras con tu cuenta de Google, Apple, Microsoft o GitHub, y Vendora nunca te pide contraseñas de otras apps. Al registrar un cliente, la app pide su autorización para el manejo de datos, como dice la Ley 1581 de protección de datos en Colombia. Puedes sacar tus datos en Excel o PDF cuando quieras.
 
 ### 5. ¿Cuánto cuesta y puedo cancelar cuando quiera?
-Hay tres planes. Los precios son en pesos colombianos, con IVA incluido. Si pagas el año completo, pagas 10 meses y te regalan 2:
-- **Emprende: $49.900 al mes o $499.000 al año.** Para empezar: inicio con cómo va el mes, registrar ventas, clientes agrupados solos, inventario con alertas, cuentas y balance del mes, importar y exportar en Excel y PDF, y el asistente de voz.
-- **Negocio (el recomendado): $99.900 al mes o $999.000 al año.** Todo lo de Emprende, más gastos, recibos y empleados, recomendaciones según tus números, mensajes a clientes por WhatsApp, pedir al proveedor por WhatsApp o correo, y estudio de mercado y competencia.
-- **Crece: $179.900 al mes o $1.799.000 al año.** Todo lo de Negocio, más ventas por canal, control de envíos, Google Calendar, tu perfil de Instagram, tu propia IA conectada (Claude, ChatGPT u otra) y las conexiones nuevas primero. Es el plan con todas las funciones.
+Hay un solo plan con todas las funciones. Los precios son en pesos colombianos, con IVA incluido:
+- **Prueba gratis: 7 días con todas las funciones, sin tarjeta.** Cuando termina, hay que pagar el plan Negocio para seguir usando Vendora. Los datos quedan guardados.
+- **Negocio: $99.900 al mes o $999.000 al año** (si pagas el año completo, pagas 10 meses y te regalan 2). Trae todo: ventas, clientes, inventario con pedido al proveedor, gastos y empleados, cuentas y recomendaciones, mensajes por WhatsApp, estudio de mercado, ventas por canal y envíos, Google Calendar, Instagram, tu propia IA conectada, Excel y PDF y el asistente de voz.
 
 Se paga con tarjeta de crédito o débito, PSE, Nequi o Bre-B. El pago lo procesa Wompi, la pasarela de Bancolombia, y Vendora nunca ve ni guarda los datos de tu tarjeta.
 Para cancelar, o si tienes dudas o problemas con un cobro, escríbenos por WhatsApp al +57 310 626 3298 o al +57 300 420 8511 y te ayudamos.

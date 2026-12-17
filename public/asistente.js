@@ -11,7 +11,7 @@
   const ruta = location.pathname;
   const pagina = ruta.startsWith('/app') ? 'app' : ruta.startsWith('/entrar') ? 'iniciar_sesion' : 'bienvenida';
   const enInicio = pagina === 'bienvenida';
-  const PLANES = ['emprende', 'negocio', 'crece'];
+  const PLANES = ['negocio'];
   const SECCIONES = { video: 'video', funciones: 'funciones', calculadora: 'calculadora', preguntas: 'preguntas', planes: 'precios' };
 
   const ir = (url) => setTimeout(() => { location.href = url; }, 1800); // deja que la asesora termine su frase

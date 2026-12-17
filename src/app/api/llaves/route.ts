@@ -1,9 +1,6 @@
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import { supabaseServidor } from "@/lib/supabase";
 import { MAX_LLAVES, crearLlave, huellaDe } from "@/lib/llaves";
-import { cookies } from "next/headers";
-import { COOKIE_PLAN } from "@/lib/pagos";
-import { SOLO_CRECE, nivelServidor, sinPlan } from "@/lib/planes";
 
 // Las llaves de conexión de la IA de cada negocio (pantalla Conexiones → "Conecta tu IA").
 // Solo con sesión de WorkOS, y cada negocio ve y borra solo las suyas.
@@ -34,8 +31,6 @@ export const GET = async () => {
 export const POST = async (req: Request) => {
   const p = await preparar();
   if (p.fallo) return p.fallo;
-  // Conectar tu propia IA viene solo en el plan Crece.
-  if ((await nivelServidor(p.user.id, (await cookies()).get(COOKIE_PLAN)?.value)) < SOLO_CRECE) return sinPlan(sinCache);
   let nombre = "Mi IA";
   try {
     const b = await req.json();

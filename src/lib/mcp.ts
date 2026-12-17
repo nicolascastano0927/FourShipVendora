@@ -3,7 +3,6 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { z } from "zod";
 import { supabaseServidor } from "@/lib/supabase";
 import { llaveDelEncabezado, negocioDeLlave } from "@/lib/llaves";
-import { SOLO_CRECE, nivelServidor, sinPlan } from "@/lib/planes";
 import {
   GRUPOS,
   clientesPorGrupo,
@@ -145,8 +144,6 @@ export async function atenderMcp(req: Request, llaveDelLink?: string): Promise<R
 
   const userId = await negocioDeLlave(db, llave);
   if (!userId) return noPermiso();
-  // Conectar tu propia IA viene solo en el plan Crece: si el plan bajó o venció, la llave deja de servir.
-  if ((await nivelServidor(userId)) < SOLO_CRECE) return sinPlan(sinCache);
 
   // Los datos se leen una sola vez por pedido, y solo si alguna herramienta los necesita.
   let datos: Promise<Datos> | null = null;

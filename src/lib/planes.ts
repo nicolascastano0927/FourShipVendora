@@ -1,4 +1,4 @@
-import { TTL_PLAN, abrir, esCiclo, esPlan, wompi, type PlanPagado } from "@/lib/pagos";
+import { esCiclo, esPlan, type PlanPagado } from "@/lib/pagos";
 import { supabaseServidor } from "@/lib/supabase";
 
 // El "libro de recibos" de Vendora en Supabase (tabla planes_pagados).
@@ -72,24 +72,3 @@ export async function planVigente(usuario: string): Promise<PlanPagado | null | 
     modo: data.modo === "real" ? "real" : "prueba",
   };
 }
-
-// ---------- qué trae cada plan (el servidor también lo revisa) ----------
-// 1 Emprende · 2 Negocio · 3 Crece (todo). Debe coincidir con NIV en public/vendora.html.
-export const NIVEL = { emprende: 1, negocio: 2, crece: 3 } as const;
-export const SOLO_CRECE = 3; // tu propia IA conectada y Google Calendar
-
-// Nivel del plan vigente de una persona (0 = sin plan).
-// Mientras el cobro con Wompi esté apagado (modo de prueba), los pagos solo se simulan en el
-// navegador y no quedan en el servidor: ahí la app es la que decide y el servidor no bloquea.
-export async function nivelServidor(usuario: string, cookiePlan?: string): Promise<number> {
-  if (!wompi()) return SOLO_CRECE;
-  let p: PlanPagado | null | undefined = await planVigente(usuario);
-  if (!p && cookiePlan) {
-    const r = await abrir<PlanPagado>(cookiePlan, TTL_PLAN);
-    if (r && r.usuario === usuario && r.vence > Date.now()) p = r;
-  }
-  return p ? NIVEL[p.plan] : 0;
-}
-
-export const sinPlan = (headers: HeadersInit) =>
-  Response.json({ error: "Esto viene en el plan Crece. Mejora tu plan para usarlo.", plan: "crece" }, { status: 403, headers });

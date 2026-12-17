@@ -11,7 +11,7 @@ export const producto = {
     titulo: "Tus clientes vuelven. Tus ventas crecen.",
     texto:
       "Vendora junta todo tu negocio en un solo lugar: registras tus ventas en 3 pasos y se actualizan solos el inventario, tus clientes y tus cuentas. Le escribe por WhatsApp a quien dejó de comprar, vende en MercadoLibre y Shopify con un solo inventario y envía tus pedidos a domicilio.",
-    botonPrincipal: "Probar 30 días con acompañamiento",
+    botonPrincipal: "Probar 7 días gratis",
     botonSecundario: "Ver la app",
     confianza: "Sin contratos de permanencia · Te lo instalamos en tu negocio · Soporte por WhatsApp",
     // Tarjeta de ejemplo (tienda ficticia).
@@ -134,30 +134,16 @@ export const producto = {
       {
         nombre: "Prueba gratis",
         precio: 0,
-        texto: "30 días con acompañamiento para conocer Vendora",
-        incluye: ["Todas las funciones del plan Negocio", "Te visitamos y cargamos tus datos", "Sin tarjeta y sin compromiso"],
-        destacado: "",
-      },
-      {
-        nombre: "Emprende",
-        precio: 49900,
-        texto: "Para empezar a ordenar tu negocio",
-        incluye: ["Inicio con cómo va tu mes", "Registrar ventas en 3 pasos", "Clientes agrupados solos", "Inventario con alertas de agotado", "Cuentas y balance del mes", "Importar y exportar en Excel y PDF", "Asistente de voz para tus dudas"],
+        texto: "7 días con todas las funciones para conocer Vendora",
+        incluye: ["Todas las funciones de Vendora", "Sin tarjeta y sin compromiso", "Al terminar, pagas para seguir"],
         destacado: "",
       },
       {
         nombre: "Negocio",
         precio: 99900,
-        texto: "Para manejar todo en un solo lugar",
-        incluye: ["Todo lo de Emprende", "Gastos, recibos y empleados", "Recomendaciones según tus números", "Mensajes a clientes por WhatsApp", "Pedir al proveedor por WhatsApp o correo", "Estudio de mercado y competencia"],
-        destacado: "El más escogido",
-      },
-      {
-        nombre: "Crece",
-        precio: 179900,
-        texto: "Para vender en varios canales",
-        incluye: ["Todo lo de Negocio", "Ventas por canal", "Control de envíos", "Tu agenda de Google Calendar", "Tu perfil de Instagram en tu app", "Tu propia IA conectada (Claude, ChatGPT u otra)", "Las conexiones nuevas te llegan primero"],
-        destacado: "",
+        texto: "Todas las funciones de Vendora",
+        incluye: ["Inicio con cómo va tu mes", "Registrar ventas en 3 pasos", "Clientes agrupados solos", "Inventario con alertas y pedido al proveedor", "Gastos, recibos y empleados", "Cuentas, balance y recomendaciones", "Mensajes a clientes por WhatsApp", "Estudio de mercado y competencia", "Ventas por canal y control de envíos", "Google Calendar e Instagram", "Tu propia IA conectada (Claude, ChatGPT u otra)", "Importar y exportar en Excel y PDF", "Asistente de voz para tus dudas"],
+        destacado: "Todo incluido",
       },
     ],
     pago: "Coordinamos el pago por WhatsApp: Nequi, Bre-B o transferencia.",
@@ -202,7 +188,7 @@ export const producto = {
     // Segundo número de ayuda (se muestran los dos).
     numero2: "+57 300 420 8511",
     enlace2: "573004208511",
-    mensajePrueba: "Hola, quiero probar Vendora 30 días gratis",
+    mensajePrueba: "Hola, quiero probar Vendora 7 días gratis",
   },
 
   cierre: {
