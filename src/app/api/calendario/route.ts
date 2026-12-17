@@ -1,5 +1,7 @@
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import { cookies } from "next/headers";
+import { COOKIE_PLAN } from "@/lib/pagos";
+import { SOLO_CRECE, nivelServidor, sinPlan } from "@/lib/planes";
 import { COOKIE_CALENDARIO, COOKIE_MOTIVO, abrirPermiso, cerrarPermiso, opcionesCookie, renovarPermiso } from "@/lib/googleCalendar";
 
 // Trae los eventos de los próximos 7 días del Google Calendar de quien inició sesión.
@@ -21,6 +23,8 @@ export const GET = async () => {
   if (!user) return Response.json({ vinculado: false }, { status: 401, headers: sinCache });
 
   const tarro = await cookies();
+  // Tu agenda de Google Calendar viene solo en el plan Crece.
+  if ((await nivelServidor(user.id, tarro.get(COOKIE_PLAN)?.value)) < SOLO_CRECE) return sinPlan(sinCache);
   let permiso = await abrirPermiso(tarro.get(COOKIE_CALENDARIO)?.value);
   if (!permiso || permiso.usuario !== user.id)
     return Response.json({ vinculado: false, motivo: tarro.get(COOKIE_MOTIVO)?.value || null }, { headers: sinCache });
