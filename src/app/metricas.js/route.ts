@@ -14,6 +14,9 @@ const AYUDANTES = `
 // para que las ventas de Moda Valentina no se mezclen con las métricas reales.
 window.vmet = function (evento, datos) { try { if (window.VDEMO && !/^(demo_|recorrido_)/.test(evento)) return; if (window.posthog) window.posthog.capture(evento, datos || {}); } catch (e) {} };
 window.vmetQuien = function (id) { try { if (id && window.posthog) window.posthog.identify(id); } catch (e) {} };
+// Solo datos generales del negocio (tipo, plan y si terminó la configuración), nunca datos personales.
+// Quedan en la persona de PostHog y viajan con todos sus eventos, para separar gráficas por tipo de negocio.
+window.vmetNegocio = function (d) { try { if (window.VDEMO || !window.posthog || !d) return; var p = { tipo_negocio: String(d.tipo_negocio || 'sin_escoger'), plan: String(d.plan || 'sin_plan'), configuracion_lista: !!d.configuracion_lista }; window.posthog.register(p); window.posthog.setPersonProperties(p); } catch (e) {} };
 window.vmetSalir = function () { try { if (window.posthog) window.posthog.reset(); } catch (e) {} };
 `;
 
