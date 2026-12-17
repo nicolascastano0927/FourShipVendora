@@ -284,7 +284,14 @@ body.en-demo .top{position:relative}
 .tit-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .8em}
 .ayuda-b{font:inherit;font-size:.85em;font-weight:600;border:1px solid var(--line);background:var(--card2);color:var(--accT,#0E6B52);border-radius:99px;padding:.3em .85em;min-height:34px;cursor:pointer}.ayuda-b:hover{border-color:#0E6B52}
 .guia{position:fixed;z-index:24;right:1.2em;bottom:1.2em;width:min(420px,calc(100vw - 2.4em));max-height:calc(100vh - 2.4em);overflow:auto;background:var(--card,#fff);color:var(--ink);border:2px solid #0E6B52;border-radius:20px;box-shadow:0 18px 50px -12px rgba(18,53,43,.45);padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.55em;animation:rise .35s ease}
-.guia[hidden]{display:none}.guia h3{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:1.3em}
+.guia[hidden]{display:none}.tutv{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:1em;background:rgba(10,24,19,.72);backdrop-filter:blur(6px)}.tutv[hidden]{display:none}
+.tutv .tb{width:min(960px,100%);background:var(--card,#fff);color:var(--ink);border-radius:22px;padding:1em;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);animation:tutIn .3s ease-out}
+.tutv video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#12352B}
+.tutv .tf{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;justify-content:space-between;margin-top:.8em}.tutv h3{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:1.15em}
+.tutv .tf div{display:flex;gap:.5em;flex-wrap:wrap}
+@keyframes tutIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tutv .tb{animation:none}}
+.guia h3{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:1.3em}
 .guia-top{display:flex;justify-content:space-between;align-items:center}.guia-paso{background:#12352B;color:#fff;border-radius:99px;padding:.2em .75em;font-size:.8em;font-weight:700}
 .guia-x{border:0;background:transparent;color:var(--mut);font-size:1.1em;cursor:pointer;min-width:36px;min-height:36px;border-radius:10px}.guia-x:hover{background:var(--card2)}
 .guia-b b{display:block;font-size:.8em;text-transform:uppercase;letter-spacing:.04em;color:#0E6B52}.guia-b p{margin:.15em 0 0;line-height:1.45}
@@ -344,6 +351,7 @@ body.en-demo .top{position:relative}
 
 <div id="drawer" hidden></div>
 <div id="guia" class="guia" hidden role="dialog" aria-live="polite" aria-labelledby="guiaTit"></div>
+<div id="tutVid" class="tutv" hidden role="dialog" aria-modal="true" aria-labelledby="tutTit"><div class="tb"><video id="tutV" src="/video/tutorial.mp4" poster="/video/tutorial.jpg" preload="none" playsinline controls></video><div class="tf"><h3 id="tutTit">Cómo usar Vendora en 50 segundos</h3><div><button class="ayuda-b" type="button" data-guia="pantalla">Ayuda de esta pantalla</button><button class="ayuda-b" type="button" data-guia="tutCerrar">Cerrar</button></div></div></div></div>
 <div id="pay" hidden></div>
 <div class="ov" id="colaDlg" hidden role="dialog" aria-modal="true" aria-label="Escribirles a todos"><div class="dlg" id="colaBox"></div></div>
 <div class="ov" id="borrarDlg" hidden role="dialog" aria-modal="true" aria-labelledby="borrarTit">
@@ -1858,6 +1866,10 @@ function salirDemo(callado){
  document.body.classList.remove('en-demo');$('#demoBar').hidden=true;
  render();if(!callado)toast('Saliste del demo. Tus datos siguen como estaban.');
 }
+function abrirTutorial(){const d=document.getElementById('tutVid'),v=document.getElementById('tutV');d.hidden=false;try{v.currentTime=0;v.play().catch(()=>{})}catch(_){}if(window.vmet)vmet('tutorial_video',{});d.querySelector('[data-guia="tutCerrar"]').focus({preventScroll:true})}
+function cerrarTutorial(){const d=document.getElementById('tutVid'),v=document.getElementById('tutV');if(d.hidden)return;v.pause();d.hidden=true}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarTutorial()});
+document.addEventListener('click',e=>{if(e.target.id==='tutVid')cerrarTutorial()});
 function abrirGuia(modo,i){
  GUIA.modo=modo;GUIA.i=i||0;
  if(modo==='recorrido'){const v=RECORRIDO[GUIA.i];if(cur!==v){location.hash=v}
@@ -1888,7 +1900,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-guia]');if
  else if(a==='ant')abrirGuia('recorrido',Math.max(GUIA.i-1,0));
  else if(a==='saltar'||a==='cerrar')cerrarGuia();
  else if(a==='recorrido')abrirGuia('recorrido',0);
- else if(a==='ayuda')abrirGuia('ayuda');
+ else if(a==='ayuda')abrirTutorial();
+ else if(a==='pantalla'){cerrarTutorial();abrirGuia('ayuda')}
+ else if(a==='tutCerrar')cerrarTutorial();
  else if(a==='salir')salirDemo();
  else if(a==='plan'){salirDemo();location.hash='planes'}
  else if(a==='configurar'){salirDemo();if(D.cfg.negocio&&!(D.cfg.setup&&!D.cfg.setup.listo))location.hash='config';else{try{sessionStorage.removeItem('vendora.saltarSetup')}catch(err){}SU.v++;render();$('#suForm input,#suForm select')?.focus()}}});
