@@ -41,7 +41,8 @@ Además de visitas y clics (automáticos), la app manda estos eventos:
 | `asistente_voz_abierto` | Al empezar a hablar o escribir con la asesora de voz | desde dónde: bienvenida, iniciar_sesion o app (nunca lo que dice la persona) |
 | `asistente_voz_redirige` | Cuando la asesora lleva a la persona a otra parte o a WhatsApp | destino y desde dónde (nunca lo que dice la persona) |
 | `asistente_voz_tarea` | Cuando la asesora guarda algo en la app | solo el tipo: cliente, producto, proveedor o gasto (nunca nombres, celulares ni valores) |
-| `instagram_clic` | Al tocar el botón de Instagram (@fourshipvendora) | desde dónde: bienvenida o app |
+| `asistente_minimizado` | Al tocar el botón "–" que achica la asesora a una bolita | desde dónde: bienvenida, entrar o app |
+| `instagram_clic` | Al tocar el botón de Instagram (@fourshipvendora), que solo sale en la bienvenida | desde dónde: bienvenida |
 
 Dentro del demo solo se mandan los eventos `demo_*` y `recorrido_*`: las ventas y clics de Moda Valentina no se cuentan como uso real.
 

@@ -1,4 +1,4 @@
-// Botón de Instagram de Vendora (@fourshipvendora) en la bienvenida y en la app.
+// Botón de Instagram de Vendora (@fourshipvendora), solo en la página de bienvenida (/).
 // Va abajo a la izquierda para no chocar con la asesora de voz (abajo a la derecha).
 (() => {
   if (window.__vendoraIg) return;
@@ -6,7 +6,7 @@
 
   const USUARIO = 'fourshipvendora';
   const LINK = 'https://www.instagram.com/' + USUARIO + '/';
-  const desde = location.pathname.startsWith('/app') ? 'app' : 'bienvenida';
+  const desde = 'bienvenida';
 
   function montar() {
     const css = document.createElement('style');
@@ -47,20 +47,6 @@
     box.querySelector('.ig-a').addEventListener('click', () => { if (window.vmet) vmet('instagram_clic', { desde }); });
     try { if (sessionStorage.getItem('vendora.igMini')) mini(); } catch (err) {}
     document.body.appendChild(box);
-
-    // En la app hay un menú lateral a la izquierda: el botón se corre para no taparlo.
-    if (desde === 'app') {
-      const ubicar = () => {
-        const side = document.querySelector('.side');
-        const r = side && side.getBoundingClientRect();
-        const lateral = r && r.width > 0 && r.width < 420 && r.height > innerHeight * 0.6;
-        box.style.left = lateral ? Math.round(r.right + 18) + 'px' : '';
-      };
-      ubicar();
-      addEventListener('resize', ubicar);
-      addEventListener('hashchange', () => setTimeout(ubicar, 60));
-      setTimeout(ubicar, 800);
-    }
   }
 
   if (document.body) montar(); else document.addEventListener('DOMContentLoaded', montar);
