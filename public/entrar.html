@@ -72,7 +72,7 @@ main{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:col
 </main>
 <script>
 // Si llegó desde escoger un plan, se lo recordamos (el regreso al pago ya lo maneja la app).
-try{const v=JSON.parse(sessionStorage.getItem('vendora.volver')||'null');const nombres={negocio:'Negocio'};if(v&&v.plan==='prueba'){const a=document.getElementById('aviso');a.textContent='Inicia sesión para empezar tu prueba gratis de 15 días.';a.hidden=false}
+try{const v=JSON.parse(sessionStorage.getItem('vendora.volver')||'null');const nombres={negocio:'Negocio'};if(v&&v.plan==='prueba'){const a=document.getElementById('aviso');a.textContent='Inicia sesión para empezar tu prueba gratis de 7 días.';a.hidden=false}
  if(v&&nombres[v.plan]){const a=document.getElementById('aviso');a.textContent='Inicia sesión para pagar tu plan '+nombres[v.plan]+'.';a.hidden=false}}catch(e){}
 </script>
 <script src="/asistente.js" defer></script>

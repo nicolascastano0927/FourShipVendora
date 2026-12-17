@@ -17,7 +17,7 @@ const resumen = [
 ];
 
 const ingresos = [
-  ["Mensualidad", "Un solo plan, Negocio, con todas las funciones y 15 días de prueba gratis", "$99.900 al mes ($999.000 al año)", "Mes 1"],
+  ["Mensualidad", "Un solo plan, Negocio, con todas las funciones y 7 días de prueba gratis", "$99.900 al mes ($999.000 al año)", "Mes 1"],
   ["Envíos", "Tarifa por volumen con agregadores y un margen pequeño por guía", "Por validar con agregadores", "Mes 3"],
   ["Mensajes masivos", "API oficial de WhatsApp cobrada al costo (unos US$0,0125 por mensaje de marketing en Colombia)", "Sin margen: es un servicio", "Mes 3"],
   ["Punto de venta y factura", "Sistema completo con factura electrónica de un proveedor autorizado", "Incluido en Pro", "Mes 8 a 18"],

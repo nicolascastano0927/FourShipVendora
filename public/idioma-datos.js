@@ -505,8 +505,14 @@ Empieza gratis||Start free||Comece grátis||Commence gratuitement
 Mensual||Monthly||Mensal||Mensuel
 Anual · 2 meses gratis||Yearly · 2 months free||Anual · 2 meses grátis||Annuel · 2 mois gratuits
 Prueba gratis||Free trial||Teste grátis||Essai gratuit
-15 días con todas las funciones.||15 days with all features.||15 dias com todas as funções.||15 jours avec toutes les fonctions.
-/ 15 días||/ 15 days||/ 15 dias||/ 15 jours
+{} días para probar ventas, clientes e inventario.||{} days to try sales, customers and inventory.||{} dias para testar vendas, clientes e estoque.||{} jours pour essayer ventes, clients et stock.
+/ {} días||/ {} days||/ {} dias||/ {} jours
+Ventas, clientes e inventario||Sales, customers and inventory||Vendas, clientes e estoque||Ventes, clients et stock
+Sin tarjeta, con tu cuenta||No card, with your account||Sem cartão, com sua conta||Sans carte, avec ton compte
+Activar el plan {}||Activate the {} plan||Ativar o plano {}||Activer le forfait {}
+{} es del plan {}||{} is part of the {} plan||{} faz parte do plano {}||{} fait partie du forfait {}
+En la prueba gratis puedes usar Inicio, Ventas, Clientes e Inventario. Activa el plan para desbloquear todo.||In the free trial you can use Home, Sales, Customers and Inventory. Activate the plan to unlock everything.||No teste grátis você pode usar Início, Vendas, Clientes e Estoque. Ative o plano para desbloquear tudo.||Pendant l’essai gratuit tu peux utiliser Accueil, Ventes, Clients et Stock. Active le forfait pour tout débloquer.
+Te quedan {} días. Tienes Inicio, Ventas, Clientes e Inventario. Activa el plan para desbloquear todo.||You have {} days left. You have Home, Sales, Customers and Inventory. Activate the plan to unlock everything.||Restam {} dias. Você tem Início, Vendas, Clientes e Estoque. Ative o plano para desbloquear tudo.||Il te reste {} jours. Tu as Accueil, Ventes, Clients et Stock. Active le forfait pour tout débloquer.
 Todas las funciones de Vendora||All Vendora features||Todas as funções da Vendora||Toutes les fonctions de Vendora
 Sin tarjeta||No card||Sem cartão||Sans carte
 Al terminar, pagas para seguir||When it ends, you pay to continue||Ao terminar, você paga para continuar||À la fin, tu paies pour continuer

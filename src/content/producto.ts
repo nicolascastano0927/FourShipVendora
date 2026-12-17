@@ -11,7 +11,7 @@ export const producto = {
     titulo: "Tus clientes vuelven. Tus ventas crecen.",
     texto:
       "Vendora junta todo tu negocio en un solo lugar: registras tus ventas en 3 pasos y se actualizan solos el inventario, tus clientes y tus cuentas. Le escribe por WhatsApp a quien dejó de comprar, vende en MercadoLibre y Shopify con un solo inventario y envía tus pedidos a domicilio.",
-    botonPrincipal: "Probar 15 días gratis",
+    botonPrincipal: "Probar 7 días gratis",
     botonSecundario: "Ver la app",
     confianza: "Sin contratos de permanencia · Te lo instalamos en tu negocio · Soporte por WhatsApp",
     // Tarjeta de ejemplo (tienda ficticia).
@@ -134,8 +134,8 @@ export const producto = {
       {
         nombre: "Prueba gratis",
         precio: 0,
-        texto: "15 días con todas las funciones para conocer Vendora",
-        incluye: ["Todas las funciones de Vendora", "Sin tarjeta y sin compromiso", "Al terminar, pagas para seguir"],
+        texto: "7 días para probar ventas, clientes e inventario",
+        incluye: ["Ventas, clientes e inventario", "Sin tarjeta y sin compromiso", "Al terminar, pagas para seguir"],
         destacado: "",
       },
       {
@@ -188,7 +188,7 @@ export const producto = {
     // Segundo número de ayuda (se muestran los dos).
     numero2: "+57 300 420 8511",
     enlace2: "573004208511",
-    mensajePrueba: "Hola, quiero probar Vendora 15 días gratis",
+    mensajePrueba: "Hola, quiero probar Vendora 7 días gratis",
   },
 
   cierre: {

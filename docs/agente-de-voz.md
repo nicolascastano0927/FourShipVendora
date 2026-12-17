@@ -100,7 +100,7 @@ Tus datos son tuyos y privados: solo tú ves tu negocio. Cada negocio ve únicam
 
 ### 5. ¿Cuánto cuesta y puedo cancelar cuando quiera?
 Hay un solo plan con todas las funciones. Los precios son en pesos colombianos, con IVA incluido:
-- **Prueba gratis: 15 días con todas las funciones, sin tarjeta.** Cuando termina, hay que pagar el plan Negocio para seguir usando Vendora. Los datos quedan guardados.
+- **Prueba gratis: 7 días, sin tarjeta, con tu cuenta (una sola vez por cuenta). Incluye Inicio, Ventas, Clientes e Inventario; lo demás se desbloquea con el plan.** Cuando termina, hay que pagar el plan Negocio para seguir usando Vendora. Los datos quedan guardados.
 - **Negocio: $99.900 al mes o $999.000 al año** (si pagas el año completo, pagas 10 meses y te regalan 2). Trae todo: ventas, clientes, inventario con pedido al proveedor, gastos y empleados, cuentas y recomendaciones, mensajes por WhatsApp, estudio de mercado, ventas por canal y envíos, Google Calendar, Instagram, tu propia IA conectada, Excel y PDF y el asistente de voz.
 
 Se paga con tarjeta de crédito o débito, PSE, Nequi o Bre-B. El pago lo procesa Wompi, la pasarela de Bancolombia, y Vendora nunca ve ni guarda los datos de tu tarjeta.
