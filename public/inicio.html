@@ -225,6 +225,12 @@ header .right .btn:active,header .right .btn2:active{transform:translateY(0) sca
 .hamb[aria-expanded="true"] .hb3{transform:translateY(-5px) rotate(-45deg)}
 .vadm .logo{transition:transform .4s cubic-bezier(.2,.7,.2,1)}.vadm:hover .logo{transform:rotate(-12deg) scale(1.15)}
 @media(prefers-reduced-motion:reduce){header .right .btn,header .right .btn2,.hamb,.hamb path,.vadm .logo{transition:none}header .right .btn:hover::before,header .right .btn2:hover::before{animation:none}}
+.voz-saludo{position:fixed;right:32px;bottom:104px;z-index:2147483646;max-width:270px;display:flex;flex-direction:column;gap:.25em;padding:.9em 2.2em .9em 1em;border-radius:16px 16px 4px 16px;background:linear-gradient(135deg,#1E7A5F,#12352B);color:#fff;font-size:.92em;line-height:1.35;box-shadow:0 16px 40px -10px rgba(0,0,0,.6),0 0 0 1px rgba(95,211,168,.5);opacity:0;transform:translateY(14px) scale(.9);transform-origin:100% 100%;transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.voz-saludo.ver{opacity:1;transform:none;pointer-events:auto}
+.voz-saludo b{font-size:1.05em}.voz-saludo span{color:#D7F5E8}
+.voz-saludo::after{content:"";position:absolute;right:26px;bottom:-8px;border:8px solid transparent;border-top-color:#12352B;border-bottom:0}
+.voz-x{position:absolute;top:.35em;right:.45em;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.1em;line-height:1;cursor:pointer}.voz-x:hover{background:rgba(255,255,255,.25)}
+@media(prefers-reduced-motion:reduce){.voz-saludo{transition:opacity .2s}}
 @property --luz{syntax:"<number>";inherits:false;initial-value:0}
 .plan{--mx:50%;--my:-30%;--c:#5FD3A8;--luz:0;background:radial-gradient(340px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) calc(var(--luz)*34%),transparent),transparent 70%),color-mix(in srgb,var(--card) 52%,transparent);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-color:color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 10%,transparent);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,--luz .45s}
 .plan.rec{border-color:var(--acc)}.plan.mira{border-color:rgba(95,211,168,.7)}
@@ -438,6 +444,23 @@ pl.addEventListener('pointerout',e=>{const c=e.target.closest('.plan');if(c&&!c.
 <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
 <script>
 (()=>{const a=document.getElementById('asistenteVoz');if(a)a.addEventListener('elevenlabs-convai:call',()=>{if(window.vmet)vmet('asistente_voz_abierto',{desde:'bienvenida'})});})();
+// Hace más llamativo el botón del asistente: brillo que late, animación al pasar el mouse y un globito de saludo.
+(()=>{const a=document.getElementById('asistenteVoz');if(!a)return;
+ const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;let tocado=false;a.addEventListener('click',()=>{tocado=true});
+ const CSS=`.launcher,button.w-12.h-12.rounded-full{position:relative;transition:transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 0 2px rgba(95,211,168,.6),0 12px 30px -8px rgba(30,122,95,.7);${quieto?'':'animation:vLatido 2.6s ease-in-out infinite,vSalta 7s ease-in-out 2s infinite;'}}
+ .launcher:hover,button.w-12.h-12.rounded-full:hover{transform:translateY(-4px) scale(1.04);animation-play-state:paused}
+ .launcher button{transition:transform .2s,filter .2s}.launcher button:hover{transform:scale(1.06);filter:brightness(1.12)}.launcher button:active{transform:scale(.94)}
+ @keyframes vLatido{0%,100%{box-shadow:0 0 0 2px rgba(95,211,168,.55),0 0 0 0 rgba(95,211,168,.5),0 12px 30px -8px rgba(30,122,95,.7)}60%{box-shadow:0 0 0 2px rgba(95,211,168,.95),0 0 0 16px rgba(95,211,168,0),0 12px 30px -8px rgba(30,122,95,.7)}}
+ @keyframes vSalta{0%,88%,100%{translate:0 0}91%{translate:0 -8px}94%{translate:0 0}96%{translate:0 -4px}}`;
+ let n=0;const t=setInterval(()=>{const sr=a.shadowRoot;n++;if(sr&&!sr.getElementById('vEstilo')){const st=document.createElement('style');st.id='vEstilo';st.textContent=CSS;sr.appendChild(st)}if(sr&&sr.querySelector('.launcher,button.w-12.h-12.rounded-full')){clearInterval(t);saludo()}else if(n>120)clearInterval(t)},500);
+ function saludo(){if(sessionStorage.getItem('vendora.saludoVoz'))return;
+  const g=document.createElement('div');g.className='voz-saludo';g.setAttribute('role','status');
+  g.innerHTML='<button class="voz-x" type="button" aria-label="Cerrar">×</button><b>👋 ¿Tienes dudas?</b><span>Habla con el asistente de Vendora y te ayuda a escoger tu plan 🎙️</span>';
+  document.body.appendChild(g);
+  const quitar=()=>{g.classList.remove('ver');sessionStorage.setItem('vendora.saludoVoz','1');setTimeout(()=>g.remove(),400)};
+  setTimeout(()=>{if(tocado){g.remove();return}g.classList.add('ver')},2500);setTimeout(quitar,14000);
+  g.querySelector('.voz-x').addEventListener('click',quitar);a.addEventListener('click',quitar);a.addEventListener('elevenlabs-convai:call',quitar)}
+})();
 </script>
 </body>
 </html>
