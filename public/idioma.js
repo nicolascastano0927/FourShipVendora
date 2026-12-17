@@ -122,16 +122,37 @@
     'Completar ahora': ['Complete now', 'Completar agora', 'Compléter maintenant']
   };
 
+    var MES = {'enero': ['January', 'janeiro', 'janvier'], 'febrero': ['February', 'fevereiro', 'février'], 'marzo': ['March', 'março', 'mars'], 'abril': ['April', 'abril', 'avril'], 'mayo': ['May', 'maio', 'mai'], 'junio': ['June', 'junho', 'juin'], 'julio': ['July', 'julho', 'juillet'], 'agosto': ['August', 'agosto', 'août'], 'septiembre': ['September', 'setembro', 'septembre'], 'octubre': ['October', 'outubro', 'octobre'], 'noviembre': ['November', 'novembro', 'novembre'], 'diciembre': ['December', 'dezembro', 'décembre']};
+  Object.keys(MES).forEach(function (k) { D[k] = MES[k]; D[k[0].toUpperCase() + k.slice(1)] = MES[k]; });
   var LK = 'vendora.idioma', lang = 'es';
   function ok(c) { return LANGS.some(function (x) { return x[0] === c; }); }
   try { var g = JSON.parse(localStorage.getItem(LK)); if (g && ok(g)) lang = g; } catch (e) {}
   var ATTRS = ['placeholder', 'aria-label', 'title'];
   var nodes = new WeakMap(), attrs = new WeakMap(), busy = false;
 
+  // Textos largos y con huecos ({}) vienen de idioma-datos.js
+  var PAT = [];
+  (window.VD_TXT || '').split('\n').forEach(function (ln) {
+    var p = ln.split('||'); if (p.length !== 4) return;
+    var k = p[0].trim(), v = [p[1].trim(), p[2].trim(), p[3].trim()];
+    if (k.indexOf('{') < 0) { if (!D[k]) D[k] = v; return; }
+    var re = k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{n\}/g, '(\\S+)').replace(/\{\}/g, '(.+?)');
+    PAT.push([new RegExp('^' + re + '$'), v]);
+  });
+  var cache = {};
   function conv(s) {
     if (lang === 'es') return s;
-    var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), t = D[m[2]], i = IDX[lang] === undefined ? 0 : IDX[lang];
-    return t && t[i] ? m[1] + t[i] + m[3] : s;
+    var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), i = IDX[lang] === undefined ? 0 : IDX[lang], k = m[2];
+    var ck = i + '|' + k, hit = cache[ck];
+    if (hit === undefined) {
+      var t = D[k], out = t && t[i] ? t[i] : null;
+      if (!out) for (var j = 0; j < PAT.length; j++) {
+        var r = PAT[j][0].exec(k);
+        if (r) { var n = 0; out = PAT[j][1][i].replace(/\{n?\}/g, function () { var c = r[++n]; if (c === undefined) return ''; var e = D[c]; return e && e[i] ? e[i] : c; }); break; }
+      }
+      hit = cache[ck] = out || '';
+    }
+    return hit ? m[1] + hit + m[3] : s;
   }
   function skip(n) {
     var p = n.parentNode; if (!p) return true;

@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var t=JSON.parse(localStorage.getItem('vendora.tema'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="/idioma-datos.js"></script>
 <script src="/idioma.js"></script>
 <style>
 :root{color-scheme:light dark;
@@ -371,9 +372,12 @@ body.en-demo .top{position:relative}
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>'$'+Math.round(n||0).toLocaleString('es-CO');
+const DIVISAS={COP:['Peso colombiano','es-CO'],USD:['Dólar estadounidense','en-US'],EUR:['Euro','es-ES'],MXN:['Peso mexicano','es-MX'],ARS:['Peso argentino','es-AR'],CLP:['Peso chileno','es-CL'],PEN:['Sol peruano','es-PE'],BRL:['Real brasileño','pt-BR'],UYU:['Peso uruguayo','es-UY'],BOB:['Boliviano','es-BO'],PYG:['Guaraní paraguayo','es-PY'],DOP:['Peso dominicano','es-DO'],GTQ:['Quetzal','es-GT'],CRC:['Colón costarricense','es-CR'],PAB:['Balboa panameño','es-PA'],GBP:['Libra esterlina','en-GB']};
+const divisa=()=>{const d=typeof D!=='undefined'&&D&&D.cfg&&D.cfg.divisa;return DIVISAS[d]?d:'COP'};
+const divOpts=sel=>Object.entries(DIVISAS).map(([k,v])=>`<option value="${k}"${(sel||'COP')===k?' selected':''}>${k} · ${v[0]}</option>`).join('');
+const fmt=n=>{const d=divisa(),v=Math.round(n||0);if(d==='COP')return '$'+v.toLocaleString('es-CO');try{return new Intl.NumberFormat(DIVISAS[d][1],{style:'currency',currency:d,maximumFractionDigits:0}).format(v)}catch(e){return d+' '+v.toLocaleString()}};
 const cap=s=>{s=String(s??'');return s.charAt(0).toLocaleUpperCase('es-CO')+s.slice(1)};
-const fmtM=n=>(n<0?'-':'')+'$'+(Math.abs(n)/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+' M';
+const fmtM=n=>{const d=divisa();return (n<0?'-':'')+(d==='COP'?'$':d+' ')+(Math.abs(n)/1e6).toLocaleString(DIVISAS[d][1],{maximumFractionDigits:1})+' M'};
 const DAY=864e5, KEY='vendora.datos.v1';
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -1474,6 +1478,7 @@ function vConfig(){
  <label><span class="note">Nombre del negocio *</span><input class="in" name="negocio" required value="${esc(c.negocio)}"></label>
  <label><span class="note">Tu nombre</span><input class="in" name="dueno" value="${esc(c.dueno)}"></label>
  <label><span class="note">Ciudad</span><input class="in" name="ciudad" value="${esc(c.ciudad)}"></label>
+ <label><span class="note">Tipo de divisa (moneda)</span><select class="in" name="divisa">${divOpts(c.divisa)}</select></label>
  <label><span class="note">Tipo de negocio</span><select class="in" name="tipo">${c.tipo?'':'<option value="" selected disabled>Escoge una opción</option>'}${Object.entries(TIPOS).map(([k,v])=>`<option value="${k}"${c.tipo===k?' selected':''}>${v.n}</option>`).join('')}</select></label>
  <label><span class="note">Meta de ventas al mes (pesos)</span><input class="in pesos" name="meta" inputmode="numeric" autocomplete="off" placeholder="En pesos al mes" value="${+c.meta?puntos(c.meta):''}"></label>
  <label><span class="note">WhatsApp del negocio</span><input class="in" name="wa" type="tel" value="${esc(c.wa)}"></label>
@@ -1538,6 +1543,7 @@ function suPasoHTML(p){const c=D.cfg,st=c.setup||{};
  <label><span class="note">Nombre del negocio *</span><input class="in" name="negocio" required maxlength="60" autocomplete="organization" value="${esc(c.negocio)}"></label>
  <label><span class="note">Tipo de negocio *</span><select class="in" name="tipo" required><option value=""${TIPOS[c.tipo]?'':' selected'} disabled>Escoge una opción</option>${Object.entries(TIPOS).map(([k,v])=>`<option value="${k}"${c.tipo===k?' selected':''}>${v.n}</option>`).join('')}</select></label>
  <label><span class="note">Ciudad *</span><input class="in" name="ciudad" required maxlength="40" autocomplete="address-level2" value="${esc(c.ciudad)}"></label>
+ <label><span class="note">Tipo de divisa (moneda) *</span><select class="in" name="divisa">${divOpts(c.divisa)}</select></label>
  <label><span class="note">Tu nombre *</span><input class="in" name="dueno" required maxlength="40" autocomplete="given-name" value="${esc(c.dueno)}"></label></div>`;
  if(p===2)return `<p class="mut" style="margin:0">Así te encuentran tus clientes. Todo es opcional.</p><div class="fgrid">
  <label><span class="note">WhatsApp del negocio</span><input class="in" name="wa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="10 números" value="${esc(c.wa)}"></label>
@@ -1572,7 +1578,7 @@ function suPasoHTML(p){const c=D.cfg,st=c.setup||{};
  const fila=(t,v,paso)=>`<div class="su-item"><div><span class="note">${t}</span><span>${v}</span></div><button type="button" class="btn2 sm" data-su="ir" data-v="${paso}">Cambiar</button></div>`;
  const tg=c.gastos.reduce((a,g)=>a+(+g.v||0),0);
  return `<p class="mut" style="margin:0">Revisa que todo esté bien. Puedes cambiarlo ahora o después en Configuración.</p><div class="su-res">
- ${fila('Tu negocio',`<strong>${esc(c.negocio)}</strong> · ${esc((TIPOS[c.tipo]||{}).n||'')} · ${esc(c.ciudad)}<br>${esc(c.dueno)}`,1)}
+ ${fila('Tu negocio',`<strong>${esc(c.negocio)}</strong> · ${esc((TIPOS[c.tipo]||{}).n||'')} · ${esc(c.ciudad)} · ${esc(c.divisa||'COP')}<br>${esc(c.dueno)}`,1)}
  ${fila('Contacto',[c.wa?'WhatsApp '+esc(c.wa):'',c.email?esc(c.email):'',c.ig?'@'+esc(c.ig):''].filter(Boolean).join(' · ')||no,2)}
  ${fila('Cómo vendes',`Por: ${lst(c.canales)}<br>Recibes: ${lst(c.pagos)}<br>Envíos: ${c.envios===true?'Sí':c.envios===false?'No':no}`,3)}
  ${fila('Meta del mes',`<strong>${fmt(c.meta)}</strong>`,4)}
@@ -1616,7 +1622,7 @@ function suErr(t){SU.err=t;SU.v++;suPintar()}
 function suSiguiente(fd){const solo=!!SU.solo,p=suPaso(),c=D.cfg,txt=k=>String(fd.get(k)||'').trim();SU.err='';
  if(solo){suLeerComoVendes(fd);SU.solo=null;SU.k='';commit('Listo, guardamos cómo vendes.');return}
  if(!c.setup)c.setup={paso:1,listo:false};const st=c.setup;
- if(p===1){const o={negocio:txt('negocio'),tipo:txt('tipo'),ciudad:txt('ciudad'),dueno:txt('dueno')};
+ if(p===1){const o={negocio:txt('negocio'),tipo:txt('tipo'),ciudad:txt('ciudad'),dueno:txt('dueno'),divisa:DIVISAS[txt('divisa')]?txt('divisa'):'COP'};
   if(!o.negocio||!TIPOS[o.tipo]||!o.ciudad||!o.dueno)return suErr('Llena los campos con *: nombre del negocio, tipo de negocio, ciudad y tu nombre.');Object.assign(c,o)}
  else if(p===2){const wa=txt('wa'),em=txt('email'),ig=igUser(fd.get('ig'));
   if(wa&&!celOk(wa))return suErr('El WhatsApp debe tener 10 números y empezar por 3.');
@@ -1739,7 +1745,7 @@ document.addEventListener('click',e=>{
  case 'demo':entrarDemo('app');break;
  }
 });
-function readCfg(){const f=$('#cfgForm');if(!f)return;const fd=new FormData(f);['negocio','dueno','ciudad','wa','email'].forEach(k=>D.cfg[k]=String(fd.get(k)||'').trim());if(TIPOS[fd.get('tipo')])D.cfg.tipo=fd.get('tipo');D.cfg.meta=pesos(fd.get('meta'));suLeerComoVendes(fd)}
+function readCfg(){const f=$('#cfgForm');if(!f)return;const fd=new FormData(f);['negocio','dueno','ciudad','wa','email'].forEach(k=>D.cfg[k]=String(fd.get(k)||'').trim());if(DIVISAS[fd.get('divisa')])D.cfg.divisa=fd.get('divisa');if(TIPOS[fd.get('tipo')])D.cfg.tipo=fd.get('tipo');D.cfg.meta=pesos(fd.get('meta'));suLeerComoVendes(fd)}
 document.addEventListener('change',e=>{if(e.target.id==='mpSel'){UI.mp=+e.target.value;render()}});
 document.addEventListener('input',e=>{const id=e.target.id;
  if(id==='cliSearch'||id==='invQ'){UI.q=e.target.value;render(true)}
