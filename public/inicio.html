@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vendora · Todo tu negocio en un solo lugar</title>
-<meta name="description" content="Vendora es la app para negocios que venden productos: ventas, inventario, clientes, gastos, empleados y un balance con recomendaciones.">
+<meta name="description" content="Vendora es la app para negocios que venden productos: Ventas, inventario, clientes, gastos, empleados y un balance con recomendaciones.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -321,7 +321,7 @@ header .right .btn:active,header .right .btn2:active{transform:translateY(0) sca
 <section id="video" class="vid-sec"><div class="wrap center">
  <div class="eyebrow rv">Mira cómo funciona</div><h2 class="h2 rv">Vendora en 37 segundos</h2>
  <div class="vid-box rv" id="vidBox" style="margin-top:1.6em">
-  <video id="vid" src="/video/vendora.mp4" poster="/video/portada.jpg" preload="none" playsinline controls aria-label="Video: cómo funciona Vendora"></video>
+  <video id="vid" src="/video/vendora.mp4" poster="/video/portada.jpg" preload="none" playsinline controls aria-label="Video: Cómo funciona Vendora"></video>
   <button class="vid-play" id="vidPlay" type="button" aria-label="Ver el video"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver el video</span></button>
  </div>
  <p class="vid-nota rv">Registra ventas, mira qué se te acaba y escríbeles a tus clientes, todo desde un solo lugar.</p>
@@ -400,7 +400,7 @@ $('#plans').innerHTML=PLANES.map((p,i)=>`<div class="plan rv${p[4]?' rec':''}" s
 {const box=$('#faq');let tema='todas',q='';
  const sinTilde=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
  const marca=(t,w)=>{if(!w)return esc(t);const n=sinTilde(t),k=n.indexOf(w);return k<0?esc(t):esc(t.slice(0,k))+'<mark>'+esc(t.slice(k,k+w.length))+'</mark>'+esc(t.slice(k+w.length))};
- box.innerHTML=`<div class="faq-top rv"><label class="faq-bus"><span aria-hidden="true">🔎</span><input id="faqQ" type="search" placeholder="Busca tu pregunta: pago, celular, Excel…" autocomplete="off" aria-label="Buscar pregunta"></label><div class="faq-temas" role="tablist">${FAQ_T.map(t=>`<button type="button" role="tab" data-t="${t[0]}" aria-selected="${t[0]==='todas'}">${t[1]}</button>`).join('')}</div></div><div id="faqL" class="faq-l"></div><div class="faq-vacio" id="faqV" hidden>No encontramos esa pregunta. <a href="/entrar">Escríbenos desde tu cuenta</a> y te ayudamos.</div>`;
+ box.innerHTML=`<div class="faq-top rv"><label class="faq-bus"><span aria-hidden="true">🔎</span><input id="faqQ" type="search" placeholder="Busca tu pregunta: Pago, celular, Excel…" autocomplete="off" aria-label="Buscar pregunta"></label><div class="faq-temas" role="tablist">${FAQ_T.map(t=>`<button type="button" role="tab" data-t="${t[0]}" aria-selected="${t[0]==='todas'}">${t[1]}</button>`).join('')}</div></div><div id="faqL" class="faq-l"></div><div class="faq-vacio" id="faqV" hidden>No encontramos esa pregunta. <a href="/entrar">Escríbenos desde tu cuenta</a> y te ayudamos.</div>`;
  const pinta=()=>{const w=sinTilde(q.trim());let n=0;
   $('#faqL').innerHTML=FAQ.map((f,i)=>{if(tema!=='todas'&&f[2]!==tema)return'';if(w&&!sinTilde(f[0]+' '+f[1]).includes(w))return'';n++;
    return `<div class="faq-it" data-i="${i}" style="--d:${n*60}ms"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA${i}"><span class="faq-ic" aria-hidden="true">${f[3]}</span><span class="faq-tx">${marca(f[0],w)}</span><span class="faq-mas" aria-hidden="true"></span></button><div class="faq-a" id="faqA${i}" role="region"><div><p>${marca(f[1],w)}</p>${f[4]?`<a class="faq-ir" href="${f[4][1]}">${esc(f[4][0])} →</a>`:''}<div class="faq-util"><span>¿Te sirvió?</span><button type="button" data-u="si">👍 Sí</button><button type="button" data-u="no">👎 No</button></div></div></div></div>`}).join('');

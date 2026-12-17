@@ -10,9 +10,9 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function preparar() {
   const { user } = await withAuth();
-  if (!user) return { fallo: Response.json({ error: "sin sesión" }, { status: 401, headers: sinCache }) };
+  if (!user) return { fallo: Response.json({ error: "Sin sesión" }, { status: 401, headers: sinCache }) };
   const db = supabaseServidor();
-  if (!db) return { fallo: Response.json({ error: "sin conexión" }, { status: 503, headers: sinCache }) };
+  if (!db) return { fallo: Response.json({ error: "Sin conexión" }, { status: 503, headers: sinCache }) };
   return { user, db };
 }
 
@@ -24,7 +24,7 @@ export const GET = async () => {
     .select("id,nombre,creada,ultimo_uso")
     .eq("user_id", p.user.id)
     .order("creada", { ascending: true });
-  if (error) return Response.json({ error: "no se pudo leer" }, { status: 500, headers: sinCache });
+  if (error) return Response.json({ error: "No se pudo leer" }, { status: 500, headers: sinCache });
   return Response.json({ llaves: data ?? [], max: MAX_LLAVES }, { headers: sinCache });
 };
 
@@ -62,8 +62,8 @@ export const DELETE = async (req: Request) => {
   const p = await preparar();
   if (p.fallo) return p.fallo;
   const id = new URL(req.url).searchParams.get("id") || "";
-  if (!UUID.test(id)) return Response.json({ error: "llave inválida" }, { status: 400, headers: sinCache });
+  if (!UUID.test(id)) return Response.json({ error: "Llave inválida" }, { status: 400, headers: sinCache });
   const { error } = await p.db.from("llaves_ia").delete().eq("id", id).eq("user_id", p.user.id);
-  if (error) return Response.json({ error: "no se pudo borrar" }, { status: 500, headers: sinCache });
+  if (error) return Response.json({ error: "No se pudo borrar" }, { status: 500, headers: sinCache });
   return Response.json({ ok: true }, { headers: sinCache });
 };
