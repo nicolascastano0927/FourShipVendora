@@ -36,6 +36,8 @@ Además de visitas y clics (automáticos), la app manda estos eventos:
 | `demo_salir` | Al salir del demo | paso del recorrido en el que iba |
 | `ia_llave_creada` | Al crear una llave en Conexiones → Conecta tu IA | cuántas llaves tiene ahora (nunca la llave ni su nombre) |
 | `ia_llave_borrada` | Al borrar una llave | cuántas llaves le quedan |
+| `configuracion_paso` | Al terminar cada paso de la configuración inicial | solo el número del paso |
+| `configuracion_terminada` | Al tocar "Empezar a usar Vendora" al final de la configuración | — |
 | `asistente_voz_abierto` | Al empezar a hablar o escribir con el asistente de voz en la bienvenida | desde dónde (nunca lo que dice la persona) |
 
 Dentro del demo solo se mandan los eventos `demo_*` y `recorrido_*`: las ventas y clics de Moda Valentina no se cuentan como uso real.
