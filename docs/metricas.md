@@ -36,6 +36,8 @@ Además de visitas y clics (automáticos), la app manda estos eventos:
 | `demo_salir` | Al salir del demo | paso del recorrido en el que iba |
 | `ia_llave_creada` | Al crear una llave en Conexiones → Conecta tu IA | cuántas llaves tiene ahora (nunca la llave ni su nombre) |
 | `ia_llave_borrada` | Al borrar una llave | cuántas llaves le quedan |
+| `configuracion_paso` | Al terminar cada paso de la configuración inicial | solo el número del paso |
+| `configuracion_terminada` | Al tocar "Empezar a usar Vendora" al final de la configuración | — |
 | `asistente_voz_abierto` | Al empezar a hablar o escribir con la asesora de voz | desde dónde: bienvenida, iniciar_sesion o app (nunca lo que dice la persona) |
 | `asistente_voz_redirige` | Cuando la asesora lleva a la persona a otra parte o a WhatsApp | destino y desde dónde (nunca lo que dice la persona) |
 

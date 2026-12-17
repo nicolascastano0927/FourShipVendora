@@ -302,7 +302,20 @@ body.en-demo .top{position:relative}
 .ia-aviso{margin:0;padding:.6em .8em;border-radius:12px;background:color-mix(in srgb,#E8833A 16%,transparent);font-size:.92em}
 .ia-pasos summary{cursor:pointer;font-weight:600;color:var(--accT)}.ia-pasos ol{margin:.6em 0;padding-left:1.3em;display:grid;gap:.45em}
 .ia-h{margin:0;font-size:1em}.ia-llave{display:flex;justify-content:space-between;align-items:center;gap:.8em;padding:.7em .9em;border-radius:14px;background:var(--card2)}
-.ia-llave strong{overflow-wrap:anywhere}.ia-borrar{background:#B3261E;border-color:#B3261E}
+.ia-llave strong{overflow-wrap:anywhere}
+.su-dlg{width:min(680px,100%)}.su-top{display:flex;flex-direction:column;gap:.35em}
+.su-paso{font-size:.85em;font-weight:700;color:var(--accT);text-transform:uppercase;letter-spacing:.05em}
+.su-q{margin:.2em 0 .45em;font-size:1.02em}.su-g{display:flex;flex-direction:column;gap:.35em}
+.chk{display:inline-flex;align-items:center;gap:.5em;padding:.5em 1em;min-height:44px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--card);font-weight:600}
+.chk input{width:20px;height:20px;margin:0;accent-color:var(--acc);flex:none}
+.chk:has(input:checked){background:var(--pressed);color:#fff;border-color:var(--pressed)}
+.chk:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.su-item{display:flex;justify-content:space-between;align-items:center;gap:.8em;padding:.6em .9em;border-radius:12px;background:var(--card2)}
+.su-mini{background:var(--card2);border-radius:14px;padding:1em;display:flex;flex-direction:column;gap:.7em}
+.su-err{margin:0;padding:.6em .9em;border-radius:12px;background:var(--r);color:var(--rI);font-weight:600}
+.su-res{display:flex;flex-direction:column;gap:.4em}.su-res .su-item{align-items:flex-start}.su-res .su-item>div{display:flex;flex-direction:column;gap:.1em}
+.su-pie{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;justify-content:space-between}
+.opc{font-size:.72em;font-weight:500;opacity:.75;margin-left:.35em}.ia-borrar{background:#B3261E;border-color:#B3261E}
 @media(max-width:600px){.ia-llave{flex-wrap:wrap}}
 </style>
 </head>
@@ -313,7 +326,7 @@ body.en-demo .top{position:relative}
 <a class="easyb" href="#planes" style="text-decoration:none;display:inline-flex;align-items:center">Planes y pago</a><span id="quien" hidden style="color:#DCEBE4;font-size:.9em;font-weight:600"></span><a class="easyb" id="salir" href="/logout" hidden style="text-decoration:none;display:inline-flex;align-items:center">Cerrar sesión</a>
 </header>
 <div class="demo-bar" id="demoBar" hidden role="status"><span><strong>Estás viendo el demo de Moda Valentina</strong> · Solo es para mirar 👀</span><span class="row" style="gap:.5em"><button class="btn sm" type="button" data-guia="recorrido">Ver el recorrido</button><button class="btn2 sm" type="button" data-guia="salir">Salir del demo</button></span></div>
-<div class="aviso-bar" id="setupBar" hidden><span><strong>Te falta configurar tu negocio.</strong> Hazlo cuando quieras: el nombre, tu meta y tus datos.</span><span class="row" style="gap:.5em"><button class="btn sm" type="button" data-act="setupAbrir">Configurar ahora</button><a class="btn2 sm" id="setupLogin" href="/entrar" hidden>Iniciar sesión</a></span></div>
+<div class="aviso-bar" id="setupBar" hidden><span id="setupTxt"><strong>Te falta terminar de configurar tu negocio.</strong> Sigue donde ibas cuando quieras.</span><span class="row" style="gap:.5em"><button class="btn sm" type="button" data-act="setupAbrir" id="setupBtn">Seguir configurando</button><a class="btn2 sm" id="setupLogin" href="/entrar" hidden>Iniciar sesión</a></span></div>
 
 <div class="app">
 <nav class="side" aria-label="Menú de la app">
@@ -342,23 +355,7 @@ body.en-demo .top{position:relative}
 <label style="display:flex;flex-direction:column;gap:.4em"><span class="note">Para confirmar, escribe <strong>BORRAR</strong></span><input class="in" id="borrarIn" autocomplete="off" placeholder="BORRAR"></label>
 <div class="row" style="gap:.6em;justify-content:flex-end"><button class="btn2" type="button" data-act="borrarNo">Cancelar</button><button class="btn2 danger armed" type="button" data-act="borrarSi" id="borrarSi" disabled style="opacity:.45;cursor:not-allowed">Sí, borrar todo</button></div>
 </div></div>
-<div class="ov" id="setup" hidden>
-<form class="dlg" id="setupForm">
-<div class="row" style="gap:.6em"><svg class="logo oncard" viewBox="8 4 104 112" style="font-size:1.3em" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg><h2 style="margin:0;font-size:1.5em">Configura tu negocio</h2></div>
-<p class="mut" style="margin:0">Cuéntanos de tu negocio y empieza a usar Vendora. Puedes cambiar todo después en Configuración.</p>
-<div class="fgrid">
-<label><span class="note">Nombre del negocio *</span><input class="in" name="negocio" required placeholder="Ej: Tienda La Esquina"></label>
-<label><span class="note">Tu nombre</span><input class="in" name="dueno" placeholder="Ej: Andrea"></label>
-<label><span class="note">Ciudad</span><input class="in" name="ciudad" placeholder="Ej: Bogotá"></label>
-<label><span class="note">Tipo de negocio</span><select class="in" name="tipo" id="tipoSel"></select></label>
-<label><span class="note">Meta de ventas al mes (pesos)</span><input class="in" name="meta" type="number" min="0" step="100000" placeholder="Ej: 20000000"></label>
-<label><span class="note">WhatsApp del negocio</span><input class="in" name="wa" type="tel" inputmode="tel" placeholder="Ej: 300 123 4567"></label>
-<label><span class="note">Correo del negocio</span><input class="in" name="email" type="email" inputmode="email" placeholder="Ej: hola@tunegocio.com"></label>
-</div>
-<div class="row"><button class="btn" type="submit">Empezar</button><button class="btn2" type="button" data-act="demo">Probar con datos de ejemplo</button><button class="btn2" type="button" data-act="setupSaltar">Saltar por ahora</button></div>
-<div class="note">Tus datos se guardan en este navegador. Nadie más los ve.</div>
-</form>
-</div>
+<div class="ov" id="setup" hidden role="dialog" aria-modal="true" aria-labelledby="suTit"><div class="dlg su-dlg" id="suBox"></div></div>
 
 <script>
 {
@@ -409,7 +406,7 @@ const abrir=(u,t='Abrir')=>u?`<a class="btn2 sm" href="${u}"${u.startsWith('http
 
 const COMPRAS='Mercancía y proveedores',NOMINA='Nómina';
 const CATS0=['Arriendo',NOMINA,'Servicios e internet',COMPRAS,'Transporte y envíos','Publicidad','Impuestos','Mantenimiento','Otros'];
-const blank=()=>({v:2,cfg:{negocio:'',dueno:'',ciudad:'',tipo:'ropa',meta:0,wa:'',email:'',prest:false,cats:[...CATS0],gastos:[{n:'Arriendo del local',v:0,cat:'Arriendo'},{n:'Servicios e internet',v:0,cat:'Servicios e internet'}]},productos:[],clientes:[],ventas:[],mensajes:[],movs:[],envios:[],empleados:[],egresos:[],mercado:{},conn:{},seq:1});
+const blank=()=>({v:2,cfg:{negocio:'',dueno:'',ciudad:'',tipo:'',meta:0,wa:'',email:'',prest:false,cats:[...CATS0],gastos:[]},productos:[],clientes:[],ventas:[],mensajes:[],movs:[],envios:[],empleados:[],egresos:[],mercado:{},conn:{},seq:1});
 function normalize(d){const b=blank();d=Object.assign(b,d);d.cfg=Object.assign(blank().cfg,d.cfg);
  if(!Array.isArray(d.cfg.cats)||!d.cfg.cats.length)d.cfg.cats=[...CATS0];[NOMINA,COMPRAS].forEach(c=>{if(!d.cfg.cats.includes(c))d.cfg.cats.push(c)});
  d.cfg.gastos=(d.cfg.gastos||[]).filter(g=>!/^n[oó]mina$/i.test(g.n||'')).map(g=>({n:g.n,v:+g.v||0,cat:g.cat||(d.cfg.cats.find(c=>(g.n||'').toLowerCase().includes(c.toLowerCase().split(' ')[0]))||'Otros')}));
@@ -420,7 +417,7 @@ const save=()=>{if(DEMO.on)return;if(!store.set(KEY,D))toast('No se pudo guardar
 // ---------- la memoria en Supabase (solo con sesión iniciada) ----------
 // Con sesión, los datos del negocio se guardan también en Supabase a nombre de quien entró,
 // así se ven iguales en el celular y en el computador. Sin sesión, solo quedan en este navegador.
-const NUBE={lista:false,t:0,subiendo:false,pendiente:false};
+const NUBE={lista:false,revisada:false,t:0,subiendo:false,pendiente:false};
 const hayDatos=d=>!!(d&&d.cfg&&(d.cfg.negocio||(d.ventas&&d.ventas.length)||(d.productos&&d.productos.length)||(d.clientes&&d.clientes.length)));
 function subirNube(){if(DEMO.on||!NUBE.lista||!window.VSES)return;clearTimeout(NUBE.t);NUBE.t=setTimeout(enviarNube,700)}
 function enviarNube(){NUBE.t=0;if(DEMO.on)return;if(NUBE.subiendo){NUBE.pendiente=true;return}NUBE.subiendo=true;
@@ -430,9 +427,9 @@ function enviarNube(){NUBE.t=0;if(DEMO.on)return;if(NUBE.subiendo){NUBE.pendient
   .finally(()=>{NUBE.subiendo=false;if(NUBE.pendiente){NUBE.pendiente=false;enviarNube()}})}
 window.cargarNube=()=>fetch('/api/datos',{cache:'no-store',redirect:'manual'}).then(r=>r.ok?r.json():null).then(j=>{
  if(!j)return;NUBE.lista=true;
- if(j.datos&&j.datos.cfg){const nd=normalize(j.datos);store.set(KEY,nd);if(DEMO.on){DEMO.prev=nd;return}D=nd;if(typeof render==='function')render();if(typeof prefillSetup==='function')prefillSetup();if(D.cfg.negocio&&$('#setup'))$('#setup').hidden=true}
+ if(j.datos&&j.datos.cfg){const nd=normalize(j.datos);store.set(KEY,nd);if(DEMO.on){DEMO.prev=nd;return}D=nd}
  else if(!DEMO.on&&hayDatos(D))enviarNube();
-}).catch(()=>{});
+}).catch(()=>{}).finally(()=>{NUBE.revisada=true;if(typeof render==='function')render()});
 addEventListener('pagehide',()=>{if(NUBE.t){clearTimeout(NUBE.t);NUBE.t=0;if(NUBE.lista&&window.VSES)enviarNube()}});
 const nid=()=>D.seq++;
 const UI={seg:'Todos',sel:null,cat:'Todas',st:'Todos',q:'',cq:'',cart:[],cli:null,pay:'Efectivo',canal:'Tienda',editP:null,editE:null,editEmp:null,eCat:'Todas',eAll:false,mp:null,lastCat:'Servicios e internet',plant:'riesgo',confirmReset:false,ventaOk:''};
@@ -582,6 +579,7 @@ function vInicio(){
 function vVenta(){
  const cs=D.clientes,tot=UI.cart.reduce((a,i)=>a+i.p*i.q,0);
  const cli=UI.cli?D.clientes.find(c=>c.id===UI.cli):null;
+ const PGv=primero(PAGOS,D.cfg.pagos),CNv=primero(CANALES,D.cfg.canales);if(!UI.payPick)UI.pay=PGv[0];if(!UI.canalPick)UI.canal=CNv[0];
  const q=UI.cq.toLowerCase(),matches=q?cs.filter(c=>(c.n+' '+c.tel).toLowerCase().includes(q)).slice(0,5):[];
  return `${UI.ventaOk?`<div class="card cg" style="border-color:transparent"><h3 style="margin:0;font-size:1.15em">Venta guardada</h3><div style="margin-top:.3em">${UI.ventaOk}</div></div>`:''}
  <form class="card col" id="ventaForm" style="padding:1.5em">
@@ -597,8 +595,8 @@ function vVenta(){
  <div class="fgrid" style="margin-top:.7em;align-items:end"><label><span class="note">Venta libre: qué es</span><input class="in" id="libN" placeholder="Ej: arreglo, servicio"></label><label><span class="note">Valor</span><input class="in" id="libV" type="number" min="0" step="1000" placeholder="0"></label><button type="button" class="btn2" data-act="cartFree">Agregar</button></div>
  <div style="margin-top:.7em">${UI.cart.length?UI.cart.map((i,k)=>`<div class="cart"><span><strong>${esc(i.n)}</strong> <span class="note">${fmt(i.p)} c/u</span></span><span class="row" style="gap:.4em;flex-wrap:nowrap"><button type="button" class="btn2 sm" data-act="cartDec" data-id="${k}" aria-label="Quitar uno">−</button><strong>${i.q}</strong><button type="button" class="btn2 sm" data-act="cartInc" data-id="${k}" aria-label="Sumar uno">+</button><span style="min-width:6em;text-align:right">${fmt(i.p*i.q)}</span></span></div>`).join('')+`<div class="cart" style="border:0"><strong>Total</strong><strong class="h" style="font-size:1.3em">${fmt(tot)}</strong></div>`:'<div class="note">Toca un producto para agregarlo.</div>'}</div></div>
  <div><h3 style="margin:0 0 .5em;font-size:1.1em">3. ¿Cómo paga y por dónde compró?</h3>
- <div class="row" style="gap:.5em">${PAGOS.map(p=>`<button type="button" class="btn2 sm" data-act="pay" data-v="${p}" aria-pressed="${UI.pay===p}">${p}</button>`).join('')}</div>
- <div class="row" style="gap:.5em;margin-top:.5em">${CANALES.map(p=>`<button type="button" class="btn2 sm" data-act="canal" data-v="${p}" aria-pressed="${UI.canal===p}">${p}</button>`).join('')}</div></div>
+ <div class="row" style="gap:.5em">${PGv.map(p=>`<button type="button" class="btn2 sm" data-act="pay" data-v="${p}" aria-pressed="${UI.pay===p}">${p}</button>`).join('')}</div>
+ <div class="row" style="gap:.5em;margin-top:.5em">${CNv.map(p=>`<button type="button" class="btn2 sm" data-act="canal" data-v="${p}" aria-pressed="${UI.canal===p}">${p}</button>`).join('')}</div></div>
  <label style="display:flex;gap:.7em;align-items:flex-start;background:var(--card2);border-radius:12px;padding:.9em"><input type="checkbox" id="vAut" style="width:22px;height:22px;margin-top:2px;flex:none"${UI.vAut===false?'':' checked'}><span>El cliente autoriza que le escribamos por WhatsApp con novedades y promociones (Ley 1581 de datos personales).</span></label>
  <div class="row"><button class="btn" type="submit" style="font-size:1.08em;padding:.85em 1.5em">Guardar venta${tot?' · '+fmt(tot):''}</button>${UI.cart.length?'<button type="button" class="btn2" data-act="cartClear">Vaciar</button>':''}</div>
  </form>`}
@@ -1085,11 +1083,10 @@ function openDrawer(){const d=$('#drawer');d.innerHTML=drawerHTML();d.hidden=fal
 function closeDrawer(){$('#drawer').hidden=true}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-dw]');if(t){t.dataset.dw==='open'?openDrawer():closeDrawer();return}if(e.target.closest('#drawer .dv a'))closeDrawer()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#drawer').hidden)closeDrawer()});
-function prefillSetup(){if(D.cfg.negocio)return;const f=$('#setupForm').elements;const L=store.get('vendora.lead',null);if(L&&L.email&&!f.email.value)f.email.value=L.email;if(!PLAN)return;if(!f.negocio.value)f.negocio.value=PLAN.neg||'';if(!f.dueno.value)f.dueno.value=(PLAN.nom||'').split(' ')[0];if(!f.email.value)f.email.value=PLAN.email||''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pay]');if(!b)return;const a=b.dataset.pay;
  if(a==='ciclo')PU.ciclo=b.dataset.v;else if(a==='pick'){PU.plan=b.dataset.v;if(window.vmet)vmet('plan_escogido',{plan:PU.plan,ciclo:PU.ciclo,desde:'app'});PU.step=conSesion()?'pagar':'login'}else if(a==='login'){try{sessionStorage.setItem('vendora.volver',JSON.stringify({plan:PU.plan,ciclo:PU.ciclo}))}catch(err){}location.href='/entrar';return}else if(a==='back')PU.step='planes';else if(a==='backM')PU.step='pagar';else if(a==='reintentar')PU.step=PAGO.activo?'pagar':'metodo';else if(a==='bancoOk'){PU.procT='Confirmando con tu banco…';PU.procS='Esto toma unos segundos.';payDone({banco:PU.banco});return}else if(a==='bancoNo'){payFail('Rechazaste el pago en la página del banco.');return}else if(a==='copy'){navigator.clipboard?.writeText('@vendora').then(()=>toast('Llave copiada'),()=>toast('La llave es @vendora'));return}else if(a==='entrar'){try{sessionStorage.setItem('vendora.entrarApp','1')}catch(err){}location.href='/entrar';return}
  else if(a==='skip'){PU.skip=true;store.set('vendora.admin',true);PU.open=false;PU.step='planes';if(location.hash==='#planes'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(err){location.hash='#inicio'}}route();return}
- else if(a==='enter'){PU.open=false;PU.step='planes';if(location.hash==='#planes'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(err){location.hash='#inicio'}}route();prefillSetup();return}
+ else if(a==='enter'){PU.open=false;PU.step='planes';if(location.hash==='#planes'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(err){location.hash='#inicio'}}route();return}
  showPay()});
 document.addEventListener('input',e=>{if(e.target.form&&e.target.form.id==='payForm'&&e.target.name in PU)PU[e.target.name]=e.target.value});
 document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='payForm'&&f.id!=='metForm')return;e.preventDefault();const fd=new FormData(f);
@@ -1455,13 +1452,14 @@ function vConfig(){
  <label><span class="note">Nombre del negocio *</span><input class="in" name="negocio" required value="${esc(c.negocio)}"></label>
  <label><span class="note">Tu nombre</span><input class="in" name="dueno" value="${esc(c.dueno)}"></label>
  <label><span class="note">Ciudad</span><input class="in" name="ciudad" value="${esc(c.ciudad)}"></label>
- <label><span class="note">Tipo de negocio</span><select class="in" name="tipo">${Object.entries(TIPOS).map(([k,v])=>`<option value="${k}"${c.tipo===k?' selected':''}>${v.n}</option>`).join('')}</select></label>
- <label><span class="note">Meta de ventas al mes</span><input class="in" name="meta" type="number" min="0" step="100000" value="${+c.meta||''}"></label>
+ <label><span class="note">Tipo de negocio</span><select class="in" name="tipo">${c.tipo?'':'<option value="" selected disabled>Escoge una opción</option>'}${Object.entries(TIPOS).map(([k,v])=>`<option value="${k}"${c.tipo===k?' selected':''}>${v.n}</option>`).join('')}</select></label>
+ <label><span class="note">Meta de ventas al mes (pesos)</span><input class="in pesos" name="meta" inputmode="numeric" autocomplete="off" placeholder="En pesos al mes" value="${+c.meta?puntos(c.meta):''}"></label>
  <label><span class="note">WhatsApp del negocio</span><input class="in" name="wa" type="tel" value="${esc(c.wa)}"></label>
  <label><span class="note">Correo del negocio</span><input class="in" name="email" type="email" value="${esc(c.email)}"></label></div>
+ <h2 style="margin:.4em 0 0;font-size:1.1em">Cómo vendes</h2>${suComoVendes(c)}
  <div class="row"><button class="btn" type="submit">Guardar cambios</button><a class="btn2" href="#gastos">Gastos fijos, empleados y categorías</a></div></form>
- <div class="card col" style="gap:.7em"><h2 style="margin:0;font-size:1.1em">Tu información</h2><div class="note">Tus datos se guardan en este navegador. Copia una respaldo para pasarlos a otro computador.</div>
- <div class="row"><a class="btn2" href="#importar">Importar de Excel</a><button class="btn2" data-act="export">Copiar respaldo</button><button class="btn2" data-act="importShow">Cargar respaldo</button><button class="btn2" data-act="demo">Cargar datos de ejemplo</button><button class="btn2 danger" data-act="reset">Borrar todo y empezar de cero</button></div>
+ <div class="card col" style="gap:.7em"><h2 style="margin:0;font-size:1.1em">Tu información</h2><div class="note">Con tu cuenta, tus datos se guardan en la nube: los ves igual en el celular y en el computador donde entres. También puedes copiar un respaldo.</div>
+ <div class="row"><a class="btn2" href="#importar">Importar de Excel</a><button class="btn2" data-act="export">Copiar respaldo</button><button class="btn2" data-act="importShow">Cargar respaldo</button><button class="btn2 danger" data-act="reset">Borrar todo y empezar de cero</button></div>
  <div id="importBox" hidden class="col" style="gap:.5em"><label><span class="note">Pega aquí el respaldo</span><textarea class="in" id="importTxt"></textarea></label><div><button class="btn" data-act="import">Cargar</button></div></div>
  <textarea class="in" id="exportTxt" hidden readonly aria-label="Respaldo"></textarea></div>`}
 
@@ -1472,19 +1470,150 @@ function render(keepFocus){
  $('#bizLine').textContent=[D.cfg.negocio,D.cfg.ciudad].filter(Boolean).join(' · ');
  const risk=cliStats().filter(s=>s.seg==='En riesgo').length,low=D.productos.filter(p=>p.s<=p.m).length,pend=D.envios.filter(e=>e.st<2).length;
  const pg=pendientes(new Date().getFullYear(),new Date().getMonth());const badge={clientes:risk,inventario:low,envios:pend,gastos:pg.emp.length+pg.fij.length};
- $('#navlist').innerHTML=SCREENS.map(s=>`<a class="nav" href="#${s[0]}"${s[0]===cur?' aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[s[0]]}"/></svg><span>${s[1]}</span>${badge[s[0]]?`<span class="badge">${badge[s[0]]}</span>`:''}</a>`).join('');
+ $('#navlist').innerHTML=SCREENS.map(s=>`<a class="nav" href="#${s[0]}"${s[0]===cur?' aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[s[0]]}"/></svg><span>${s[1]}${s[0]==='envios'&&D.cfg.envios===false&&!DEMO.on?'<span class="opc">opcional</span>':''}</span>${badge[s[0]]?`<span class="badge">${badge[s[0]]}</span>`:''}</a>`).join('');
  {const tt=cur==='inicio'?greet()+(D.cfg.dueno?', '+D.cfg.dueno:''):SCREENS.find(s=>s[0]===cur)[1],el=$('#title');if(el.dataset.t!==tt){el.dataset.t=tt;el.innerHTML=reveal(esc(tt))}}
  $('#subtitle').textContent=cur==='inicio'?'Así va '+(D.cfg.negocio||'tu negocio')+' hoy.':SUB[cur];
  $('#view').innerHTML=VIEWS[cur]();
  if(keepFocus&&fid){const el=document.getElementById(fid);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
  {let salto=false;try{salto=sessionStorage.getItem('vendora.saltarSetup')==='1'}catch(e){}
-  $('#setup').hidden=!!D.cfg.negocio||salto;$('#setupBar').hidden=!!D.cfg.negocio||!salto;$('#setupLogin').hidden=!!window.VSES}
+  void salto;suPintar()}
  showPay();
 }
 function route(){let h=location.hash.slice(1);if(h==='demo'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(e){}entrarDemo('bienvenida');return}if(GUIA.modo==='ayuda')cerrarGuia();if(h==='admin'){PU.skip=true;store.set('vendora.admin',true);PU.open=false;h='inicio';try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(e){}}if(h==='planes'){PU.open=true;if(PU.step==='ok')PU.step='planes'}const nx=VIEWS[h]?h:'inicio';if(nx!==cur){UI.q='';UI.editP=null;UI.editE=null;UI.editEmp=null}cur=nx;UI.confirmDel=null;UI.confirmReset=false;if(cur!=='venta')UI.ventaOk='';render();animView();window.scrollTo(0,0);if(window.vmet)vmet('pantalla_abierta',{pantalla:cur})}
 function animView(){const v=$('#view');[...v.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,10)));v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');clearTimeout(animView.t);animView.t=setTimeout(()=>v.classList.remove('enter'),1400)}
 const commit=(msg)=>{save();render();if(msg)toast(msg)};
 const addMov=(p,d,why)=>{D.movs.unshift({fecha:new Date().toISOString(),pid:p.id,n:p.n+(p.var?' '+p.var:''),d,why});if(d&&(why==='Ajuste manual'||why==='Edición')&&window.vmet)vmet('inventario_ajustado',{cambio:d,motivo:why})};
+
+// ---------- configuración inicial: 7 pasos con los datos reales del negocio ----------
+// Sale cuando una cuenta nueva entra por primera vez. Nada viene lleno ni marcado: todo lo escribe el dueño.
+// El avance se guarda en D.cfg.setup = {paso, listo, ...} (y en su cuenta), así no se pierde si cierra la ventana.
+const SU_PASOS=['Tu negocio','Contacto','Cómo vendes','Tu meta','Tus gastos fijos','Tu equipo','Tus productos y clientes'];
+const SU={solo:null,v:0,k:'',err:'',limpiar:[]};
+const pesos=v=>+String(v??'').replace(/\D/g,'').slice(0,12)||0;
+const puntos=n=>Math.round(+n||0).toLocaleString('es-CO');
+const celOk=t=>{const d=String(t||'').replace(/\D/g,'');return d.length===10&&d[0]==='3'};
+const primero=(lista,pref)=>Array.isArray(pref)&&pref.length?[...lista.filter(x=>pref.includes(x)),...lista.filter(x=>!pref.includes(x))]:lista;
+const PAGO_TXT={'Tarjeta':'Tarjeta o datáfono'};
+const suFalta=()=>['canales','pagos','envios'].some(k=>!(k in D.cfg));
+const suNecesita=()=>!DEMO.on&&(D.cfg.setup?!D.cfg.setup.listo:!D.cfg.negocio);
+const suPaso=()=>SU.solo?SU.solo[0]:Math.min(8,Math.max(1,+(D.cfg.setup&&D.cfg.setup.paso)||1));
+const chk=(type,name,val,txt,on)=>`<label class="chk"><input type="${type}" name="${name}" value="${esc(val)}"${on?' checked':''}>${esc(txt)}</label>`;
+// "Cómo vendes": lo usan el paso 3 y Configuración
+const suComoVendes=c=>`<div class="su-g"><div class="note">¿Por dónde vendes? Escoge todos los que uses.</div><div class="row" style="gap:.5em">${CANALES.map(k=>chk('checkbox','canales',k,k,(c.canales||[]).includes(k))).join('')}</div></div>
+ <div class="su-g"><div class="note">¿Qué formas de pago recibes?</div><div class="row" style="gap:.5em">${PAGOS.map(k=>chk('checkbox','pagos',k,PAGO_TXT[k]||k,(c.pagos||[]).includes(k))).join('')}</div></div>
+ <div class="su-g"><div class="note">¿Haces envíos a domicilio o a otras ciudades?</div><div class="row" style="gap:.5em">${chk('radio','envios','si','Sí',c.envios===true)}${chk('radio','envios','no','No',c.envios===false)}</div></div>`;
+function suLeerComoVendes(fd){D.cfg.canales=fd.getAll('canales').filter(k=>CANALES.includes(k));D.cfg.pagos=fd.getAll('pagos').filter(k=>PAGOS.includes(k));const ev=fd.get('envios');D.cfg.envios=ev==='si'?true:ev==='no'?false:null}
+function suPasoHTML(p){const c=D.cfg,st=c.setup||{};
+ if(p===1)return `<div class="fgrid">
+ <label><span class="note">Nombre del negocio *</span><input class="in" name="negocio" required maxlength="60" autocomplete="organization" value="${esc(c.negocio)}"></label>
+ <label><span class="note">Tipo de negocio *</span><select class="in" name="tipo" required><option value=""${TIPOS[c.tipo]?'':' selected'} disabled>Escoge una opción</option>${Object.entries(TIPOS).map(([k,v])=>`<option value="${k}"${c.tipo===k?' selected':''}>${v.n}</option>`).join('')}</select></label>
+ <label><span class="note">Ciudad *</span><input class="in" name="ciudad" required maxlength="40" autocomplete="address-level2" value="${esc(c.ciudad)}"></label>
+ <label><span class="note">Tu nombre *</span><input class="in" name="dueno" required maxlength="40" autocomplete="given-name" value="${esc(c.dueno)}"></label></div>`;
+ if(p===2)return `<p class="mut" style="margin:0">Así te encuentran tus clientes. Todo es opcional.</p><div class="fgrid">
+ <label><span class="note">WhatsApp del negocio</span><input class="in" name="wa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="10 números" value="${esc(c.wa)}"></label>
+ <label><span class="note">Correo del negocio</span><input class="in" name="email" type="email" inputmode="email" autocomplete="email" value="${esc(c.email)}"></label>
+ <label><span class="note">Usuario de Instagram</span><input class="in" name="ig" autocomplete="off" placeholder="@usuario" value="${c.ig?'@'+esc(c.ig):''}"></label></div>`;
+ if(p===3)return `<p class="mut" style="margin:0">Así, al registrar una venta, te salen primero tus opciones.</p>${suComoVendes(c)}`;
+ if(p===4)return `<label style="max-width:24em"><span class="note">Meta de ventas al mes (pesos) *</span><input class="in pesos" name="meta" required inputmode="numeric" autocomplete="off" placeholder="En pesos al mes" value="${+c.meta?puntos(c.meta):''}"></label>
+ <div class="note">Es lo que quieres vender en un mes; puedes cambiarla después.</div>`;
+ if(p===5){const cs=c.cats.filter(k=>k!==NOMINA);return `<p class="mut" style="margin:0">Lo que pagas todos los meses aunque no vendas: arriendo, servicios, internet, publicidad… La nómina va en el paso siguiente.</p>
+ ${c.gastos.length?`<div class="col" style="gap:.4em">${c.gastos.map((g,i)=>`<div class="su-item"><span><strong>${esc(g.n)}</strong> <span class="note">· ${esc(g.cat)}</span></span><span class="row" style="gap:.5em;flex-wrap:nowrap"><strong>${fmt(g.v)}</strong><button type="button" class="btn2 sm" data-su="gDel" data-i="${i}" aria-label="Quitar ${esc(g.n)}">Quitar</button></span></div>`).join('')}<div class="note">Total al mes: <strong>${fmt(c.gastos.reduce((a,g)=>a+(+g.v||0),0))}</strong></div></div>`:''}
+ <div class="su-mini"><strong>${c.gastos.length?'Agregar otro gasto fijo':'Agrega tu primer gasto fijo'}</strong><div class="fgrid" style="align-items:end">
+ <label><span class="note">Nombre del gasto</span><input class="in" name="gN" maxlength="60" autocomplete="off"></label>
+ <label><span class="note">Categoría</span><select class="in" name="gCat"><option value="" selected disabled>Escoge una opción</option>${cs.map(k=>`<option>${esc(k)}</option>`).join('')}</select></label>
+ <label><span class="note">Valor al mes (pesos)</span><input class="in pesos" name="gV" inputmode="numeric" autocomplete="off" placeholder="En pesos al mes"></label></div>
+ <div class="row" style="gap:.5em"><button type="button" class="btn2" data-su="gAdd">+ Agregar gasto fijo</button>${c.gastos.length?'':`<button type="button" class="btn2" data-su="gNo" aria-pressed="${!!st.sinFijos}">No tengo gastos fijos</button>`}</div></div>`}
+ if(p===6){const tiene=st.emp||(D.empleados.length?'si':'');return `<div class="su-g"><div class="su-q"><strong>¿Tienes empleados? *</strong></div><div class="row" style="gap:.5em">${chk('radio','tieneEmp','si','Sí',tiene==='si')}${chk('radio','tieneEmp','no','No, trabajo solo',tiene==='no')}</div></div>
+ <div id="suEmpSi" class="col" style="gap:.8em"${tiene==='si'?'':' hidden'}>
+ ${D.empleados.length?`<div class="col" style="gap:.4em">${D.empleados.map(e=>`<div class="su-item"><span><strong>${esc(e.n)}</strong>${e.cargo?' <span class="note">· '+esc(e.cargo)+'</span>':''}</span><span class="row" style="gap:.5em;flex-wrap:nowrap"><strong>${fmt(e.sal)}</strong><button type="button" class="btn2 sm" data-su="eDel" data-i="${e.id}" aria-label="Quitar a ${esc(e.n)}">Quitar</button></span></div>`).join('')}</div>`:''}
+ <div class="su-mini"><strong>${D.empleados.length?'Agregar otro empleado':'Agrega a tu primer empleado'}</strong><div class="fgrid">
+ <label><span class="note">Nombre *</span><input class="in" name="eN" maxlength="60" autocomplete="off"></label>
+ <label><span class="note">Cargo</span><input class="in" name="eCargo" maxlength="40" autocomplete="off"></label>
+ <label><span class="note">Salario mensual (pesos) *</span><input class="in pesos" name="eSal" inputmode="numeric" autocomplete="off" placeholder="En pesos al mes"></label>
+ <label><span class="note">Cédula</span><input class="in" name="eCed" inputmode="numeric" autocomplete="off" maxlength="15"></label>
+ <label><span class="note">Celular</span><input class="in" name="eTel" type="tel" inputmode="tel" autocomplete="off" placeholder="10 números"></label></div>
+ <div><button type="button" class="btn2" data-su="eAdd">+ Agregar empleado</button></div></div>
+ <div class="su-g"><div class="su-q"><strong>¿Les pagas prestaciones y seguridad social? *</strong></div><div class="row" style="gap:.5em">${chk('radio','prest','si','Sí',st.prestR&&c.prest)}${chk('radio','prest','no','No',st.prestR&&!c.prest)}</div><div class="note">Así Vendora suma ese costo a tu nómina. Confírmalo con tu contador.</div></div></div>`}
+ if(p===7)return `<p class="mut" style="margin:0">¿Cómo quieres subir tus productos y tus clientes? Puedes hacerlo ahora o después.</p>
+ <div class="col" style="gap:.5em">${[['excel','Importar mi Excel','Si ya los tienes en Excel o Google Sheets. Vendora acomoda todo solo.'],['mano','Agregarlos a mano','Uno por uno: nombre, categoría, talla, unidades, precio, costo y proveedor.'],['despues','Lo hago después','Empiezas a usar Vendora y los agregas cuando quieras.']].map(o=>`<label class="su-item" style="cursor:pointer;justify-content:flex-start"><input type="radio" name="carga" value="${o[0]}"${st.carga===o[0]?' checked':''} style="width:22px;height:22px;accent-color:var(--acc);flex:none"><span><strong>${o[1]}</strong><br><span class="note">${o[2]}</span></span></label>`).join('')}</div>
+ <div class="note">Para guardar a un cliente necesitas su autorización de datos (Ley 1581).</div>`;
+ // p===8: resumen
+ const no='<span class="mut">Sin llenar</span>',lst=a=>a&&a.length?a.map(x=>esc(PAGO_TXT[x]||x)).join(', '):no;
+ const fila=(t,v,paso)=>`<div class="su-item"><div><span class="note">${t}</span><span>${v}</span></div><button type="button" class="btn2 sm" data-su="ir" data-v="${paso}">Cambiar</button></div>`;
+ const tg=c.gastos.reduce((a,g)=>a+(+g.v||0),0);
+ return `<p class="mut" style="margin:0">Revisa que todo esté bien. Puedes cambiarlo ahora o después en Configuración.</p><div class="su-res">
+ ${fila('Tu negocio',`<strong>${esc(c.negocio)}</strong> · ${esc((TIPOS[c.tipo]||{}).n||'')} · ${esc(c.ciudad)}<br>${esc(c.dueno)}`,1)}
+ ${fila('Contacto',[c.wa?'WhatsApp '+esc(c.wa):'',c.email?esc(c.email):'',c.ig?'@'+esc(c.ig):''].filter(Boolean).join(' · ')||no,2)}
+ ${fila('Cómo vendes',`Por: ${lst(c.canales)}<br>Recibes: ${lst(c.pagos)}<br>Envíos: ${c.envios===true?'Sí':c.envios===false?'No':no}`,3)}
+ ${fila('Meta del mes',`<strong>${fmt(c.meta)}</strong>`,4)}
+ ${fila('Gastos fijos',c.gastos.length?`${c.gastos.length} gasto${c.gastos.length===1?'':'s'} · ${fmt(tg)} al mes`:'No tienes gastos fijos',5)}
+ ${fila('Tu equipo',D.empleados.length?`${D.empleados.length} empleado${D.empleados.length===1?'':'s'} · ${c.prest?'con':'sin'} prestaciones`:'Trabajas solo',6)}
+ ${fila('Productos y clientes',{excel:'Importar mi Excel',mano:'Agregarlos a mano',despues:'Lo hago después'}[st.carga]||no,7)}</div>`}
+function suHTML(){const p=suPaso(),solo=!!SU.solo,fin=p===8;
+ const top=solo?`<div class="su-top"><h2 id="suTit" style="margin:0;font-size:1.45em">Completa los datos de tu negocio</h2><p class="mut" style="margin:0">Nos falta saber cómo vendes. Toma un minuto.</p></div>`
+  :`<div class="su-top"><div class="row" style="gap:.6em;flex-wrap:nowrap"><svg class="logo oncard" viewBox="8 4 104 112" style="font-size:1.3em" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg><span class="su-paso">${fin?'Último vistazo':`Paso ${p} de 7`}</span></div>
+  <h2 id="suTit" style="margin:0;font-size:1.45em">${fin?'Revisa y empieza':SU_PASOS[p-1]}</h2><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="${Math.min(p,7)}" aria-label="Avance de la configuración"><i style="width:${Math.round(Math.min(p,7)/7*100)}%"></i></div></div>`;
+ return `<form id="suForm" class="col" style="gap:1em" novalidate>${top}${suPasoHTML(p)}${SU.err?`<p class="su-err" role="alert">${esc(SU.err)}</p>`:''}
+ <div class="su-pie"><span class="row" style="gap:.5em">${p>1&&!solo?'<button type="button" class="btn2" data-su="atras">Atrás</button>':''}<button type="submit" class="btn">${fin?'Empezar a usar Vendora':solo?'Guardar':'Siguiente'}</button></span>
+ <button type="button" class="btn2 sm" data-su="luego">${solo?'Ahora no':'Terminar después'}</button></div>
+ ${solo||p>1?'':'<div class="note">Con tu cuenta, todo se guarda en la nube. Puedes cambiarlo después en Configuración.</div>'}</form>`}
+// Pinta el paso a paso sin borrar lo que la persona ya escribió
+function suPintar(){const ov=$('#setup');if(!ov)return;let salto=false;try{salto=sessionStorage.getItem('vendora.saltarSetup')==='1'}catch(e){}
+ const lista=!window.VSES||NUBE.revisada,nec=lista&&suNecesita(),ver=lista&&!DEMO.on&&(SU.solo?true:nec&&!salto);
+ const comp=lista&&!DEMO.on&&!nec&&!SU.solo&&!!D.cfg.negocio&&suFalta();
+ ov.hidden=!ver;
+ const bar=$('#setupBar');bar.hidden=!((nec&&salto&&!ver)||comp);
+ if(!bar.hidden){$('#setupTxt').innerHTML=comp?'<strong>Completa los datos de tu negocio.</strong> Cuéntanos por dónde vendes, qué pagos recibes y si haces envíos.':'<strong>Te falta terminar de configurar tu negocio.</strong> Sigue donde ibas cuando quieras.';const b=$('#setupBtn');b.textContent=comp?'Completar ahora':'Seguir configurando';b.dataset.v=comp?'completar':''}
+ $('#setupLogin').hidden=!!window.VSES;
+ if(!ver){SU.k='';return}
+ const k=suPaso()+'|'+SU.v+'|'+(SU.solo?1:0);if(SU.k===k)return;
+ const box=$('#suBox'),f=$('#suForm'),antes={},marcas={},mismo=SU.k.split('|')[0]===String(suPaso());
+ if(f&&mismo)[...f.elements].forEach(el=>{if(!el.name)return;if(el.type==='checkbox'||el.type==='radio')marcas[el.name+'='+el.value]=el.checked;else if(!SU.limpiar.includes(el.name))antes[el.name]=el.value});
+ SU.k=k;box.innerHTML=suHTML();SU.limpiar=[];
+ const nf=$('#suForm');if(mismo)[...nf.elements].forEach(el=>{if(!el.name)return;const mk=el.name+'='+el.value;if((el.type==='checkbox'||el.type==='radio')&&mk in marcas)el.checked=marcas[mk];else if(el.name in antes&&el.type!=='checkbox'&&el.type!=='radio')el.value=antes[el.name]});
+ const em=nf.querySelector('input[name="tieneEmp"]:checked');if($('#suEmpSi')&&em)$('#suEmpSi').hidden=em.value!=='si';
+ if(!mismo){box.scrollTop=0;const first=nf.querySelector('.su-err')?null:nf.querySelector('input:not([type=radio]):not([type=checkbox]),select');if(first&&matchMedia('(pointer:fine)').matches)first.focus()}
+ if(SU.err)nf.querySelector('.su-err')?.scrollIntoView({block:'nearest'})}
+function suIr(p,solo){SU.solo=solo||null;if(!SU.solo){D.cfg.setup=D.cfg.setup||{listo:false};D.cfg.setup.paso=p}SU.err='';SU.v++;SU.k='';render()}
+function suErr(t){SU.err=t;SU.v++;suPintar()}
+function suSiguiente(fd){const solo=!!SU.solo,p=suPaso(),c=D.cfg,txt=k=>String(fd.get(k)||'').trim();SU.err='';
+ if(solo){suLeerComoVendes(fd);SU.solo=null;SU.k='';commit('Listo, guardamos cómo vendes.');return}
+ if(!c.setup)c.setup={paso:1,listo:false};const st=c.setup;
+ if(p===1){const o={negocio:txt('negocio'),tipo:txt('tipo'),ciudad:txt('ciudad'),dueno:txt('dueno')};
+  if(!o.negocio||!TIPOS[o.tipo]||!o.ciudad||!o.dueno)return suErr('Llena los campos con *: nombre del negocio, tipo de negocio, ciudad y tu nombre.');Object.assign(c,o)}
+ else if(p===2){const wa=txt('wa'),em=txt('email'),ig=igUser(fd.get('ig'));
+  if(wa&&!celOk(wa))return suErr('El WhatsApp debe tener 10 números y empezar por 3.');
+  if(em&&!MAIL_RE.test(em))return suErr('Revisa el correo: debe tener @ y un punto, como nombre@dominio.com.');
+  if(ig&&!/^[A-Za-z0-9._]{1,30}$/.test(ig))return suErr('Revisa tu usuario de Instagram: solo letras, números, punto y guion bajo.');
+  c.wa=wa;c.email=em;c.ig=ig;D.conn.instagram=!!ig}
+ else if(p===3)suLeerComoVendes(fd);
+ else if(p===4){const m=pesos(fd.get('meta'));if(!(m>0))return suErr('Escribe tu meta de ventas del mes, en pesos.');c.meta=m}
+ else if(p===5){if(txt('gN')||pesos(fd.get('gV')))return suErr('Toca "+ Agregar gasto fijo" para guardar el gasto que escribiste.');
+  if(!c.gastos.length&&!st.sinFijos)return suErr('Agrega tus gastos fijos o toca "No tengo gastos fijos".')}
+ else if(p===6){const t=fd.get('tieneEmp');if(!t)return suErr('Cuéntanos si tienes empleados.');st.emp=t;
+  if(t==='si'){if(txt('eN')||pesos(fd.get('eSal')))return suErr('Toca "+ Agregar empleado" para guardar al empleado que escribiste.');
+   if(!D.empleados.length)return suErr('Agrega a tus empleados, o escoge "No, trabajo solo".');
+   const pr=fd.get('prest');if(!pr)return suErr('Cuéntanos si les pagas prestaciones y seguridad social.');c.prest=pr==='si';st.prestR=true}
+  else{c.prest=false;st.prestR=false}}
+ else if(p===7){const ca=fd.get('carga');if(!ca)return suErr('Escoge cómo quieres subir tus productos y clientes.');st.carga=ca}
+ if(p===8){const ca=st.carga;c.setup={listo:true};commit('¡Listo! '+c.negocio+' está configurado.');if(window.vmet)vmet('configuracion_terminada',{});
+  if(ca==='excel')location.hash='importar';else if(ca==='mano'){location.hash='inventario';setTimeout(()=>{if(cur==='inventario'){UI.editP='new';render();$('#pForm input')?.focus();toast('Agrega tus productos. Tus clientes, en Clientes.')}},80)}else location.hash='inicio';return}
+ st.paso=p+1;st.listo=false;if(window.vmet)vmet('configuracion_paso',{paso:p});SU.v++;save();render()}
+document.addEventListener('input',e=>{const el=e.target;if(el.classList&&el.classList.contains('pesos')){const d=el.value.replace(/\D/g,'').slice(0,12);el.value=d?(+d).toLocaleString('es-CO'):''}});
+document.addEventListener('change',e=>{if(e.target.name==='tieneEmp'&&$('#suEmpSi'))$('#suEmpSi').hidden=e.target.value!=='si'});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-su]');if(!b)return;const a=b.dataset.su,f=$('#suForm'),c=D.cfg;
+ if(a==='luego'&&SU.solo){SU.solo=null;SU.k='';render();return}
+ if(!c.setup)c.setup={paso:suPaso(),listo:false};const st=c.setup,val=n=>f&&f.elements[n]?String(f.elements[n].value||'').trim():'';SU.err='';
+ if(a==='atras'){st.paso=Math.max(1,suPaso()-1);SU.v++;render()}
+ else if(a==='ir'){st.paso=+b.dataset.v;SU.v++;render()}
+ else if(a==='luego'){try{sessionStorage.setItem('vendora.saltarSetup','1')}catch(err){}save();render();toast('Listo. Sigue configurando cuando quieras.')}
+ else if(a==='gAdd'){const n=val('gN'),cat=val('gCat'),v=pesos(val('gV'));if(!n||!cat||!(v>0))return suErr('Para agregar un gasto fijo escribe el nombre, escoge la categoría y pon el valor al mes.');
+  c.gastos.push({n,v,cat});st.sinFijos=false;SU.limpiar=['gN','gCat','gV'];save();SU.v++;suPintar()}
+ else if(a==='gDel'){c.gastos.splice(+b.dataset.i,1);save();SU.v++;suPintar()}
+ else if(a==='gNo'){st.sinFijos=true;c.gastos=[];st.paso=6;if(window.vmet)vmet('configuracion_paso',{paso:5});save();SU.v++;render()}
+ else if(a==='eAdd'){const n=val('eN'),sal=pesos(val('eSal')),tel=val('eTel');if(!n||!(sal>0))return suErr('Para agregar un empleado escribe su nombre y su salario mensual.');if(tel&&!celOk(tel))return suErr('El celular del empleado debe tener 10 números y empezar por 3.');
+  D.empleados.push({id:nid(),ingreso:new Date().toISOString(),n,ced:val('eCed').replace(/\D/g,''),tel,email:'',cargo:val('eCargo'),sal});st.emp='si';SU.limpiar=['eN','eCargo','eSal','eCed','eTel'];save();SU.v++;suPintar()}
+ else if(a==='eDel'){D.empleados=D.empleados.filter(x=>x.id!==+b.dataset.i);save();SU.v++;suPintar()}});
 
 // ---------- acciones ----------
 document.addEventListener('click',e=>{
@@ -1525,8 +1654,8 @@ document.addEventListener('click',e=>{
  case 'cartInc':{const i=UI.cart[+id],p=i.pid&&D.productos.find(x=>x.id===i.pid);if(p&&i.q>=p.s){toast('No hay más unidades');break}i.q++;render();break}
  case 'cartDec':{const i=UI.cart[+id];i.q--;if(i.q<=0)UI.cart.splice(+id,1);render();break}
  case 'cartClear':UI.cart=[];render();break;
- case 'pay':UI.pay=v;render();break;
- case 'canal':UI.canal=v;render();break;
+ case 'pay':UI.pay=v;UI.payPick=true;render();break;
+ case 'canal':UI.canal=v;UI.canalPick=true;render();break;
  case 'envSt':{const en=D.envios.find(x=>x.id===+id);en.st=(en.st+1)%3;commit();break}
  case 'iaCrear':{if(DEMO.on||!window.VSES){toast(DEMO.on?'En el demo no se crean llaves. Entra con tu cuenta para conectar tu IA.':'Entra con tu cuenta para crear tu llave.');break}
   if(IA.creando)break;const nom=(($('#iaNom')||{}).value||'').trim()||'Mi IA';IA.creando=true;render();
@@ -1569,11 +1698,11 @@ document.addEventListener('click',e=>{
  case 'borrarNo':$('#borrarDlg').hidden=true;$('[data-act=reset]')?.focus();break;
  case 'borrarSi':if($('#borrarIn').value.trim().toUpperCase()!=='BORRAR')break;if(DEMO.on){$('#borrarDlg').hidden=true;toast('En el demo no se borra nada: sal del demo para manejar tus datos.');break}$('#borrarDlg').hidden=true;D=blank();save();location.hash='inicio';render();toast('Listo. Todo quedó en cero.');break;
  case 'setupSaltar':try{sessionStorage.setItem('vendora.saltarSetup','1')}catch(err){}render();toast('Listo. Configura tu negocio cuando quieras.');break;
- case 'setupAbrir':try{sessionStorage.removeItem('vendora.saltarSetup')}catch(err){}render();break;
+ case 'setupAbrir':try{sessionStorage.removeItem('vendora.saltarSetup')}catch(err){}if(v==='completar')suIr(3,[3]);else{SU.v++;render()}break;
  case 'demo':entrarDemo('app');break;
  }
 });
-function readCfg(){const f=$('#cfgForm');if(!f)return;const fd=new FormData(f);['negocio','dueno','ciudad','tipo','wa','email'].forEach(k=>D.cfg[k]=String(fd.get(k)||'').trim());D.cfg.meta=+fd.get('meta')||0}
+function readCfg(){const f=$('#cfgForm');if(!f)return;const fd=new FormData(f);['negocio','dueno','ciudad','wa','email'].forEach(k=>D.cfg[k]=String(fd.get(k)||'').trim());if(TIPOS[fd.get('tipo')])D.cfg.tipo=fd.get('tipo');D.cfg.meta=pesos(fd.get('meta'));suLeerComoVendes(fd)}
 document.addEventListener('change',e=>{if(e.target.id==='mpSel'){UI.mp=+e.target.value;render()}});
 document.addEventListener('input',e=>{const id=e.target.id;
  if(id==='cliSearch'||id==='invQ'){UI.q=e.target.value;render(true)}
@@ -1582,8 +1711,8 @@ document.addEventListener('input',e=>{const id=e.target.id;
  else if(id==='vAut'){UI.vAut=e.target.checked}
  else if(id==='msgEdit'){const s=cliStats().find(s=>s.c.id===UI.sel);if(s)$('#waBtn').href=waLink(s.c,e.target.value)}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=new FormData(f);
- if(f.id==='setupForm'){D.cfg.negocio=String(fd.get('negocio')).trim();D.cfg.dueno=String(fd.get('dueno')||'').trim();D.cfg.ciudad=String(fd.get('ciudad')||'').trim();D.cfg.tipo=fd.get('tipo');D.cfg.meta=+fd.get('meta')||0;D.cfg.wa=String(fd.get('wa')||'').trim();D.cfg.email=String(fd.get('email')||'').trim();commit('¡Listo! '+D.cfg.negocio+' está configurado.')}
- else if(f.id==='cfgForm'){readCfg();commit('Cambios guardados')}
+ if(f.id==='suForm'){suSiguiente(fd);return}
+ else if(f.id==='cfgForm'){const fd2=new FormData(f),wa=String(fd2.get('wa')||'').trim(),em=String(fd2.get('email')||'').trim();if(wa&&!celOk(wa)){toast('El WhatsApp debe tener 10 números y empezar por 3');return}if(em&&!MAIL_RE.test(em)){toast('Revisa el correo del negocio');return}readCfg();commit('Cambios guardados')}
  else if(f.id==='igForm'){const u=igUser(fd.get('ig'));if(!/^[A-Za-z0-9._]{1,30}$/.test(u)){toast('Escribe tu usuario, por ejemplo @tunegocio');return}D.cfg.ig=u;D.conn.instagram=true;UI.igEdit=false;commit('Perfil de Instagram guardado: @'+u)}
  else if(f.id==='egForm'){const o={fecha:dayISO(fd.get('fecha')),cat:String(fd.get('cat')),desc:String(fd.get('desc')).trim(),v:Math.max(0,+fd.get('v')||0),pago:String(fd.get('pago')),recibo:String(fd.get('recibo')||'').trim(),prov:String(fd.get('prov')||'').trim()};UI.lastCat=o.cat;
   if(UI.editE!=null){Object.assign(D.egresos.find(e=>e.id===UI.editE),o);UI.editE=null;commit('Gasto actualizado')}else{D.egresos.push({id:nid(),emp:null,fijo:null,...o});commit('Gasto guardado')}}
@@ -1692,7 +1821,7 @@ const AYUDA={
  mercado:{t:'Estudio de mercado',para:'Compara tus precios con los de otras tiendas y mira cómo han cambiado tus costos.',como:'En cada producto anota el precio de la competencia. Vendora te dice si estás caro, barato o en el punto.',ej:'Valentina vio que su jean wide leg está más barato que en el almacén del centro, así que tiene espacio para subirlo un poco.'},
  canales:{t:'Ventas por canal',para:'Te muestra cuánto vendes por cada canal: tienda, WhatsApp, Instagram, MercadoLibre…',como:'Cada vez que registras una venta escoges el canal. Aquí ves cuál te deja más y dónde vale la pena poner tu tiempo y tu publicidad.',ej:'Moda Valentina vende casi todo en la tienda, pero Instagram y WhatsApp ya le traen buenas ventas.'},
  importar:{t:'Importar y exportar',para:'Trae tus productos y clientes desde Excel, o saca tus datos en Excel o PDF.',como:'Sube tu archivo y Vendora acomoda las columnas solo. Revisa que todo esté bien y toca Importar.',ej:'Si Valentina tenía sus productos en Excel, los sube y en un minuto quedan en Vendora.'},
- config:{t:'Configuración',para:'Los datos de tu negocio: nombre, meta del mes, WhatsApp, tipos de gasto y tu respaldo.',como:'Cambia lo que quieras y guarda. Aquí también puedes copiar un respaldo de tus datos.',ej:'Valentina puso su meta de $12.000.000 al mes y el WhatsApp de la tienda.'}};
+ config:{t:'Configuración',para:'Los datos de tu negocio: nombre, meta del mes, contacto, cómo vendes (por dónde, formas de pago y envíos) y tu respaldo.',como:'Cambia lo que quieras y toca Guardar cambios. Con tu cuenta se guarda en la nube, así lo ves igual en el celular y en el computador. Aquí también puedes copiar un respaldo.',ej:'Valentina puso su meta de $12.000.000 al mes y el WhatsApp de la tienda.'}};
 const RECORRIDO=['inicio','venta','clientes','inventario','cuentas','mensajes','envios','conexiones'];
 const GUIA={modo:null,i:0,terminado:false};
 // En el demo solo se mira: se puede navegar y cambiar filtros, pero nada que cree, cambie, borre o envíe.
@@ -1762,11 +1891,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-guia]');if
  else if(a==='ayuda')abrirGuia('ayuda');
  else if(a==='salir')salirDemo();
  else if(a==='plan'){salirDemo();location.hash='planes'}
- else if(a==='configurar'){salirDemo();if(D.cfg.negocio)location.hash='config';else{try{sessionStorage.removeItem('vendora.saltarSetup')}catch(err){}render();$('#setupForm input')?.focus()}}});
+ else if(a==='configurar'){salirDemo();if(D.cfg.negocio&&!(D.cfg.setup&&!D.cfg.setup.listo))location.hash='config';else{try{sessionStorage.removeItem('vendora.saltarSetup')}catch(err){}SU.v++;render();$('#suForm input,#suForm select')?.focus()}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GUIA.modo)cerrarGuia()});
 
 // ---------- inicio ----------
-$('#tipoSel').innerHTML=Object.entries(TIPOS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
 const setEasy=()=>{document.body.classList.remove('easy')};
 const copiarTexto=t=>{const ok=()=>toast('Guía '+t+' copiada');if(navigator.clipboard&&isSecureContext)return navigator.clipboard.writeText(t).then(ok,()=>{});const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(err){toast('No se pudo copiar. La guía es '+t)}x.remove()};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-copia]');if(!c)return;copiarTexto(c.dataset.copia);c.classList.add('hecho');setTimeout(()=>c.classList.remove('hecho'),1200)});
@@ -1775,7 +1903,7 @@ $('#borrarIn').addEventListener('input',e=>{const ok=e.target.value.trim().toUpp
 $('#borrarIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#borrarSi').disabled)$('#borrarSi').click()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#borrarDlg').hidden)$('#borrarDlg').hidden=true});
 $('#borrarDlg').addEventListener('click',e=>{if(e.target.id==='borrarDlg')$('#borrarDlg').hidden=true});
-setEasy();route();prefillSetup();addEventListener('hashchange',route);cargarAgenda();
+setEasy();route();addEventListener('hashchange',route);cargarAgenda();
 }
 </script>
 <script>
