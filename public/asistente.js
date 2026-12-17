@@ -163,7 +163,7 @@
     + '#asistenteVoz.voz-oculta{visibility:hidden}'
     + '.voz-min{position:fixed;left:0;top:0;z-index:2147483646;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:#12352B;color:#fff;font:700 20px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 2px rgba(95,211,168,.75),0 4px 12px rgba(0,0,0,.3)}'
     + '.voz-min:hover{background:#1E7A5F}'
-    + '.voz-bola{position:fixed;right:var(--vozBR,32px);bottom:var(--vozBB,32px);translate:var(--vozX,0px) var(--vozY,0px);z-index:2147483646;width:58px;height:58px;padding:0;border:0;border-radius:50%;cursor:grab;touch-action:none;display:grid;place-items:center;background:radial-gradient(circle at 30% 28%,#7FD3B0,#1E7A5F 55%,#12352B);box-shadow:0 0 0 3px rgba(95,211,168,.6),0 10px 26px -6px rgba(18,53,43,.8);transition:transform .2s}'
+    + '.voz-bola{position:fixed;right:var(--vozBR,32px);bottom:var(--vozBB,32px);translate:var(--vozX,0px) var(--vozY,0px);z-index:2147483646;width:46px;height:46px;padding:0;border:2px solid #fff;border-radius:50%;cursor:grab;touch-action:none;display:grid;place-items:center;background:#000;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 8px 20px -6px rgba(0,0,0,.55);transition:transform .2s}'
     + '.voz-bola:hover{transform:scale(1.06)}.voz-bola:active{cursor:grabbing}'
     + '.voz-min[hidden],.voz-bola[hidden]{display:none}'
     + '.voz-min:focus-visible,.voz-bola:focus-visible{outline:3px solid #7FD3B0;outline-offset:3px}'
@@ -188,7 +188,7 @@
     const bola = document.createElement('button');
     bola.type = 'button'; bola.className = 'voz-bola'; bola.id = 'vozBola';
     bola.setAttribute('aria-label', 'Abrir la asesora de voz'); bola.title = 'Abrir la asesora (puedes arrastrarla)';
-    bola.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+    bola.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
     document.body.append(min, bola);
 
     const guardar = () => { try { sessionStorage.setItem('vendora.vozPos', JSON.stringify({ x: FLOTA.x, y: FLOTA.y })); sessionStorage.setItem('vendora.vozMini', FLOTA.mini ? '1' : ''); } catch (e) {} };
@@ -205,10 +205,25 @@
       ubicarMin();
     }
     // Que nunca quede por fuera de la pantalla.
+    // Todo lo que se ve de la asesora (el botón, y el cuadro cuando se abre o está en llamada).
+    function zona() {
+      const sr = w.shadowRoot;
+      const els = sr ? [...sr.querySelectorAll('.overlay > :not(p)')] : [];
+      const c = caja(); if (c) els.push(c);
+      let r = null;
+      for (const el of els) {
+        const b = el.getBoundingClientRect();
+        if (!b.width || !b.height) continue;
+        const cs = getComputedStyle(el), pa = el.parentElement && getComputedStyle(el.parentElement);
+        if (cs.visibility === 'hidden' || cs.opacity === '0' || (pa && pa.opacity === '0')) continue;
+        r = r ? { left: Math.min(r.left, b.left), top: Math.min(r.top, b.top), right: Math.max(r.right, b.right), bottom: Math.max(r.bottom, b.bottom) } : { left: b.left, top: b.top, right: b.right, bottom: b.bottom };
+      }
+      return r;
+    }
     function encajar() {
-      const el = FLOTA.mini ? bola : caja();
-      const r = el && el.getBoundingClientRect();
-      if (!r || !r.width) return;
+      if (FLOTA.moviendo) return;
+      const r = FLOTA.mini ? bola.getBoundingClientRect() : zona();
+      if (!r || r.right - r.left <= 0) return;
       const m = 8;
       let dx = 0, dy = 0;
       if (r.right > innerWidth - m) dx = innerWidth - m - r.right;
@@ -240,13 +255,13 @@
         if (!ini || e.pointerId !== ini.id) return;
         const dx = e.clientX - ini.x, dy = e.clientY - ini.y;
         if (!movido && Math.hypot(dx, dy) < 6) return;
-        movido = true;
+        movido = true; FLOTA.moviendo = true;
         FLOTA.x = ini.px + dx; FLOTA.y = ini.py + dy;
         aplicar();
       });
       const soltar = (e) => {
         if (!ini || e.pointerId !== ini.id) return;
-        ini = null;
+        ini = null; FLOTA.moviendo = false;
         if (movido) { FLOTA.arrastrado = Date.now(); encajar(); guardar(); }
       };
       addEventListener('pointerup', soltar);
@@ -266,8 +281,13 @@
 
     addEventListener('resize', () => { encajar(); ubicarMin(); });
     const c = caja();
-    if (c && window.ResizeObserver) new ResizeObserver(ubicarMin).observe(c);
-    setInterval(ubicarMin, 1000); // por si la asesora cambia de tamaño (por ejemplo, durante una llamada)
+    // Cuando la asesora se abre, crece o cambia (por ejemplo, al empezar a hablar), se acomoda hacia adentro de la pantalla.
+    let pend = false;
+    const revisar = () => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; encajar(); ubicarMin(); }); };
+    if (c && window.ResizeObserver) new ResizeObserver(revisar).observe(c);
+    if (w.shadowRoot && window.MutationObserver) new MutationObserver(revisar).observe(w.shadowRoot, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'data-hidden'] });
+    if (w.shadowRoot) w.shadowRoot.addEventListener('transitionend', revisar);
+    setInterval(revisar, 700); // por si acaso
     mostrar(FLOTA.mini);
   }
 
