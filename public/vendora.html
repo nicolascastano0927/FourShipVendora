@@ -1883,7 +1883,8 @@ function salirDemo(callado){
  document.body.classList.remove('en-demo');$('#demoBar').hidden=true;
  render();if(!callado)toast('Saliste del demo. Tus datos siguen como estaban.');
 }
-function abrirTutorial(){const d=document.getElementById('tutVid'),v=document.getElementById('tutV');d.hidden=false;try{v.currentTime=0;v.play().catch(()=>{})}catch(_){}if(window.vmet)vmet('tutorial_video',{});d.querySelector('[data-guia="tutCerrar"]').focus({preventScroll:true})}
+const TUT_VIDS={venta:['/video/venta.mp4','/video/venta.jpg','Cómo registrar una venta']};
+function abrirTutorial(){const d=document.getElementById('tutVid'),v=document.getElementById('tutV');const x=TUT_VIDS[cur]||['/video/tutorial.mp4','/video/tutorial.jpg','Cómo usar Vendora en 50 segundos'];if(v.getAttribute('src')!==x[0]){v.setAttribute('src',x[0]);v.setAttribute('poster',x[1])}document.getElementById('tutTit').textContent=x[2];d.hidden=false;try{v.currentTime=0;v.play().catch(()=>{})}catch(_){}if(window.vmet)vmet('tutorial_video',{pantalla:cur});d.querySelector('[data-guia="tutCerrar"]').focus({preventScroll:true})}
 function cerrarTutorial(){const d=document.getElementById('tutVid'),v=document.getElementById('tutV');if(d.hidden)return;v.pause();d.hidden=true}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarTutorial()});
 document.addEventListener('click',e=>{if(e.target.id==='tutVid')cerrarTutorial()});
