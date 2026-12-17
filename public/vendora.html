@@ -1936,6 +1936,76 @@ $('#borrarIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#borrarSi'
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#borrarDlg').hidden)$('#borrarDlg').hidden=true});
 $('#borrarDlg').addEventListener('click',e=>{if(e.target.id==='borrarDlg')$('#borrarDlg').hidden=true});
 setEasy();route();addEventListener('hashchange',route);cargarAgenda();
+
+// ---------- Acciones de la asesora de voz (ver public/asistente.js y docs/agente-de-voz.md) ----------
+// Cada acción revisa los datos obligatorios, guarda igual que el formulario de la pantalla
+// y devuelve una frase corta para que la asesora le cuente al cliente qué pasó.
+{
+ const sinTilde=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+ const elegir=(v,lista,def)=>{const q=sinTilde(v);if(!q)return def;return lista.find(x=>sinTilde(x)===q)||lista.find(x=>sinTilde(x).includes(q)||q.includes(sinTilde(x).split(' ')[0]))||def};
+ const pesosVoz=v=>{if(typeof v==='number')return Math.round(v);const s=String(v||'').toLowerCase().replace(/[$\s]/g,'');let n=parseFloat(s.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'))||0;if(/mill/.test(s))n*=1e6;else if(/mil|k$/.test(s))n*=1e3;return Math.round(n)};
+ const fechaVoz=v=>{const s=String(v||'').trim();if(/^\d{4}-\d{2}-\d{2}$/.test(s))return dayISO(s);return dayISO(todayStr())};
+ const faltan=l=>'Faltan datos obligatorios: '+l.join(', ')+'. Pídeselos al cliente y vuelve a intentarlo.';
+ function puede(nivelMin,que){
+  if(DEMO.on)return 'Estás en el demo: aquí no se guarda nada. Para '+que+' de verdad, el cliente debe iniciar sesión y escoger su plan.';
+  if(!appAccess())return 'Para '+que+' primero hay que iniciar sesión y escoger un plan. Ofrece llevarlo a los planes.';
+  if(nivelMin&&!tiene(nivelMin))return 'Su plan actual no incluye esto: está desde el plan '+planDe(nivelMin).n+'. Ofrécele mejorar el plan.';
+  return '';
+ }
+ // Palabras sin tildes y sin plural, para que "camisetas" encuentre "Camiseta básica".
+ const raices=x=>sinTilde(x).split(/\s+/).filter(Boolean).map(w=>w.length>3?w.replace(/(es|s)$/,''):w);
+ const pareceA=(q,nombre)=>{const a=raices(q),b=raices(nombre);if(!a.length||!b.length)return false;const en=(xs,ys)=>xs.every(w=>ys.some(y=>y.startsWith(w)||w.startsWith(y)));return en(a,b)||en(b,a)};
+ const mostrar=h=>{if(location.hash!=='#'+h)location.hash=h;else render()};
+ const vm=t=>{if(window.vmet)window.vmet('asistente_voz_tarea',{tarea:t})};
+ window.vendoraVoz={
+  agregarCliente(p={}){
+   const no=puede(0,'guardar un cliente');if(no)return no;
+   const n=String(p.nombre||'').trim(),tel=String(p.celular||'').trim();
+   if(!n)return faltan(['nombre del cliente']);
+   if(tel&&!celOk(tel))return 'El celular debe tener 10 números y empezar por 3. Pídele al cliente que lo repita.';
+   const dup=D.clientes.find(c=>sinTilde(c.n)===sinTilde(n)||(tel&&telWa(c.tel)===telWa(tel)));
+   if(dup)return 'Ya existe un cliente con ese nombre o celular: '+dup.n+'. No se guardó otra vez.';
+   D.clientes.push({id:nid(),n,tel,gusta:String(p.le_gusta||'').trim(),aut:p.autoriza_whatsapp===true||p.autoriza_whatsapp==='true',creado:new Date().toISOString()});
+   UI.seg='Todos';UI.q='';commit('Cliente guardado: '+n);mostrar('clientes');vm('cliente');
+   return 'Listo, guardé a '+n+' en Clientes.';
+  },
+  agregarGasto(p={}){
+   const no=puede(2,'registrar un gasto');if(no)return no;
+   const desc=String(p.descripcion||'').trim(),v=pesosVoz(p.valor),f=[];
+   if(!desc)f.push('descripción del gasto');if(!(v>0))f.push('valor en pesos');if(f.length)return faltan(f);
+   const o={fecha:fechaVoz(p.fecha),cat:elegir(p.categoria,D.cfg.cats,D.cfg.cats.includes('Otros')?'Otros':D.cfg.cats[0]),desc,v,pago:elegir(p.metodo_pago,PAGOS,'Efectivo'),recibo:String(p.recibo||'').trim(),prov:String(p.pagado_a||'').trim()};
+   D.egresos.push({id:nid(),emp:null,fijo:null,...o});UI.lastCat=o.cat;commit('Gasto guardado: '+desc);mostrar('gastos');vm('gasto');
+   return 'Listo, registré el gasto "'+desc+'" por '+fmt(v)+' en la categoría '+o.cat+', pagado con '+o.pago+'.';
+  },
+  agregarProducto(p={}){
+   const no=puede(0,'guardar un producto');if(no)return no;
+   const n=String(p.nombre||'').trim(),pv=pesosVoz(p.precio_venta),f=[];
+   if(!n)f.push('nombre del producto');if(!(pv>0))f.push('precio de venta');if(f.length)return faltan(f);
+   const dup=D.productos.find(z=>sinTilde(z.n)===sinTilde(n)&&sinTilde(z.var)===sinTilde(p.variante));
+   if(dup)return 'Ese producto ya está en el inventario: '+dup.n+'. Si quiere cambiarlo, que lo edite en Inventario.';
+   const s=Math.max(0,parseInt(p.cantidad,10)||0),cats=[...new Set(D.productos.map(z=>z.cat).filter(Boolean))];
+   const pr={id:nid(),n,cat:elegir(p.categoria,cats,String(p.categoria||'').trim()||'General'),var:String(p.variante||'').trim(),s,m:Math.max(0,parseInt(p.minimo,10)||0),p:pv,k:pesosVoz(p.costo),prov:null};
+   D.productos.push(pr);addMov(pr,pr.s,'Producto nuevo');mk(pr.id).hist.push({fecha:new Date().toISOString(),k:pr.k,p:pr.p});
+   commit('Producto guardado: '+n);mostrar('inventario');vm('producto');
+   return 'Listo, agregué '+n+' al inventario a '+fmt(pv)+(s?' con '+s+' unidades':' (sin unidades todavía)')+'.';
+  },
+  agregarProveedor(p={}){
+   const no=puede(0,'guardar un proveedor');if(no)return no;
+   const n=String(p.nombre||'').trim(),tel=String(p.celular||'').trim(),mail=String(p.correo||'').trim(),q=Math.max(0,parseInt(p.cantidad_pedido,10)||0);
+   const pedidos=String(p.productos||'').split(/[,;]/).map(s=>s.trim()).filter(Boolean),f=[];
+   if(!n)f.push('nombre del proveedor');if(!pedidos.length)f.push('qué producto o productos le compra');if(!tel&&!mail)f.push('celular o correo del proveedor');if(f.length)return faltan(f);
+   if(tel&&telWa(tel).length<10)return 'El celular del proveedor debe tener 10 números. Pídele al cliente que lo repita.';
+   if(mail&&!MAIL_RE.test(mail))return 'El correo del proveedor no es válido. Pídele al cliente que lo repita, por ejemplo pedidos@proveedor.com.';
+   if(!D.productos.length)return 'Todavía no hay productos en el inventario. Primero hay que agregar el producto en Inventario y luego asignarle el proveedor.';
+   const ok=[],no2=[];
+   pedidos.forEach(x=>{const k=sinTilde(x);const pr=D.productos.find(z=>sinTilde(z.n)===k)||D.productos.find(z=>pareceA(x,z.n+' '+(z.var||'')))||D.productos.find(z=>pareceA(x,z.n));if(pr&&!ok.includes(pr))ok.push(pr);else if(!pr)no2.push(x)});
+   if(!ok.length)return 'No encontré esos productos en el inventario ('+pedidos.join(', ')+'). Productos que sí hay: '+D.productos.slice(0,12).map(z=>z.n).join(', ')+'. Pregúntale cuál es.';
+   ok.forEach(pr=>{pr.prov={n,tel,mail,q:q||(pr.prov&&pr.prov.q)||0}});
+   commit('Proveedor guardado: '+n);mostrar('inventario');vm('proveedor');
+   return 'Listo, '+n+' quedó como proveedor de '+ok.map(z=>z.n).join(', ')+'.'+(no2.length?' No encontré: '+no2.join(', ')+'.':'');
+  },
+ };
+}
 }
 </script>
 <script>
@@ -1950,5 +2020,6 @@ fetch('/api/yo',{redirect:'manual',cache:'no-store'}).then(r=>r.ok?r.json():null
 }).catch(()=>{});
 </script>
 <script src="/asistente.js" defer></script>
+<script src="/instagram.js" defer></script>
 </body>
 </html>

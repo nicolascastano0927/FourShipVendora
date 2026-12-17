@@ -1,6 +1,7 @@
 // Asesora de voz de Vendora (Capa 5 · ElevenLabs), en todas las pantallas: bienvenida, iniciar sesión, la app y el pago.
 // El id del agente es público por diseño (se ve en la página): no es una clave secreta.
-// Las indicaciones y la herramienta "redirigir" del agente están en docs/agente-de-voz.md.
+// Las indicaciones y las herramientas del agente ("redirigir", "agregar_cliente", "agregar_gasto",
+// "agregar_proveedor", "agregar_producto") están en docs/agente-de-voz.md. Las de agregar usan window.vendoraVoz (public/vendora.html).
 (() => {
   if (window.__vendoraVoz) return;
   window.__vendoraVoz = true;
@@ -30,6 +31,22 @@
     }
     b.href = link;
   }
+
+  // Tareas dentro de la app: guardar un cliente, un gasto o un proveedor.
+  // La app revisa los datos obligatorios y responde una frase que la asesora le dice al cliente.
+  function tarea(nombre) {
+    return (p) => {
+      if (pagina !== 'app' || !window.vendoraVoz) {
+        return 'Esto solo se puede hacer dentro de la app, con la sesión iniciada. Ofrece llevar al cliente a la app con la herramienta redirigir (destino app).';
+      }
+      try { return window.vendoraVoz[nombre](p || {}); }
+      catch (e) { return 'No se pudo guardar por un error de la app. Pídele que lo haga desde la pantalla o que escriba por WhatsApp.'; }
+    };
+  }
+  const agregar_cliente = tarea('agregarCliente');
+  const agregar_gasto = tarea('agregarGasto');
+  const agregar_proveedor = tarea('agregarProveedor');
+  const agregar_producto = tarea('agregarProducto');
 
   // Lo que pasa cuando la asesora usa la herramienta "redirigir".
   function redirigir(p) {
@@ -150,10 +167,10 @@
       'avatar-orb-color-2': '#12352B',
     };
     for (const k in attrs) w.setAttribute(k, attrs[k]);
-    // Al empezar la llamada se le entrega a la asesora la herramienta para redirigir.
+    // Al empezar la llamada se le entregan a la asesora sus herramientas.
     w.addEventListener('elevenlabs-convai:call', (e) => {
       if (window.vmet) vmet('asistente_voz_abierto', { desde: pagina });
-      e.detail.config.clientTools = { redirigir };
+      e.detail.config.clientTools = { redirigir, agregar_cliente, agregar_gasto, agregar_proveedor, agregar_producto };
     });
     document.body.appendChild(w);
     llamativo(w);
