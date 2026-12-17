@@ -122,13 +122,15 @@
     const CSS = '.launcher,button.w-12.h-12.rounded-full{position:relative;touch-action:none;transition:transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 0 2px rgba(95,211,168,.6),0 12px 30px -8px rgba(30,122,95,.7);' + (quieto ? '' : 'animation:vLatido 2.6s ease-in-out infinite,vSalta 7s ease-in-out 2s infinite;') + '}'
       + '.launcher:hover,button.w-12.h-12.rounded-full:hover{transform:translateY(-4px) scale(1.04);animation-play-state:paused}'
       + '.launcher button{transition:transform .2s,filter .2s}.launcher button:hover{transform:scale(1.06);filter:brightness(1.12)}.launcher button:active{transform:scale(.94)}'
+      // El cuadro grande que se abre, un poco más pequeño (ElevenLabs lo trae de 400 × 550).
+      + '.sheet[data-variant=compact]{max-width:330px!important;max-height:min(450px,calc(100% - 80px))!important}.sheet[data-variant=expanded]{max-width:480px!important;max-height:min(600px,calc(100% - 80px))!important}'
       + '@keyframes vLatido{0%,100%{box-shadow:0 0 0 2px rgba(95,211,168,.55),0 0 0 0 rgba(95,211,168,.5),0 12px 30px -8px rgba(30,122,95,.7)}60%{box-shadow:0 0 0 2px rgba(95,211,168,.95),0 0 0 16px rgba(95,211,168,0),0 12px 30px -8px rgba(30,122,95,.7)}}'
       + '@keyframes vSalta{0%,88%,100%{translate:0 0}91%{translate:0 -8px}94%{translate:0 0}96%{translate:0 -4px}}';
     let n = 0;
     const t = setInterval(() => {
       const sr = a.shadowRoot; n++;
       if (sr && !sr.getElementById('vEstilo')) { const st = document.createElement('style'); st.id = 'vEstilo'; st.textContent = CSS; sr.appendChild(st); }
-      if (sr && sr.querySelector('.launcher,button.w-12.h-12.rounded-full')) { clearInterval(t); flotante(a); saludo(); }
+      if (sr && sr.querySelector('.launcher,button.w-12.h-12.rounded-full,.sheet')) { clearInterval(t); flotante(a); saludo(); }
       else if (n > 120) clearInterval(t);
     }, 500);
     function saludo() {
@@ -161,8 +163,8 @@
 
   const FLOTA_CSS = '#asistenteVoz,.voz-saludo,#vozWsp{translate:var(--vozX,0px) var(--vozY,0px)}'
     + '#asistenteVoz.voz-oculta{visibility:hidden}'
-    + '.voz-min{position:fixed;left:0;top:0;z-index:2147483646;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:#12352B;color:#fff;font:700 20px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 2px rgba(95,211,168,.75),0 4px 12px rgba(0,0,0,.3)}'
-    + '.voz-min:hover{background:#1E7A5F}'
+    + '.voz-min{position:fixed;left:0;top:0;z-index:2147483646;width:30px;height:30px;padding:0;border:2px solid #fff;border-radius:50%;background:#000;color:#fff;font:700 20px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 4px 12px rgba(0,0,0,.35)}'
+    + '.voz-min:hover{background:#222}'
     + '.voz-bola{position:fixed;right:var(--vozBR,32px);bottom:var(--vozBB,32px);translate:var(--vozX,0px) var(--vozY,0px);z-index:2147483646;width:46px;height:46px;padding:0;border:2px solid #fff;border-radius:50%;cursor:grab;touch-action:none;display:grid;place-items:center;background:#000;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 8px 20px -6px rgba(0,0,0,.55);transition:transform .2s}'
     + '.voz-bola:hover{transform:scale(1.06)}.voz-bola:active{cursor:grabbing}'
     + '.voz-min[hidden],.voz-bola[hidden]{display:none}'
@@ -194,8 +196,8 @@
     const guardar = () => { try { sessionStorage.setItem('vendora.vozPos', JSON.stringify({ x: FLOTA.x, y: FLOTA.y })); sessionStorage.setItem('vendora.vozMini', FLOTA.mini ? '1' : ''); } catch (e) {} };
     function ubicarMin() {
       if (FLOTA.mini) return;
-      const c = caja(), r = c && c.getBoundingClientRect();
-      if (!r || !r.width) { min.hidden = true; return; }
+      const r = zona();
+      if (!r || r.right - r.left <= 0) { min.hidden = true; return; }
       min.hidden = false;
       min.style.transform = 'translate(' + Math.round(Math.max(2, r.left - 10)) + 'px,' + Math.round(Math.max(2, r.top - 10)) + 'px)';
     }
@@ -283,7 +285,7 @@
     const c = caja();
     // Cuando la asesora se abre, crece o cambia (por ejemplo, al empezar a hablar), se acomoda hacia adentro de la pantalla.
     let pend = false;
-    const revisar = () => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; encajar(); ubicarMin(); }); };
+    const revisar = () => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; encajar(); ubicarMin(); if (w.shadowRoot && w.shadowRoot.querySelector('.sheet')) document.querySelectorAll('.voz-saludo').forEach((g) => g.remove()); }); };
     if (c && window.ResizeObserver) new ResizeObserver(revisar).observe(c);
     if (w.shadowRoot && window.MutationObserver) new MutationObserver(revisar).observe(w.shadowRoot, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'data-hidden'] });
     if (w.shadowRoot) w.shadowRoot.addEventListener('transitionend', revisar);
