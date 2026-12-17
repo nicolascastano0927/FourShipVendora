@@ -206,6 +206,32 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .feat:hover::before{opacity:.8;width:340px;height:340px}
 .feat:hover::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.feat::before,.feat::after{transition:none}}
+/* Animación de los botones de arriba */
+header .right .btn,header .right .btn2{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s,color .25s,background .25s}
+header .right .btn::before,header .right .btn2::before{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);pointer-events:none}
+header .right .btn:hover,header .right .btn2:hover{transform:translateY(-2px)}
+header .right .btn:hover{box-shadow:0 10px 24px -8px color-mix(in srgb,var(--acc) 80%,transparent)}
+header .right .btn2:hover{border-color:var(--accT);color:var(--accT);box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+header .right .btn:hover::before,header .right .btn2:hover::before{animation:topBrillo .7s ease-out}
+header .right .btn:active,header .right .btn2:active{transform:translateY(0) scale(.96);transition-duration:.08s}
+@keyframes topBrillo{to{left:130%}}
+.hamb{transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,color .25s,background .25s}
+.hamb:hover{transform:translateY(-2px);border-color:var(--accT);color:var(--accT)}
+.hamb:active{transform:scale(.92)}
+.hamb path{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.hamb:hover .hb1{transform:scaleX(.6) translateX(-20%)}.hamb:hover .hb3{transform:scaleX(.6) translateX(20%)}
+.hamb[aria-expanded="true"] .hb1{transform:translateY(5px) rotate(45deg)}
+.hamb[aria-expanded="true"] .hb2{opacity:0;transform:scaleX(0)}
+.hamb[aria-expanded="true"] .hb3{transform:translateY(-5px) rotate(-45deg)}
+.vadm .logo{transition:transform .4s cubic-bezier(.2,.7,.2,1)}.vadm:hover .logo{transform:rotate(-12deg) scale(1.15)}
+@media(prefers-reduced-motion:reduce){header .right .btn,header .right .btn2,.hamb,.hamb path,.vadm .logo{transition:none}header .right .btn:hover::before,header .right .btn2:hover::before{animation:none}}
+@property --luz{syntax:"<number>";inherits:false;initial-value:0}
+.plan{--mx:50%;--my:-30%;--c:#5FD3A8;--luz:0;background:radial-gradient(340px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) calc(var(--luz)*34%),transparent),transparent 70%),var(--card);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,--luz .45s}
+.plan[data-i="0"]{--c:#5B9BFF}.plan[data-i="2"]{--c:#F2A84B}
+.plan::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(240px circle at var(--mx) var(--my),var(--c),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .45s;pointer-events:none}
+.plan:hover{--luz:1}.plan:hover::after{opacity:1}
+.plan>*{position:relative;z-index:1}.plan>.tagp{position:absolute}
+@media(prefers-reduced-motion:reduce){.plan,.plan::after{transition:none}}
 .vid-sec{padding-top:0}
 .vid-box{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0E1113;box-shadow:0 30px 70px -30px rgba(0,0,0,.55);aspect-ratio:16/9}
 .vid-box video{display:block;width:100%;height:100%;object-fit:cover;background:#0E1113}
@@ -229,7 +255,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <header id="top"><div class="wrap nav">
  <a class="brand" href="/" aria-label="Vendora, inicio"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</a>
  <nav class="menu" aria-label="Menú principal"><a href="#funciones">Funciones</a><a href="#calculadora">Calculadora</a><a href="#video">Video</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
- <div class="right"><a class="btn2 in" href="/entrar">Iniciar sesión</a><a class="btn" href="#precios">Ver planes</a><button class="hamb" type="button" aria-expanded="false" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="vadm" href="/app#admin" title="Acceso de administrador" aria-label="Acceso de administrador"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg></a></div>
+ <div class="right"><a class="btn2 in" href="/entrar">Iniciar sesión</a><a class="btn" href="#precios">Ver planes</a><button class="hamb" type="button" aria-expanded="false" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="hb1" d="M4 7h16"/><path class="hb2" d="M4 12h16"/><path class="hb3" d="M4 17h16"/></svg></button><a class="vadm" href="/app#admin" title="Acceso de administrador" aria-label="Acceso de administrador"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg></a></div>
 </div></header>
 
 <main>
@@ -402,6 +428,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-plan]');if
 (()=>{const b=document.getElementById('vidBox'),v=document.getElementById('vid'),p=document.getElementById('vidPlay');if(!b)return;
 p.addEventListener('click',()=>{b.classList.add('jugando');v.play().catch(()=>{})});
 v.addEventListener('play',()=>b.classList.add('jugando'));})();
+(()=>{const pl=document.getElementById('plans');if(!pl)return;
+pl.addEventListener('pointermove',e=>{const c=e.target.closest('.plan');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+pl.addEventListener('pointerout',e=>{const c=e.target.closest('.plan');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--mx');c.style.removeProperty('--my')}});})();
 </script>
 </body>
 </html>
