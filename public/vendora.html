@@ -922,8 +922,8 @@ const PK='vendora.plan';
 let PLAN=store.get(PK,null);
 const PU={skip:store.get('vendora.admin',false),step:'planes',ciclo:'mes',plan:'negocio',met:'tarjeta',nom:'',email:(store.get('vendora.lead',null)||{}).email||'',neg:'',open:false};
 const planP=(pl,c)=>c==='anual'?pl.p*10:pl.p;
-// ---------- prueba gratis: 7 días con todo; después hay que pagar para seguir ----------
-const TRIAL_DIAS=7;
+// ---------- prueba gratis: 15 días con todo; después hay que pagar para seguir ----------
+const TRIAL_DIAS=15;
 const trialFin=P=>{const d=new Date(P.fecha);d.setDate(d.getDate()+TRIAL_DIAS);return d};
 const trialVencido=()=>!!(PLAN&&PLAN.trial&&Date.now()>trialFin(PLAN).getTime());
 const trialDias=()=>PLAN&&PLAN.trial?Math.max(0,Math.ceil((trialFin(PLAN)-Date.now())/864e5)):0;
@@ -941,7 +941,7 @@ const conSesion=()=>!!window.VSES;
 // Cuando ya se sabe quién inició sesión: si pidió entrar con "Iniciar sesión", pasa a la app completa.
 window.alSesion=()=>{let ir=false;try{ir=sessionStorage.getItem('vendora.entrarApp')==='1';sessionStorage.removeItem('vendora.entrarApp')}catch(e){}
  if(ir&&PU.step==='planes'&&PLAN){PU.open=false;if(location.hash==='#planes'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(e){}}route()}else showPay()};
-const nextCobro=P=>{const d=new Date(P.fecha);P.trial?d.setDate(d.getDate()+7):P.ciclo==='anual'?d.setFullYear(d.getFullYear()+1):d.setMonth(d.getMonth()+1);return d.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})};
+const nextCobro=P=>{const d=new Date(P.fecha);P.trial?d.setDate(d.getDate()+TRIAL_DIAS):P.ciclo==='anual'?d.setFullYear(d.getFullYear()+1):d.setMonth(d.getMonth()+1);return d.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})};
 const reveal=t=>String(t).split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ');
 const METODOS=[['tarjeta','Tarjeta','Crédito o débito'],['pse','PSE','Débito desde tu banco'],['nequi','Nequi','Aceptas en tu celular'],['breb','Bre-B','Transferencia con llave']];
 const BANCOS=['Bancolombia','Banco de Bogotá','Davivienda','BBVA','Banco de Occidente','Banco Popular','Scotiabank Colpatria','Banco Caja Social','Banco AV Villas','Banco Agrario','Itaú','Banco Falabella','Banco Pichincha','Lulo Bank','Nu Colombia','Nequi','Daviplata'];
@@ -1131,7 +1131,7 @@ document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='payForm'&&f.i
  else{PU.procT='Confirmando tu transferencia…';PU.procS='Revisamos que llegue el pago con el código '+PU.refPago+'.'}
  payDone(extra)});
 const planCard=()=>{if(!PLAN)return'';const pp=PLANES.find(x=>x.id===PLAN.plan)||PLANES[0];
- return `<div class="card col" style="gap:.6em"><h2 style="margin:0;font-size:1.1em">Tu plan</h2><div class="row" style="gap:.5em"><span class="chip cg">Plan ${pp.n}</span>${PLAN.trial?'<span>Prueba gratis de 7 días</span>':`<span>${fmt(PLAN.valor)} al ${PLAN.ciclo==='anual'?'año':'mes'}</span>`}${PLAN.modo==='prueba'?'<span class="chip cn">Modo de prueba</span>':''}</div><div class="note">${PLAN.trial?'Tu prueba termina el ':'Próximo cobro: '}${nextCobro(PLAN)}${PLAN.ref?' · Referencia '+esc(PLAN.ref):''}</div><div><a class="btn2" href="#planes">Ver o cambiar de plan</a></div></div>`};
+ return `<div class="card col" style="gap:.6em"><h2 style="margin:0;font-size:1.1em">Tu plan</h2><div class="row" style="gap:.5em"><span class="chip cg">Plan ${pp.n}</span>${PLAN.trial?`<span>Prueba gratis de ${TRIAL_DIAS} días</span>`:`<span>${fmt(PLAN.valor)} al ${PLAN.ciclo==='anual'?'año':'mes'}</span>`}${PLAN.modo==='prueba'?'<span class="chip cn">Modo de prueba</span>':''}</div><div class="note">${PLAN.trial?'Tu prueba termina el ':'Próximo cobro: '}${nextCobro(PLAN)}${PLAN.ref?' · Referencia '+esc(PLAN.ref):''}</div><div><a class="btn2" href="#planes">Ver o cambiar de plan</a></div></div>`};
 
 // ---------- importar desde Excel ----------
 const nrm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();

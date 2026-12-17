@@ -72,7 +72,7 @@ export default function Precios({
               <div className={alto ? "text-[#CFE3DA]" : "text-muted"}>{p.texto}</div>
               <div className="mt-4">
                 <span className="font-display text-[2.3em] font-bold">{pesos(precioMes)}</span>
-                <span className={alto ? "text-[#CFE3DA]" : "text-muted"}>{gratis ? " por 7 días" : " /mes"}</span>
+                <span className={alto ? "text-[#CFE3DA]" : "text-muted"}>{gratis ? " por 15 días" : " /mes"}</span>
               </div>
               <div className={`text-[0.9em] ${alto ? "text-[#CFE3DA]" : "text-muted"}`}>
                 {gratis ? "Sin tarjeta" : anual ? "Pago anual" : "Pago mes a mes"}
@@ -92,7 +92,7 @@ export default function Precios({
                   alto ? "bg-menta text-[#12352B]" : "bg-acento text-sobre-acento hover:bg-acento2"
                 }`}
               >
-                {gratis ? "Probar gratis 7 días" : `Elegir ${p.nombre}`}
+                {gratis ? "Probar gratis 15 días" : `Elegir ${p.nombre}`}
               </a>
             </div>
           );
