@@ -225,6 +225,12 @@ header .right .btn:active,header .right .btn2:active{transform:translateY(0) sca
 .hamb[aria-expanded="true"] .hb3{transform:translateY(-5px) rotate(-45deg)}
 .vadm .logo{transition:transform .4s cubic-bezier(.2,.7,.2,1)}.vadm:hover .logo{transform:rotate(-12deg) scale(1.15)}
 @media(prefers-reduced-motion:reduce){header .right .btn,header .right .btn2,.hamb,.hamb path,.vadm .logo{transition:none}header .right .btn:hover::before,header .right .btn2:hover::before{animation:none}}
+.voz-saludo{position:fixed;right:24px;bottom:152px;z-index:2147483646;max-width:270px;display:flex;flex-direction:column;gap:.25em;padding:.9em 2.2em .9em 1em;border-radius:16px 16px 4px 16px;background:linear-gradient(135deg,#1E7A5F,#12352B);color:#fff;font-size:.92em;line-height:1.35;box-shadow:0 16px 40px -10px rgba(0,0,0,.6),0 0 0 1px rgba(95,211,168,.5);opacity:0;transform:translateY(14px) scale(.9);transform-origin:100% 100%;transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.voz-saludo.ver{opacity:1;transform:none;pointer-events:auto}
+.voz-saludo b{font-size:1.05em}.voz-saludo span{color:#D7F5E8}
+.voz-saludo::after{content:"";position:absolute;right:26px;bottom:-8px;border:8px solid transparent;border-top-color:#12352B;border-bottom:0}
+.voz-x{position:absolute;top:.35em;right:.45em;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.1em;line-height:1;cursor:pointer}.voz-x:hover{background:rgba(255,255,255,.25)}
+@media(prefers-reduced-motion:reduce){.voz-saludo{transition:opacity .2s}}
 @property --luz{syntax:"<number>";inherits:false;initial-value:0}
 .plan{--mx:50%;--my:-30%;--c:#5FD3A8;--luz:0;background:radial-gradient(340px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) calc(var(--luz)*34%),transparent),transparent 70%),color-mix(in srgb,var(--card) 52%,transparent);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-color:color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 10%,transparent);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,--luz .45s}
 .plan.rec{border-color:var(--acc)}.plan.mira{border-color:rgba(95,211,168,.7)}
@@ -324,7 +330,7 @@ header .right .btn:active,header .right .btn2:active{transform:translateY(0) sca
 <section id="precios" class="precios-fondo" style="padding-top:0"><div class="pf-marca" id="pfMarca" aria-hidden="true">Negocio</div><div class="wrap center" style="position:relative">
  <div class="eyebrow rv">Precios</div><h2 class="h2 rv">Escoge el plan para tu negocio</h2>
  <p class="note rv" style="margin-top:1em">Precios en pesos colombianos, IVA incluido. Pagas al mes o el año completo con 2 meses gratis.</p>
- <div class="pf-compra rv" aria-live="polite"><span class="pf-carro" aria-hidden="true">🛒</span><span>Vas a comprar: <b id="pfPlan">Plan Negocio</b> · <b id="pfPrecio">$129.900</b> / mes</span></div>
+ <div class="pf-compra rv" aria-live="polite"><span class="pf-carro" aria-hidden="true">🛒</span><span>Vas a comprar: <b id="pfPlan">Plan Negocio</b> · <b id="pfPrecio">$99.900</b> / mes</span></div>
  <ol class="pf-pasos rv"><li class="on"><i>1</i>Escoge tu plan</li><li><i>2</i>Inicia sesión</li><li><i>3</i>Paga seguro</li><li><i>✓</i>Usa Vendora</li></ol>
  <div class="plans" id="plans"></div>
 </div></section>
@@ -337,7 +343,7 @@ header .right .btn:active,header .right .btn2:active{transform:translateY(0) sca
 
 <footer><div class="wrap">
  <a class="brand" href="/" style="font-size:1.05em"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</a>
- <div style="display:flex;gap:1.5em;flex-wrap:wrap"><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a><a href="/entrar">Iniciar sesión</a></div>
+ <div style="display:flex;gap:1.5em;flex-wrap:wrap"><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a><a href="/entrar">Iniciar sesión</a><a href="https://wa.me/573106263298?text=Hola%2C%20necesito%20ayuda%20con%20Vendora" target="_blank" rel="noopener">Ayuda por WhatsApp: +57 310 626 3298</a></div>
  <div>Hecho en Colombia</div>
 </div></footer>
 
@@ -360,9 +366,9 @@ const IC=[['linear-gradient(160deg,#5FFC7B,#25C24A)','<path fill="none" stroke="
  ['#1A73E8','<rect fill="#fff" x="4" y="5" width="16" height="15" rx="2.5"/><path fill="#1A73E8" d="M4 7.5a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 7.5V9H4z"/><text x="12" y="17" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="7" fill="#1A73E8">31</text>','Google Calendar','Tu agenda'],
  ['#1D6F42','<rect fill="none" stroke="#fff" stroke-width="1.8" x="4" y="4" width="16" height="16" rx="2.5"/><path fill="none" stroke="#fff" stroke-width="1.8" d="M8.5 8.5l7 7M15.5 8.5l-7 7"/>','Excel y Google Sheets','Carga tus datos'],
  ['#12352B','<path fill="none" stroke="#7FD3B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>','Tu IA','Claude, ChatGPT u otra']];
-const PLANES=[['Emprende',69900,'Para empezar a ordenar tu negocio.',['Ventas, clientes e inventario','Cuentas y balance del mes','Importar y exportar en Excel y PDF']],
- ['Negocio',129900,'Para manejar todo en un solo lugar.',['Todo lo de Emprende','Gastos, recibos y empleados','Recomendaciones según tus números','Estudio de mercado y competencia','Mensajes a clientes por WhatsApp'],1],
- ['Crece',249900,'Para vender en varios canales.',['Todo lo de Negocio','Ventas por canal y control de envíos','Tu agenda de Google Calendar','Tu perfil de Instagram en tu app']]];
+const PLANES=[['Emprende',49900,'Para empezar a ordenar tu negocio.',['Ventas, clientes e inventario','Cuentas y balance del mes','Importar y exportar en Excel y PDF']],
+ ['Negocio',99900,'Para manejar todo en un solo lugar.',['Todo lo de Emprende','Gastos, recibos y empleados','Recomendaciones según tus números','Estudio de mercado y competencia','Mensajes a clientes por WhatsApp'],1],
+ ['Crece',179900,'Para vender en varios canales.',['Todo lo de Negocio','Ventas por canal y control de envíos','Tu agenda de Google Calendar','Tu perfil de Instagram en tu app']]];
 const fmt=n=>'$'+n.toLocaleString('es-CO');
 // calculadora: solo usa los números que pone la persona
 {const v=id=>+$('#'+id).value,PN=PLANES.find(p=>p[4])||PLANES[0],quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;let ant=0,raf=0;
@@ -433,11 +439,7 @@ v.addEventListener('play',()=>b.classList.add('jugando'));})();
 pl.addEventListener('pointermove',e=>{const c=e.target.closest('.plan');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
 pl.addEventListener('pointerout',e=>{const c=e.target.closest('.plan');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--mx');c.style.removeProperty('--my')}});})();
 </script>
-<!-- Asistente de voz de Vendora (ElevenLabs). El id del agente es público: no es una clave secreta. -->
-<elevenlabs-convai id="asistenteVoz" agent-id="agent_7701ma21ahr5evjb855336j3dr3f"></elevenlabs-convai>
-<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
-<script>
-(()=>{const a=document.getElementById('asistenteVoz');if(a)a.addEventListener('elevenlabs-convai:call',()=>{if(window.vmet)vmet('asistente_voz_abierto',{desde:'bienvenida'})});})();
-</script>
+<!-- Asesora de voz de Vendora (ElevenLabs): ver public/asistente.js -->
+<script src="/asistente.js" defer></script>
 </body>
 </html>

@@ -73,5 +73,6 @@ main{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:col
 try{const v=JSON.parse(sessionStorage.getItem('vendora.volver')||'null');const nombres={emprende:'Emprende',negocio:'Negocio',crece:'Crece'};
  if(v&&nombres[v.plan]){const a=document.getElementById('aviso');a.textContent='Inicia sesión para pagar tu plan '+nombres[v.plan]+'.';a.hidden=false}}catch(e){}
 </script>
+<script src="/asistente.js" defer></script>
 </body>
 </html>

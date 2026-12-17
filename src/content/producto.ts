@@ -197,8 +197,8 @@ export const producto = {
 
   // WhatsApp de Vendora: aquí llegan los pedidos de planes y de la prueba gratis.
   whatsapp: {
-    numero: "+57 300 420 8511",
-    enlace: "573004208511",
+    numero: "+57 310 626 3298",
+    enlace: "573106263298",
     mensajePrueba: "Hola, quiero probar Vendora 30 días gratis",
   },
 
