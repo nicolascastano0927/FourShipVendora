@@ -107,6 +107,8 @@ textarea.in{min-height:7em;resize:vertical}
 .dlg{background:var(--card);border-radius:20px;padding:clamp(1.2em,4vw,2em);width:min(640px,100%);max-height:calc(100vh - 2em);overflow:auto;display:flex;flex-direction:column;gap:1em}
 .cart{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5em;padding:.5em 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.side{flex-basis:100%;flex-direction:row;overflow-x:auto;padding:.5em .6em}.side>.mut,.side .plan{display:none}#navlist{flex-direction:row!important}.nav{width:auto;white-space:nowrap;flex:none;min-height:44px}.main{flex-basis:100%}}
+body.en-demo #view :is(button:not([data-guia]),input,textarea,select:not(#mpSel),[data-act]):not(#cliSearch,#invQ),body.en-demo #colaDlg :is(button,input,textarea){cursor:not-allowed}
+body.en-demo #view :is(input,textarea,select:not(#mpSel)):not(#cliSearch,#invQ){caret-color:transparent}
 @media(max-width:600px){.top{padding:.5em .8em}}
 .cola-ban{display:flex;flex-wrap:wrap;gap:.8em 1em;align-items:center;padding:1em;border-radius:14px;border:1px solid rgba(95,211,168,.45);background:linear-gradient(120deg,rgba(30,122,95,.3),rgba(30,122,95,.06))}
 .cola-prev{background:var(--g);color:var(--gI);border-radius:12px;padding:.8em 1em;white-space:pre-line}
@@ -310,7 +312,7 @@ body.en-demo .top{position:relative}
 <a class="brand" href="/" title="Ir a la página de inicio de Vendora" style="color:inherit;text-decoration:none"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</a>
 <a class="easyb" href="#planes" style="text-decoration:none;display:inline-flex;align-items:center">Planes y pago</a><span id="quien" hidden style="color:#DCEBE4;font-size:.9em;font-weight:600"></span><a class="easyb" id="salir" href="/logout" hidden style="text-decoration:none;display:inline-flex;align-items:center">Cerrar sesión</a>
 </header>
-<div class="demo-bar" id="demoBar" hidden role="status"><span><strong>Estás viendo el demo de Moda Valentina</strong> · Nada de lo que hagas se guarda</span><span class="row" style="gap:.5em"><button class="btn sm" type="button" data-guia="recorrido">Ver el recorrido</button><button class="btn2 sm" type="button" data-guia="salir">Salir del demo</button></span></div>
+<div class="demo-bar" id="demoBar" hidden role="status"><span><strong>Estás viendo el demo de Moda Valentina</strong> · Solo es para mirar 👀</span><span class="row" style="gap:.5em"><button class="btn sm" type="button" data-guia="recorrido">Ver el recorrido</button><button class="btn2 sm" type="button" data-guia="salir">Salir del demo</button></span></div>
 <div class="aviso-bar" id="setupBar" hidden><span><strong>Te falta configurar tu negocio.</strong> Hazlo cuando quieras: el nombre, tu meta y tus datos.</span><span class="row" style="gap:.5em"><button class="btn sm" type="button" data-act="setupAbrir">Configurar ahora</button><a class="btn2 sm" id="setupLogin" href="/entrar" hidden>Iniciar sesión</a></span></div>
 
 <div class="app">
@@ -1693,6 +1695,22 @@ const AYUDA={
  config:{t:'Configuración',para:'Los datos de tu negocio: nombre, meta del mes, WhatsApp, tipos de gasto y tu respaldo.',como:'Cambia lo que quieras y guarda. Aquí también puedes copiar un respaldo de tus datos.',ej:'Valentina puso su meta de $12.000.000 al mes y el WhatsApp de la tienda.'}};
 const RECORRIDO=['inicio','venta','clientes','inventario','cuentas','mensajes','envios','conexiones'];
 const GUIA={modo:null,i:0,terminado:false};
+// En el demo solo se mira: se puede navegar y cambiar filtros, pero nada que cree, cambie, borre o envíe.
+const VER_OK=new Set(['goRisk','seg','plant','cat','st','eCat','eAll','mpPick','instTab','instOcultar','close','iaListo']);
+let demoAvisoT=0;
+function demoAviso(){const n=Date.now();if(n-demoAvisoT<1800)return;demoAvisoT=n;if(window.vmet)vmet('demo_a_planes',{desde:location.hash.slice(1)});salirDemo(true);location.hash='planes';toast('Para usar Vendora escoge tu plan 👇')}
+function demoBloquea(t){
+ if(!DEMO.on||!t||!t.closest||!t.closest('#view,#colaDlg'))return false;
+ const el=t.closest('a,button,input,select,textarea,label,[data-act],[data-imp],[data-exp],[data-pay],[data-rastreo],[data-copia]');
+ if(!el)return false;
+ if(el.matches('a[href^="#"],[data-guia],#mpSel,#cliSearch,#invQ'))return false;
+ if(el.dataset.act&&VER_OK.has(el.dataset.act))return false;
+ return true;
+}
+document.addEventListener('click',e=>{if(demoBloquea(e.target)){e.preventDefault();e.stopImmediatePropagation();demoAviso()}},true);
+document.addEventListener('submit',e=>{if(DEMO.on&&e.target.closest('#view,#colaDlg')){e.preventDefault();e.stopImmediatePropagation();demoAviso()}},true);
+document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('input,textarea,select')&&demoBloquea(t)){t.blur();demoAviso()}},true);
+document.addEventListener('keydown',e=>{if(demoBloquea(e.target)&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();demoAviso()}},true);
 function entrarDemo(desde){
  if(!DEMO.on){DEMO.prev=D;D=demo();DEMO.on=true;window.VDEMO=true}
  UI.cart=[];UI.cli=null;UI.sel=null;PU.open=false;
@@ -1702,14 +1720,14 @@ function entrarDemo(desde){
  if(location.hash!=='#inicio')location.hash='inicio';else route();
  setTimeout(()=>abrirGuia('recorrido',0),350);
 }
-function salirDemo(){
+function salirDemo(callado){
  if(!DEMO.on)return;
  if(window.vmet)vmet('demo_salir',{paso:GUIA.modo==='recorrido'?GUIA.i+1:null});
  cerrarGuia();DEMO.on=false;window.VDEMO=false;
  D=DEMO.prev||(()=>{const v=store.get(KEY,null);return v&&v.cfg?normalize(v):blank()})();DEMO.prev=null;
  UI.cart=[];UI.cli=null;UI.sel=null;
  document.body.classList.remove('en-demo');$('#demoBar').hidden=true;
- render();toast('Saliste del demo. Tus datos siguen como estaban.');
+ render();if(!callado)toast('Saliste del demo. Tus datos siguen como estaban.');
 }
 function abrirGuia(modo,i){
  GUIA.modo=modo;GUIA.i=i||0;
