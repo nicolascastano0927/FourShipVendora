@@ -45,6 +45,7 @@ export type PlanPagado = {
   vence: number;
   ref: string;
   metodo: string;
+  modo?: "prueba" | "real"; // prueba = llaves pub_test_ de Wompi (no se cobra plata de verdad)
 };
 
 function clave() {
