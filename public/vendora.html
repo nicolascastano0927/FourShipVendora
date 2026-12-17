@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var t=JSON.parse(localStorage.getItem('vendora.tema'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="/idioma.js"></script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#F7F5F0,#0E1113);--card:light-dark(#fff,#161A1D);--card2:light-dark(#FAF8F3,#1B2024);--line:light-dark(#E4E0D6,#272D32);
@@ -1482,6 +1483,10 @@ function vConfig(){
  <div class="card col" style="gap:.7em"><h2 style="margin:0;font-size:1.1em">Tema de la app</h2><div class="note">Escoge cómo quieres ver Vendora: con fondo claro o con fondo oscuro. Se guarda en este celular o computador.</div>
  <div class="row" style="gap:.5em" role="radiogroup" aria-label="Tema de la app">${(t=>chk('radio','tema','auto','Automático',t==='auto')+chk('radio','tema','light','Claro',t==='light')+chk('radio','tema','dark','Oscuro',t==='dark'))(store.get('vendora.tema','auto'))}</div>
  <div class="note">Automático usa el mismo tema de tu celular o computador.</div></div>
+ <div class="card col" style="gap:.7em"><h2 style="margin:0;font-size:1.1em">Idioma de la página</h2><div class="note">Busca tu idioma y tócalo para cambiar toda la página. Español, English, Português y Français están traducidos; los demás se ven en inglés por ahora.</div>
+ <input class="in" id="idiomaBuscar" type="search" autocomplete="off" placeholder="Buscar idioma…" aria-label="Buscar idioma…">
+ <div class="row" style="gap:.5em;max-height:13em;overflow:auto;padding:2px" id="idiomaLista" role="radiogroup" aria-label="Idioma de la página">${(window.vdIdioma?vdIdioma.langs:[['es','Español']]).map(l=>chk('radio','idioma',l[0],l[1],l[0]===(window.vdIdioma?vdIdioma.actual():'es'))).join('')}</div>
+ <div class="note" id="idiomaVacio" hidden>No encontré ese idioma.</div></div>
  <div class="card col" style="gap:.7em"><h2 style="margin:0;font-size:1.1em">Tu información</h2><div class="note">Con tu cuenta, tus datos se guardan en la nube: Los ves igual en el celular y en el computador donde entres. También puedes copiar un respaldo.</div>
  <div class="row"><a class="btn2" href="#importar">Importar de Excel</a><button class="btn2" data-act="export">Copiar respaldo</button><button class="btn2" data-act="importShow">Cargar respaldo</button><button class="btn2 danger" data-act="reset">Borrar todo y empezar de cero</button></div>
  <div id="importBox" hidden class="col" style="gap:.5em"><label><span class="note">Pega aquí el respaldo</span><textarea class="in" id="importTxt"></textarea></label><div><button class="btn" data-act="import">Cargar</button></div></div>
