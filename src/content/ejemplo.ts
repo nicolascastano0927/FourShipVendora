@@ -19,7 +19,7 @@ export const negocio = {
   nombre: "Moda Lucía",
   ciudad: "Medellín",
   duena: "Lucía",
-  plan: "Crece · $199.000/mes",
+  plan: "Negocio · $99.900/mes",
   planNota: "Este mes te devolvió 9 veces lo que pagas.",
   enlaceTienda: "vendora.co/modalucia",
 };
@@ -41,7 +41,7 @@ export type PantallaId = (typeof pantallas)[number]["id"];
 export const avisosMenu: Partial<Record<PantallaId, string>> = { clientes: "12", envios: "3" };
 
 // ---------- Inicio ----------
-export const recuperado = { valor: "$1.840.000", clientes: 23, enviados: 212, respondieron: 61, compraron: 23, plan: "$199.000" };
+export const recuperado = { valor: "$1.840.000", clientes: 23, enviados: 212, respondieron: 61, compraron: 23, plan: "$99.900" };
 
 export const kpisInicio = [
   { titulo: "Ventas del mes", valor: "$14.296.000", detalle: "+11 % frente a los mismos días del mes pasado", bueno: true },

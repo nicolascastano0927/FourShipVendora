@@ -520,7 +520,7 @@ const gcHora=d=>d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 function cargarAgenda(){fetch('/api/calendario',{redirect:'manual',cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
  if(d&&d.vinculado){GC.estado=d.error?'error':'si';GC.eventos=d.eventos||[]}else{GC.estado='no';GC.vencido=!!(d&&d.vencido);GC.motivo=d&&d.motivo||null}
  }).catch(()=>{GC.estado='no'}).finally(()=>{if(typeof render==='function')render()})}
-function gcalHTML(){
+function gcalHTML(){if(!tiene(3))return'';
  const sub=t=>`<div class="note" style="font-weight:700;margin:.3em 0 .1em">${t}</div>`;
  if(GC.estado==='cargando')return sub('Tu agenda de Google')+'<div class="note" style="padding:.4em 0">Buscando tu agenda…</div>'+sub('Fechas para vender más');
  if(GC.estado==='no')return `<div class="cal" style="align-items:center"><div class="d" aria-hidden="true" style="font-size:1.3em;padding:.35em 0">📅</div><div style="flex:1 1 auto"><strong>Tu agenda de Google</strong><div class="note">${GC.vencido?'El permiso venció. Vuelve a vincular para ver tus eventos.':GC_MOTIVO[GC.motivo]||'Vincula tu Google Calendar y aquí verás tus eventos de los próximos 7 días.'}</div></div><a class="btn sm" style="flex:none" href="/login">Vincular Google Calendar</a></div>`+sub('Fechas para vender más');
@@ -648,6 +648,7 @@ const btnMail=(ps,txt,cls='btn sm')=>`<a class="${cls}" href="${esc(mailPedido(p
 // Botones para pedir según lo que tenga el proveedor: WhatsApp, correo o los dos
 const btnsPedido=(ps,todo)=>{const t=provTel(ps[0]),m=provMail(ps[0]);return `<div class="row" style="gap:.4em;flex:none">${t?btnPedir(ps,todo?'Pedir todo por WhatsApp':'Pedir por WhatsApp'):''}${m?btnMail(ps,todo?'Pedir todo por correo':'Pedir por correo',t?'btn2 sm':'btn sm'):''}</div>`};
 function pedidosCard(){const need=D.productos.filter(p=>p.s<=p.m);if(!need.length)return'';
+ if(!tiene(2))return candado(2,'Pedir al proveedor',`Tienes ${need.length} producto${need.length>1?'s':''} por agotarse. Con el plan Negocio le escribes al proveedor con el pedido listo, por WhatsApp o por correo.`);
  const grupos={};need.filter(provOk).forEach(p=>{const k=(p.prov.n||'').trim().toLowerCase()||telWa(p.prov.tel)||String(p.prov.mail).trim().toLowerCase();(grupos[k]=grupos[k]||[]).push(p)});
  const sin=need.filter(p=>!provOk(p));
  return `<div class="card col" style="gap:.6em;border-color:#E8833A"><div><h2 style="margin:0;font-size:1.1em">Pedir al proveedor</h2><div class="note">Estos productos llegaron a su mínimo o se agotaron. El mensaje ya está escrito con la cantidad que pides siempre: Solo tocas el botón y lo envías por WhatsApp o por correo, según cómo le escribas a cada proveedor.</div></div>
@@ -776,7 +777,7 @@ function vCuentas(){
  <div class="hb" style="grid-template-columns:minmax(0,8em) minmax(0,1fr) auto"><span>Entradas</span><span class="t" style="height:16px"><i style="width:${c.total/mxB*100}%"></i></span><b>${fmt(c.total)}</b></div>
  <div class="hb" style="grid-template-columns:minmax(0,8em) minmax(0,1fr) auto"><span>Salidas</span><span class="t" style="height:16px;display:flex"><i style="width:${c.salidas/mxB*100}%;background:#E8833A;border-radius:99px 0 0 99px"></i><i style="width:${pe.total/mxB*100}%;background:light-dark(#F4C9A6,#6B4A30);border-radius:0 99px 99px 0"></i></span><b>${fmt(c.salidas+pe.total)}</b></div>
  <div class="leg" style="margin-left:8.7em"><span style="--c:#E8833A">Pagado</span><span style="--c:#F4C9A6">Por pagar</span></div></div></div>
- <div class="card col" style="gap:.6em"><h2 style="margin:0;font-size:1.15em">Recomendaciones para tu negocio</h2><div class="note">Según tus ventas, gastos, inventario y precios de este mes.</div>${colaBanner()}${recHTML()}</div>
+ <div class="card col" style="gap:.6em"><h2 style="margin:0;font-size:1.15em">Recomendaciones para tu negocio</h2><div class="note">Según tus ventas, gastos, inventario y precios de este mes.</div>${tiene(2)?colaBanner()+recHTML():candado(2,'Recomendaciones para tu negocio','Vendora te dice qué hacer según tus ventas, gastos, inventario y precios.')}</div>
  <div class="row" style="align-items:stretch;gap:1.2em"><div class="card" style="flex:2 1 460px;padding:1.4em"><h2 style="margin:0 0 .6em;font-size:1.15em">Ganancias y pérdidas de ${mes} (en curso)</h2>
  <div class="pl tot"><span>Ventas</span><span>${fmt(c.total)}</span></div><div class="pl sub"><span>Costo de la mercancía vendida</span><span>-${fmt(c.costo)}</span></div><div class="pl tot"><span>Ganancia bruta</span><span>${fmt(c.bruta)}</span></div>
  ${byCat.filter(x=>x[0]!==COMPRAS).map(x=>`<div class="pl sub"><span>${esc(x[0])}</span><span>-${fmt(x[1])}</span></div>`).join('')||'<div class="pl sub"><span>Gastos registrados</span><span>$0</span></div>'}
@@ -913,9 +914,9 @@ function igCard(x){const u=D.cfg.ig||'';
 
 // ---------- planes y pago (pantalla antes de la app) ----------
 const PLANES=[
- {id:'emprende',n:'Emprende',p:49900,d:'Para empezar a ordenar tu negocio.',f:['Ventas, clientes e inventario','Cuentas y balance del mes','Importar y exportar en Excel y PDF']},
- {id:'negocio',n:'Negocio',p:99900,rec:1,d:'Para manejar todo en un solo lugar.',f:['Todo lo de Emprende','Gastos, recibos y empleados','Recomendaciones según tus números','Estudio de mercado y competencia','Mensajes a clientes por WhatsApp']},
- {id:'crece',n:'Crece',p:179900,d:'Para vender en varios canales.',f:['Todo lo de Negocio','Ventas por canal y control de envíos','Tu agenda de Google Calendar','Tu perfil de Instagram en tu app']}];
+ {id:'emprende',n:'Emprende',p:49900,d:'Para empezar a ordenar tu negocio.',f:['Inicio con cómo va tu mes','Registrar ventas en 3 pasos','Clientes agrupados solos','Inventario con alertas de agotado','Cuentas y balance del mes','Importar y exportar en Excel y PDF','Asistente de voz para tus dudas']},
+ {id:'negocio',n:'Negocio',p:99900,rec:1,d:'Para manejar todo en un solo lugar.',f:['Todo lo de Emprende','Gastos, recibos y empleados','Recomendaciones según tus números','Mensajes a clientes por WhatsApp','Pedir al proveedor por WhatsApp o correo','Estudio de mercado y competencia']},
+ {id:'crece',n:'Crece',p:179900,d:'Para vender en varios canales.',f:['Todo lo de Negocio','Ventas por canal','Control de envíos','Tu agenda de Google Calendar','Tu perfil de Instagram en tu app','Tu propia IA conectada (Claude, ChatGPT u otra)','Las conexiones nuevas te llegan primero']}];
 // Para cobrar de verdad: crea en Wompi o Mercado Pago un link de pago por plan y pégalo aquí.
 // Como página de regreso pon: https://four-ship-vendora.vercel.app/app?pago=ok&plan=<id>&ciclo=<mes|anual>
 // Mientras estén vacíos, el pago se simula (modo de prueba).
@@ -924,6 +925,25 @@ const PK='vendora.plan';
 let PLAN=store.get(PK,null);
 const PU={skip:store.get('vendora.admin',false),step:'planes',ciclo:'mes',plan:'negocio',met:'tarjeta',nom:'',email:(store.get('vendora.lead',null)||{}).email||'',neg:'',open:false};
 const planP=(pl,c)=>c==='anual'?pl.p*10:pl.p;
+// ---------- qué trae cada plan: 1 Emprende · 2 Negocio · 3 Crece (todo) ----------
+// Lo que el plan no incluye se ve con candado y un botón para mejorar el plan.
+// El demo y el acceso de administrador ven todo.
+const NIV={emprende:1,negocio:2,crece:3};
+const nivel=()=>DEMO.on||PU.skip||!PLAN?3:(NIV[PLAN.plan]||3);
+const tiene=n=>nivel()>=n;
+const planDe=n=>PLANES.find(p=>NIV[p.id]===n)||PLANES[2];
+const PANT_NIV={gastos:2,mercado:2,mensajes:2,canales:3,envios:3}; // pantallas
+const ACT_NIV={write:2,colaAbrir:2,sent:2,pedido:2,igEdit:3,iaCrear:3}; // botones dentro de pantallas
+function mejorar(n){PU.plan=planDe(n).id;PU.step='planes';if(location.hash==='#planes'){PU.open=true;showPay()}else location.hash='planes'}
+const btnMejorar=(n,cls='btn')=>{const pl=planDe(n);return `<button type="button" class="${cls}" data-mejorar="${n}">🔒 Mejorar a ${pl.n} · ${fmt(pl.p)}/mes</button>`};
+const candado=(n,que,txt)=>`<div class="card col" style="gap:.6em;align-items:flex-start;border-style:dashed"><strong>🔒 ${que}: disponible en el plan ${planDe(n).n}</strong>${txt?`<div class="note">${txt}</div>`:''}${btnMejorar(n,'btn sm')}</div>`;
+const tileCandado=x=>`<div class="tile">${appIcon(x[0])}<strong class="tile-n">${x[1]}</strong><div class="note">${x[2]}</div>${btnMejorar(3,'btn2 sm')}</div>`;
+function vBloqueo(sc){const n=PANT_NIV[sc],pl=planDe(n),nom=SCREENS.find(x=>x[0]===sc)[1];
+ return `<div class="card col" style="gap:.8em;max-width:620px;margin:1em auto;text-align:center;align-items:center"><div aria-hidden="true" style="font-size:2.6em">🔒</div><h2 style="margin:0">${nom} viene en el plan ${pl.n}</h2><p class="mut" style="margin:0">Tu plan ${planDe(nivel()).n} no la incluye. Con el plan ${pl.n} tienes:</p><ul style="text-align:left;margin:0;color:var(--mut);display:flex;flex-direction:column;gap:.3em">${pl.f.map(f=>`<li>${f}</li>`).join('')}</ul>${btnMejorar(n)}<a class="btn2" href="#inicio">Volver al inicio</a></div>`}
+document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
+ const m=t.closest('[data-mejorar]');if(m){e.preventDefault();e.stopImmediatePropagation();if(window.vmet)vmet('mejorar_plan',{a:planDe(+m.dataset.mejorar).id,desde:location.hash.slice(1)});mejorar(+m.dataset.mejorar);return}
+ const a=t.closest('[data-act]');if(!a||DEMO.on)return;const n=ACT_NIV[a.dataset.act];
+ if(n&&!tiene(n)){e.preventDefault();e.stopImmediatePropagation();toast('Eso viene en el plan '+planDe(n).n+'. Mejora tu plan para usarlo.');mejorar(n)}},true);
 const LOGO_C='<svg class="logo oncard" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>';
 {const q=new URLSearchParams(location.search);if(q.get('pago')==='ok'){const pl=PLANES.find(p=>p.id===q.get('plan'))||PLANES[1],c=q.get('ciclo')==='anual'?'anual':'mes';let pend={};try{pend=JSON.parse(sessionStorage.getItem('vendora.pend')||'{}')}catch(e){}
  PLAN={plan:pl.id,ciclo:c,valor:planP(pl,c),nom:pend.nom||'',email:pend.email||'',neg:pend.neg||'',met:pend.met||'',fecha:new Date().toISOString(),ref:q.get('id')||'',modo:'link'};store.set(PK,PLAN);vmetPago();PU.step='ok';PU.open=true;try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}}
@@ -1360,8 +1380,8 @@ function iaCard(){
  ${llaves}</section>`}
 function vConexiones(){
  return `<div class="card row" style="gap:.8em;background:var(--card2)">${appIcon('whatsapp',40)}<div style="flex:1 1 280px"><strong>Esto ya funciona en Vendora:</strong> WhatsApp para escribirles a tus clientes (desde Clientes y Mensajes), tu agenda de Google Calendar, cargar tus datos desde Excel o Google Sheets y conectar tu propia IA.</div></div>
- ${iaCard()}
- ${CONNS.map(g=>`<section class="col" style="gap:.7em"><h2 style="margin:0;font-size:1.35em">${g[0]}</h2><div class="tiles">${g[1].map(x=>{if(x[0]==='instagram')return igCard(x);if(x[0]==='gcal')return gcalCard(x);return `<div class="tile">${appIcon(x[0])}<strong class="tile-n">${x[1]}</strong><div class="note">${x[2]}</div><div class="row" style="justify-content:center;gap:.4em">${x[5]?'<span class="chip cg">Activo</span>':''}${abrir(x[6],x[7])}</div></div>`}).join('')}</div></section>`).join('')}
+ ${tiene(3)?iaCard():candado(3,'Conectar tu propia IA','Pregúntale a Claude, ChatGPT u otra IA cómo va tu negocio, con tus datos reales.')}
+ ${CONNS.map(g=>`<section class="col" style="gap:.7em"><h2 style="margin:0;font-size:1.35em">${g[0]}</h2><div class="tiles">${g[1].map(x=>{if((x[0]==='instagram'||x[0]==='gcal')&&!tiene(3))return tileCandado(x);if(x[0]==='instagram')return igCard(x);if(x[0]==='gcal')return gcalCard(x);return `<div class="tile">${appIcon(x[0])}<strong class="tile-n">${x[1]}</strong><div class="note">${x[2]}</div><div class="row" style="justify-content:center;gap:.4em">${x[5]?'<span class="chip cg">Activo</span>':''}${abrir(x[6],x[7])}</div></div>`}).join('')}</div></section>`).join('')}
  <div class="card cb pronto-con" style="border-color:transparent"><strong>Pronto:</strong> Estamos trabajando para conectar Shopify, MercadoLibre, pagos y factura electrónica. Te avisamos cuando estén listas.</div>`}
 
 // ---------- exportar a Excel y PDF ----------
@@ -1478,10 +1498,10 @@ function render(keepFocus){
  $('#bizLine').textContent=[D.cfg.negocio,D.cfg.ciudad].filter(Boolean).join(' · ');
  const risk=cliStats().filter(s=>s.seg==='En riesgo').length,low=D.productos.filter(p=>p.s<=p.m).length,pend=D.envios.filter(e=>e.st<2).length;
  const pg=pendientes(new Date().getFullYear(),new Date().getMonth());const badge={clientes:risk,inventario:low,envios:pend,gastos:pg.emp.length+pg.fij.length};
- $('#navlist').innerHTML=SCREENS.map(s=>`<a class="nav" href="#${s[0]}"${s[0]===cur?' aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[s[0]]}"/></svg><span>${s[1]}${s[0]==='envios'&&D.cfg.envios===false&&!DEMO.on?'<span class="opc">opcional</span>':''}</span>${badge[s[0]]?`<span class="badge">${badge[s[0]]}</span>`:''}</a>`).join('');
+ $('#navlist').innerHTML=SCREENS.map(s=>`<a class="nav" href="#${s[0]}"${s[0]===cur?' aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[s[0]]}"/></svg><span>${s[1]}${s[0]==='envios'&&D.cfg.envios===false&&!DEMO.on?'<span class="opc">opcional</span>':''}</span>${PANT_NIV[s[0]]&&!tiene(PANT_NIV[s[0]])?`<span class="opc" title="Viene en el plan ${planDe(PANT_NIV[s[0]]).n}">🔒 ${planDe(PANT_NIV[s[0]]).n}</span>`:badge[s[0]]?`<span class="badge">${badge[s[0]]}</span>`:''}</a>`).join('');
  {const tt=cur==='inicio'?greet()+(D.cfg.dueno?', '+D.cfg.dueno:''):SCREENS.find(s=>s[0]===cur)[1],el=$('#title');if(el.dataset.t!==tt){el.dataset.t=tt;el.innerHTML=reveal(esc(tt))}}
  $('#subtitle').textContent=cur==='inicio'?'Así va '+(D.cfg.negocio||'tu negocio')+' hoy.':SUB[cur];
- $('#view').innerHTML=VIEWS[cur]();
+ $('#view').innerHTML=PANT_NIV[cur]&&!tiene(PANT_NIV[cur])?vBloqueo(cur):VIEWS[cur]();
  if(keepFocus&&fid){const el=document.getElementById(fid);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
  {let salto=false;try{salto=sessionStorage.getItem('vendora.saltarSetup')==='1'}catch(e){}
   void salto;suPintar()}
