@@ -45,7 +45,7 @@ Ella pide los datos, repite y pregunta "¿Lo guardo así?". Responde "sí" y se 
 
 ## 5. Qué sigue y cierre (20 s)
 
-> "Ya está publicado: 7 días gratis y después noventa y nueve mil novecientos pesos al mes. Lo que sigue: conectar MercadoLibre, Shopify y las transportadoras.
+> "Ya está publicado: 15 días gratis y después noventa y nueve mil novecientos pesos al mes. Lo que sigue: conectar MercadoLibre, Shopify y las transportadoras.
 > Porque ningún negocio debería enterarse a fin de mes de que perdió plata.
 > Vendora: tus clientes vuelven, tus ventas crecen. Gracias."
 
