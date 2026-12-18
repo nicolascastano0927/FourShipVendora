@@ -1,4 +1,4 @@
-# Pitch de Vendora · Demo Day (2 minutos)
+# Pitch de Vendora · Demo Day (máximo 2:30)
 
 Lo dice el gerente general. Tono: seguro, cercano, mirando al público. Son frases para decir, no para leer.
 Link: https://four-ship-vendora.vercel.app
@@ -63,7 +63,7 @@ Ella pide los datos, repite y pregunta "¿Lo guardo así?". Responde "sí" y se 
 - [ ] Probar el micrófono con la asesora una vez antes.
 - [ ] El panel de PostHog abierto en otra pestaña.
 - [ ] Capturas de respaldo en el escritorio.
-- [ ] Ensayar 2 veces con cronómetro: máximo 2:00.
+- [ ] Ensayar 2 veces con cronómetro: máximo 2:30.
 
 ## Pregunta probable del público (respuesta en 20 s)
 
