@@ -162,6 +162,8 @@
   const desdeMet = pagina === 'iniciar_sesion' ? 'entrar' : pagina;
 
   const FLOTA_CSS = '#asistenteVoz,.voz-saludo,#vozWsp{translate:var(--vozX,0px) var(--vozY,0px)}'
+    // La asesora queda por encima del botón de Instagram: al abrirla, Instagram se queda detrás.
+    + '#asistenteVoz{z-index:2147483001}'
     + '#asistenteVoz.voz-oculta{visibility:hidden}'
     + '.voz-min{position:fixed;left:0;top:0;z-index:2147483646;width:30px;height:30px;padding:0;border:2px solid #fff;border-radius:50%;background:#000;color:#fff;font:700 20px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 4px 12px rgba(0,0,0,.35)}'
     + '.voz-min:hover{background:#222}'
@@ -317,7 +319,11 @@
       'expand-text': 'Abrir',
       'avatar-orb-color-1': '#7FD3B0',
       'avatar-orb-color-2': '#12352B',
+      // En el celular se abre como cuadro flotante, no a pantalla completa.
+      'mobile-fullscreen': 'false',
     };
+    // En pantallas pequeñas se quita el botón de agrandar (en el celular agrandar es pantalla completa).
+    if (window.innerWidth < 768) attrs['show-resize-button'] = 'false';
     for (const k in attrs) w.setAttribute(k, attrs[k]);
     // Al empezar la llamada se le entregan a la asesora sus herramientas.
     w.addEventListener('elevenlabs-convai:call', (e) => {
