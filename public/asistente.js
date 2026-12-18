@@ -324,6 +324,9 @@
     };
     // En pantallas pequeñas se quita el botón de agrandar (en el celular agrandar es pantalla completa).
     if (window.innerWidth < 768) attrs['show-resize-button'] = 'false';
+    // Los textos del botón se muestran en el idioma escogido (la voz sigue en español).
+    const tr = (t) => (window.vdIdioma ? window.vdIdioma.t(t) : t);
+    ['action-text', 'start-call-text', 'end-call-text', 'expand-text'].forEach((k) => { attrs[k] = tr(attrs[k]); });
     for (const k in attrs) w.setAttribute(k, attrs[k]);
     // Al empezar la llamada se le entregan a la asesora sus herramientas.
     w.addEventListener('elevenlabs-convai:call', (e) => {

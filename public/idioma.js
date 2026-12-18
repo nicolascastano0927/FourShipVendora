@@ -140,6 +140,15 @@
     PAT.push([new RegExp('^' + re + '$'), v]);
   });
   var cache = {};
+  // Para encontrar textos sin traducir: pon en la consola localStorage.setItem('vendora.idiomaFaltan','[]'),
+  // navega por la app en otro idioma y luego lee esa misma llave: ahí quedan los textos que faltan.
+  var FALTAN = null, faltanT = 0;
+  try { var fl = JSON.parse(localStorage.getItem('vendora.idiomaFaltan')); if (Array.isArray(fl)) FALTAN = new Set(fl); } catch (e) {}
+  function anotar(k) {
+    if (!/[A-Za-zÁÉÍÓÚáéíóúñÑ]{2}/.test(k) || /^[\d\s$.,:%+\-–·/()]+$/.test(k)) return;
+    FALTAN.add(k); clearTimeout(faltanT);
+    faltanT = setTimeout(function () { try { localStorage.setItem('vendora.idiomaFaltan', JSON.stringify(Array.from(FALTAN))); } catch (e) {} }, 400);
+  }
   function conv(s) {
     if (lang === 'es') return s;
     var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), i = IDX[lang] === undefined ? 0 : IDX[lang], k = m[2];
@@ -151,12 +160,15 @@
         if (r) { var n = 0; out = PAT[j][1][i].replace(/\{n?\}/g, function () { var c = r[++n]; if (c === undefined) return ''; var e = D[c]; return e && e[i] ? e[i] : c; }); break; }
       }
       hit = cache[ck] = out || '';
+      if (!out && FALTAN) anotar(k);
     }
     return hit ? m[1] + hit + m[3] : s;
   }
   function skip(n) {
     var p = n.parentNode; if (!p) return true;
-    var tg = p.nodeName; return tg === 'SCRIPT' || tg === 'STYLE' || tg === 'TEXTAREA' || tg === 'NOSCRIPT';
+    var tg = p.nodeName; if (tg === 'SCRIPT' || tg === 'STYLE' || tg === 'TEXTAREA' || tg === 'NOSCRIPT') return true;
+    // Títulos animados palabra por palabra: ya llegan traducidos completos (vdIdioma.t), no se traduce cada palabra.
+    return !!(p.classList && p.classList.contains('w'));
   }
   function tx(n) {
     if (skip(n)) return;
@@ -207,9 +219,12 @@
   window.vdIdioma = {
     langs: LANGS,
     actual: function () { return lang; },
+    // Traduce un texto completo (para los títulos que se animan palabra por palabra).
+    t: function (s) { return conv(String(s)); },
     poner: function (c) {
       if (!ok(c)) return;
       lang = c; try { localStorage.setItem(LK, JSON.stringify(c)); } catch (e) {} apply();
+      try { window.dispatchEvent(new Event('vdidioma')); } catch (e) {}
     },
     // filtra la lista de idiomas del cuadro según lo que se escribe
     filtrar: function (q, cont) {

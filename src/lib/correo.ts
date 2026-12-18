@@ -20,9 +20,12 @@ const fechaCO = (d: Date | number) =>
 const fechaCorta = (d: Date | number) =>
   new Date(d).toLocaleDateString("es-CO", { timeZone: "America/Bogota", dateStyle: "long" });
 
+// Si no ponen GMAIL_USER, los correos salen desde la cuenta del equipo.
+const remitente = () => process.env.GMAIL_USER?.trim() || "fourship.vendora@gmail.com";
+
 let cartero: Transporter | null = null;
 function carteroGmail() {
-  const user = process.env.GMAIL_USER?.trim();
+  const user = remitente();
   const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, "");
   if (!user || !pass) return null;
   cartero ??= nodemailer.createTransport({ service: "gmail", auth: { user, pass } });
@@ -63,7 +66,7 @@ async function enviar(para: string, asunto: string, html: string, texto: string)
   if (!c) return { enviado: false, error: "faltan-claves" };
   if (!correoValido(para)) return { enviado: false, error: "correo-no-valido" };
   try {
-    await c.sendMail({ from: `"Vendora" <${process.env.GMAIL_USER?.trim()}>`, to: para, subject: asunto, html, text: texto });
+    await c.sendMail({ from: `"Vendora" <${remitente()}>`, to: para, subject: asunto, html, text: texto });
     return { enviado: true };
   } catch (e) {
     // Sin datos personales en el registro: solo el código del error (por ejemplo EAUTH = contraseña mala).
@@ -79,8 +82,8 @@ export const conTiempo = (p: Promise<Resultado>, ms = 5000) =>
 
 // Estado de las claves (sin mostrarlas): sirve para revisar la configuración.
 export const estadoClaves = () => ({
-  usuario: !!process.env.GMAIL_USER,
-  usuarioEsCorreo: correoValido(process.env.GMAIL_USER?.trim()),
+  usuario: remitente(),
+  usuarioEsCorreo: correoValido(remitente()),
   contrasena: !!process.env.GMAIL_APP_PASSWORD,
   letrasContrasena: process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, "").length ?? 0,
 });
@@ -140,7 +143,7 @@ export function correoCompra(
   const ciclo = d.ciclo === "anual" ? "Anual (pagas 10 meses, te regalamos 2)" : "Mensual";
   const prueba =
     d.modo === "prueba"
-      ? `<p style="background:#FFF7E0;border-radius:10px;padding:10px 12px;font-size:13px;margin:14px 0 0"><strong>Modo de prueba:</strong> este pago se hizo con datos de prueba de Wompi y no se cobró plata de verdad.</p>`
+      ? `<p style="background:#FFF7E0;border-radius:10px;padding:10px 12px;font-size:13px;margin:14px 0 0"><strong>Modo de prueba:</strong> este pago se hizo en modo de prueba y no se cobró plata de verdad.</p>`
       : "";
   const html = plantilla({
     titulo: "¡Tu compra quedó confirmada! ✅",
@@ -153,7 +156,7 @@ export function correoCompra(
  ${fila("Medio de pago", esc(d.metodo))}
  ${fila("Fecha", fechaCO(new Date(d.fecha)))}
  ${fila("Activo hasta", fechaCorta(d.vence))}
- ${fila("Referencia Wompi", esc(d.ref))}
+ ${fila(d.modo === "prueba" ? "Referencia" : "Referencia Wompi", esc(d.ref))}
 </table>${prueba}`,
     boton: { texto: "Empezar a usar mi plan", link: `${URL_APP}/app` },
     nota: "Guarda este correo como comprobante de tu compra. Vendora nunca guarda los datos de tu tarjeta ni de tu banco.",

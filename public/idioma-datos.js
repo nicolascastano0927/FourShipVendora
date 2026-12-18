@@ -560,4 +560,394 @@ Archivo → Agregar al Dock||File → Add to Dock||Arquivo → Adicionar ao Dock
 Queda en el escritorio y en el menú Inicio, y se abre en su propia ventana. Firefox no permite instalar apps: Usa Chrome o Edge.||It stays on the desktop and in the Start menu, and opens in its own window. Firefox does not allow installing apps: use Chrome or Edge.||Fica na área de trabalho e no menu Iniciar, e abre em sua própria janela. O Firefox não permite instalar apps: use Chrome ou Edge.||Elle reste sur le bureau et dans le menu Démarrer, et s’ouvre dans sa propre fenêtre. Firefox ne permet pas d’installer des apps : utilise Chrome ou Edge.
 Tipo de divisa (moneda) *||Currency type *||Tipo de moeda *||Type de devise *
 Tipo de divisa (moneda)||Currency type||Tipo de moeda||Type de devise
+Textos agregados: títulos, recorrido, pago, inicio e iniciar sesión
+Buenos días||Good morning||Bom dia||Bonjour
+Buenas tardes||Good afternoon||Boa tarde||Bon après-midi
+Buenas noches||Good evening||Boa noite||Bonsoir
+Buenos días, {}||Good morning, {}||Bom dia, {}||Bonjour, {}
+Buenas tardes, {}||Good afternoon, {}||Boa tarde, {}||Bon après-midi, {}
+Buenas noches, {}||Good evening, {}||Boa noite, {}||Bonsoir, {}
+Hola, {n}||Hi, {}||Olá, {}||Bonjour, {}
+Todo tu negocio en un solo lugar||Your whole business in one place||Todo o seu negócio em um só lugar||Tout ton commerce au même endroit
+Te falta terminar de configurar tu negocio.||You still need to finish setting up your business.||Falta terminar de configurar seu negócio.||Il te reste à finir de configurer ton commerce.
+Sigue donde ibas cuando quieras.||Pick up where you left off whenever you want.||Continue de onde parou quando quiser.||Reprends où tu en étais quand tu veux.
+Bienvenido a Vendora||Welcome to Vendora||Bem-vindo à Vendora||Bienvenue sur Vendora
+Tu negocio está listo||Your business is ready||Seu negócio está pronto||Ton commerce est prêt
+{} está listo||{} is ready||{} está pronto||{} est prêt
+Haz estos 3 pasos y aquí verás cómo va tu negocio.||Do these 3 steps and you will see here how your business is doing.||Faça estes 3 passos e aqui você verá como vai seu negócio.||Fais ces 3 étapes et tu verras ici où en est ton commerce.
+Agrega tus productos||Add your products||Adicione seus produtos||Ajoute tes produits
+Con unidades, precio y lo que te costaron.||With units, price and what they cost you.||Com unidades, preço e quanto custaram.||Avec les unités, le prix et ce qu’ils t’ont coûté.
+Ir a Inventario||Go to Inventory||Ir para Estoque||Aller à l’inventaire
+Pon tus gastos fijos||Add your fixed expenses||Coloque suas despesas fixas||Ajoute tes dépenses fixes
+Arriendo, nómina, servicios. Así sabes si ganas o pierdes.||Rent, payroll, utilities. That way you know if you are making or losing money.||Aluguel, folha de pagamento, contas. Assim você sabe se ganha ou perde.||Loyer, salaires, factures. Ainsi tu sais si tu gagnes ou si tu perds.
+Ir a Gastos||Go to Expenses||Ir para Despesas||Aller aux dépenses
+Ponerlos||Add them||Colocar||Les ajouter
+Registra tu primera venta||Record your first sale||Registre sua primeira venda||Enregistre ta première vente
+El cliente queda guardado y el inventario se descuenta solo.||The customer is saved and the inventory is updated automatically.||O cliente fica salvo e o estoque é descontado sozinho.||Le client est enregistré et l’inventaire se met à jour tout seul.
+¿Ya tienes tus datos en Excel?||Do you already have your data in Excel?||Já tem seus dados no Excel?||Tu as déjà tes données sur Excel ?
+Súbelo y Vendora carga tus productos, clientes, ventas, gastos y empleados de una vez.||Upload it and Vendora loads your products, customers, sales, expenses and employees all at once.||Envie e a Vendora carrega seus produtos, clientes, vendas, despesas e funcionários de uma vez.||Envoie-le et Vendora charge tes produits, clients, ventes, dépenses et employés d’un coup.
+Próximas fechas para vender más||Upcoming dates to sell more||Próximas datas para vender mais||Prochaines dates pour vendre plus
+Agregar {} a Google Calendar||Add {} to Google Calendar||Adicionar {} ao Google Calendar||Ajouter {} à Google Agenda
+Buscando tu agenda…||Looking for your calendar…||Buscando sua agenda…||Recherche de ton agenda…
+Se borra todo lo que tienes en Vendora en este navegador y||Everything you have in Vendora in this browser is deleted and||Tudo o que você tem na Vendora neste navegador é apagado e||Tout ce que tu as dans Vendora sur ce navigateur est effacé et
+Paso {n} de {n}||Step {} of {}||Passo {} de {}||Étape {} sur {}
+Avance de la configuración||Setup progress||Progresso da configuração||Avancement de la configuration
+Tipo de negocio *||Type of business *||Tipo de negócio *||Type de commerce *
+Escoge una opción||Choose an option||Escolha uma opção||Choisis une option
+Ciudad *||City *||Cidade *||Ville *
+Tu nombre *||Your name *||Seu nome *||Ton nom *
+Siguiente||Next||Próximo||Suivant
+Anterior||Back||Anterior||Précédent
+Terminar después||Finish later||Terminar depois||Terminer plus tard
+Con tu cuenta, todo se guarda en la nube. Puedes cambiarlo después en Configuración.||With your account, everything is saved in the cloud. You can change it later in Settings.||Com sua conta, tudo fica salvo na nuvem. Você pode mudar depois em Configurações.||Avec ton compte, tout est enregistré dans le cloud. Tu peux le changer plus tard dans Paramètres.
+COP · Peso colombiano||COP · Colombian peso||COP · Peso colombiano||COP · Peso colombien
+USD · Dólar estadounidense||USD · US dollar||USD · Dólar americano||USD · Dollar américain
+EUR · Euro||EUR · Euro||EUR · Euro||EUR · Euro
+MXN · Peso mexicano||MXN · Mexican peso||MXN · Peso mexicano||MXN · Peso mexicain
+ARS · Peso argentino||ARS · Argentine peso||ARS · Peso argentino||ARS · Peso argentin
+CLP · Peso chileno||CLP · Chilean peso||CLP · Peso chileno||CLP · Peso chilien
+PEN · Sol peruano||PEN · Peruvian sol||PEN · Sol peruano||PEN · Sol péruvien
+BRL · Real brasileño||BRL · Brazilian real||BRL · Real brasileiro||BRL · Réal brésilien
+UYU · Peso uruguayo||UYU · Uruguayan peso||UYU · Peso uruguaio||UYU · Peso uruguayen
+BOB · Boliviano||BOB · Boliviano||BOB · Boliviano||BOB · Boliviano
+PYG · Guaraní paraguayo||PYG · Paraguayan guaraní||PYG · Guarani paraguaio||PYG · Guarani paraguayen
+DOP · Peso dominicano||DOP · Dominican peso||DOP · Peso dominicano||DOP · Peso dominicain
+GTQ · Quetzal||GTQ · Quetzal||GTQ · Quetzal||GTQ · Quetzal
+CRC · Colón costarricense||CRC · Costa Rican colón||CRC · Colón costarriquenho||CRC · Colón costaricien
+PAB · Balboa panameño||PAB · Panamanian balboa||PAB · Balboa panamenho||PAB · Balboa panaméen
+GBP · Libra esterlina||GBP · Pound sterling||GBP · Libra esterlina||GBP · Livre sterling
+👋 ¿Tienes dudas?||👋 Any questions?||👋 Tem dúvidas?||👋 Des questions ?
+Habla con la asesora de Vendora: Te ayuda con tu plan, el pago o cómo usar la app 🎙️||Talk to the Vendora advisor: She helps you with your plan, payment or how to use the app 🎙️||Fale com a assessora da Vendora: Ela ajuda com seu plano, o pagamento ou como usar o app 🎙️||Parle avec la conseillère Vendora : Elle t’aide pour ton offre, le paiement ou l’utilisation de l’app 🎙️
+¿Dudas con tu plan o el pago?||Questions about your plan or payment?||Dúvidas sobre seu plano ou pagamento?||Des questions sur ton offre ou le paiement ?
+¿Dudas? Habla con nosotros||Questions? Talk to us||Dúvidas? Fale com a gente||Des questions ? Parle avec nous
+Hablar con la asesora||Talk to the advisor||Falar com a assessora||Parler à la conseillère
+Terminar||End||Encerrar||Terminer
+Pasos del pago||Payment steps||Etapas do pagamento||Étapes du paiement
+Plan||Plan||Plano||Offre
+Listo||Done||Pronto||Terminé
+← Cambiar de plan||← Change plan||← Mudar de plano||← Changer d’offre
+Correo *||Email *||E-mail *||E-mail *
+(te llega la confirmación de compra)||(you will get the purchase confirmation)||(você recebe a confirmação da compra)||(tu recevras la confirmation d’achat)
+Nombre del negocio||Business name||Nome do negócio||Nom du commerce
+¿Cómo quieres pagar?||How do you want to pay?||Como você quer pagar?||Comment veux-tu payer ?
+Crédito o débito||Credit or debit||Crédito ou débito||Crédit ou débit
+Débito desde tu banco||Debit from your bank||Débito do seu banco||Débit depuis ta banque
+Aceptas en tu celular||You approve on your phone||Você aprova no celular||Tu valides sur ton téléphone
+Transferencia con llave||Transfer with key||Transferência com chave||Virement avec clé
+Modo de prueba: No se cobra nada. El pago se simula para que pruebes todo el recorrido.||Test mode: Nothing is charged. The payment is simulated so you can try the whole flow.||Modo de teste: Nada é cobrado. O pagamento é simulado para você testar todo o processo.||Mode test : Rien n’est facturé. Le paiement est simulé pour que tu testes tout le parcours.
+Continuar||Continue||Continuar||Continuer
+Cuando el cobro esté activo, el pago lo procesa Wompi, la pasarela de Bancolombia. Vendora nunca guarda los datos de tu tarjeta o de tu banco.||When billing is active, the payment is processed by Wompi, Bancolombia’s payment gateway. Vendora never stores your card or bank details.||Quando a cobrança estiver ativa, o pagamento é processado pela Wompi, a plataforma do Bancolombia. A Vendora nunca guarda os dados do seu cartão ou banco.||Quand la facturation sera active, le paiement sera traité par Wompi, la passerelle de Bancolombia. Vendora ne garde jamais les données de ta carte ou de ta banque.
+¿Dudas con el pago? Habla con la asesora (abajo a la derecha) o escríbenos por WhatsApp:||Questions about payment? Talk to the advisor (bottom right) or message us on WhatsApp:||Dúvidas com o pagamento? Fale com a assessora (embaixo à direita) ou escreva no WhatsApp:||Des questions sur le paiement ? Parle à la conseillère (en bas à droite) ou écris-nous sur WhatsApp :
+Tu pedido||Your order||Seu pedido||Ta commande
+Plan Negocio||Negocio plan||Plano Negocio||Offre Negocio
+Plan {}||{} plan||Plano {}||Offre {}
+Cobro||Billing||Cobrança||Facturation
+Total hoy||Total today||Total hoje||Total aujourd’hui
+IVA incluido.||VAT included.||Impostos incluídos.||TVA incluse.
+Pago con tarjeta||Card payment||Pagamento com cartão||Paiement par carte
+← Cambiar método de pago||← Change payment method||← Mudar forma de pagamento||← Changer de moyen de paiement
+Crédito o débito: Visa, Mastercard, American Express, Diners, Codensa y más||Credit or debit: Visa, Mastercard, American Express, Diners, Codensa and more||Crédito ou débito: Visa, Mastercard, American Express, Diners, Codensa e mais||Crédit ou débit : Visa, Mastercard, American Express, Diners, Codensa et plus
+TU NOMBRE||YOUR NAME||SEU NOME||TON NOM
+Vence||Expires||Validade||Expire
+MM/AA||MM/YY||MM/AA||MM/AA
+Número de la tarjeta *||Card number *||Número do cartão *||Numéro de carte *
+Nombre como aparece en la tarjeta *||Name as it appears on the card *||Nome como aparece no cartão *||Nom tel qu’il figure sur la carte *
+Como está impreso||As printed||Como está impresso||Comme imprimé
+Vence (MM/AA) *||Expires (MM/YY) *||Validade (MM/AA) *||Expire (MM/AA) *
+Código de seguridad *||Security code *||Código de segurança *||Code de sécurité *
+3 o 4 números||3 or 4 digits||3 ou 4 números||3 ou 4 chiffres
+¿En cuántas cuotas? (solo crédito)||How many installments? (credit only)||Em quantas parcelas? (só crédito)||En combien de fois ? (crédit uniquement)
+1 cuota||1 installment||1 parcela||1 fois
+{n} cuotas||{} installments||{} parcelas||{} fois
+Usa la tarjeta||Use the card||Use o cartão||Utilise la carte
+para un pago aprobado o||for an approved payment or||para um pagamento aprovado ou||pour un paiement accepté ou
+para ver un rechazo, con cualquier fecha futura y código 123. No escribas una tarjeta real: En este modo no se cobra ni se guarda nada.||to see a decline, with any future date and code 123. Do not type a real card: In this mode nothing is charged or saved.||para ver uma recusa, com qualquer data futura e código 123. Não digite um cartão real: Neste modo nada é cobrado nem salvo.||pour voir un refus, avec n’importe quelle date future et le code 123. N’écris pas une vraie carte : Dans ce mode rien n’est facturé ni enregistré.
+Pagar {}||Pay {}||Pagar {}||Payer {}
+Pagas con||You pay with||Você paga com||Tu paies avec
+Pago con PSE||PSE payment||Pagamento com PSE||Paiement par PSE
+Débito desde tu cuenta de ahorros o corriente||Debit from your savings or checking account||Débito da sua conta poupança ou corrente||Débit depuis ton compte épargne ou courant
+Persona natural||Individual||Pessoa física||Particulier
+Persona jurídica (empresa)||Legal entity (company)||Pessoa jurídica (empresa)||Personne morale (entreprise)
+Pasaporte||Passport||Passaporte||Passeport
+Número de documento *||ID number *||Número do documento *||Numéro de pièce d’identité *
+Sin puntos||No dots||Sem pontos||Sans points
+Tu banco *||Your bank *||Seu banco *||Ta banque *
+Escoge tu banco||Choose your bank||Escolha seu banco||Choisis ta banque
+Al continuar vas a la página de tu banco y apruebas el pago con tu usuario y clave del banco. Vendora nunca ve tu clave.||When you continue you go to your bank’s page and approve the payment with your bank username and password. Vendora never sees your password.||Ao continuar você vai para a página do seu banco e aprova o pagamento com seu usuário e senha do banco. A Vendora nunca vê sua senha.||En continuant tu vas sur la page de ta banque et tu valides le paiement avec ton identifiant et ton mot de passe bancaire. Vendora ne voit jamais ton mot de passe.
+Escoge cualquier banco y cualquier número de documento. Luego verás un banco de prueba donde puedes aprobar o rechazar.||Choose any bank and any ID number. Then you will see a test bank where you can approve or decline.||Escolha qualquer banco e qualquer número de documento. Depois você verá um banco de teste onde pode aprovar ou recusar.||Choisis n’importe quelle banque et n’importe quel numéro. Ensuite tu verras une banque de test où tu peux accepter ou refuser.
+Ir a mi banco · {}||Go to my bank · {}||Ir para meu banco · {}||Aller à ma banque · {}
+Pago con Nequi||Nequi payment||Pagamento com Nequi||Paiement par Nequi
+Apruebas el pago desde la app de Nequi en tu celular||You approve the payment from the Nequi app on your phone||Você aprova o pagamento no app da Nequi no celular||Tu valides le paiement depuis l’app Nequi sur ton téléphone
+Celular de tu cuenta Nequi *||Phone number of your Nequi account *||Celular da sua conta Nequi *||Téléphone de ton compte Nequi *
+Ej: 3001234567||E.g. 3001234567||Ex: 3001234567||Ex : 3001234567
+Te llega una notificación a la app de Nequi.||You get a notification in the Nequi app.||Chega uma notificação no app da Nequi.||Tu reçois une notification dans l’app Nequi.
+Ábrela y acepta el pago de {}.||Open it and accept the payment of {}.||Abra e aceite o pagamento de {}.||Ouvre-la et accepte le paiement de {}.
+Listo: Entras a Vendora.||Done: You get into Vendora.||Pronto: Você entra na Vendora.||C’est fait : Tu entres dans Vendora.
+Usa cualquier celular que empiece por 3 para un pago aprobado, o||Use any phone number starting with 3 for an approved payment, or||Use qualquer celular que comece com 3 para um pagamento aprovado, ou||Utilise n’importe quel numéro commençant par 3 pour un paiement accepté, ou
+para ver un rechazo.||to see a decline.||para ver uma recusa.||pour voir un refus.
+Enviar solicitud a mi Nequi||Send request to my Nequi||Enviar solicitação ao meu Nequi||Envoyer la demande à mon Nequi
+Pago con Bre-B||Bre-B payment||Pagamento com Bre-B||Paiement par Bre-B
+Transferencia inmediata desde cualquier banco o billetera||Instant transfer from any bank or wallet||Transferência imediata de qualquer banco ou carteira||Virement instantané depuis n’importe quelle banque ou portefeuille
+Copiar llave||Copy key||Copiar chave||Copier la clé
+Valor exacto||Exact amount||Valor exato||Montant exact
+Escribe en el mensaje||Write in the message||Escreva na mensagem||Écris dans le message
+Abre la app de tu banco o billetera y busca Bre-B.||Open your bank or wallet app and look for Bre-B.||Abra o app do seu banco ou carteira e procure Bre-B.||Ouvre l’app de ta banque ou de ton portefeuille et cherche Bre-B.
+Pega la llave, pon el valor exacto y el código en el mensaje.||Paste the key, enter the exact amount and the code in the message.||Cole a chave, coloque o valor exato e o código na mensagem.||Colle la clé, mets le montant exact et le code dans le message.
+Cuando lo envíes, vuelve aquí y toca el botón.||When you send it, come back here and tap the button.||Quando enviar, volte aqui e toque no botão.||Quand tu l’as envoyé, reviens ici et touche le bouton.
+La llave @vendora es de ejemplo. No transfieras plata: Solo toca el botón para seguir.||The @vendora key is an example. Do not transfer money: Just tap the button to continue.||A chave @vendora é de exemplo. Não transfira dinheiro: Só toque no botão para seguir.||La clé @vendora est un exemple. Ne vire pas d’argent : Touche simplement le bouton pour continuer.
+Ya hice la transferencia||I made the transfer||Já fiz a transferência||J’ai fait le virement
+Vendora, inicio||Vendora, home||Vendora, início||Vendora, accueil
+Menú principal||Main menu||Menu principal||Menu principal
+Funciones||Features||Funções||Fonctions
+Calculadora||Calculator||Calculadora||Calculatrice
+Video||Video||Vídeo||Vidéo
+Precios||Pricing||Preços||Tarifs
+Preguntas||Questions||Perguntas||Questions
+Idioma||Language||Idioma||Langue
+Ver planes||See plans||Ver planos||Voir les offres
+Hecho para negocios exitosos||Made for successful businesses||Feito para negócios de sucesso||Conçu pour les commerces qui réussissent
+Ver planes y precios||See plans and pricing||Ver planos e preços||Voir les offres et tarifs
+Probar el demo||Try the demo||Testar a demonstração||Essayer la démo
+Ya tengo cuenta||I already have an account||Já tenho conta||J’ai déjà un compte
+Lo que puedes hacer con Vendora||What you can do with Vendora||O que você pode fazer com a Vendora||Ce que tu peux faire avec Vendora
+Ventas e inventario||Sales and inventory||Vendas e estoque||Ventes et inventaire
+Registra una venta en tres pasos. El inventario se descuenta solo y te avisa qué se está agotando.||Record a sale in three steps. Inventory updates automatically and warns you what is running out.||Registre uma venda em três passos. O estoque é descontado sozinho e avisa o que está acabando.||Enregistre une vente en trois étapes. L’inventaire se met à jour tout seul et te prévient de ce qui s’épuise.
+Clientes y WhatsApp||Customers and WhatsApp||Clientes e WhatsApp||Clients et WhatsApp
+Tus clientes se agrupan solos y les escribes por WhatsApp con el mensaje listo.||Your customers are grouped automatically and you message them on WhatsApp with the text ready.||Seus clientes se agrupam sozinhos e você escreve no WhatsApp com a mensagem pronta.||Tes clients se regroupent tout seuls et tu leur écris sur WhatsApp avec le message prêt.
+Registra recibos, gastos fijos y el pago de tus empleados.||Record receipts, fixed expenses and your employees’ pay.||Registre recibos, despesas fixas e o pagamento dos seus funcionários.||Enregistre les reçus, les dépenses fixes et la paie de tes employés.
+Balance con recomendaciones||Balance with recommendations||Balanço com recomendações||Bilan avec recommandations
+Lo que entra, lo que sale, tu ganancia y qué hacer para mejorar.||What comes in, what goes out, your profit and what to do to improve.||O que entra, o que sai, seu lucro e o que fazer para melhorar.||Ce qui entre, ce qui sort, ton bénéfice et quoi faire pour t’améliorer.
+Compara tus precios de compra y venta con los de la competencia.||Compare your purchase and sale prices with your competitors’.||Compare seus preços de compra e venda com os da concorrência.||Compare tes prix d’achat et de vente avec ceux de la concurrence.
+Excel y PDF||Excel and PDF||Excel e PDF||Excel et PDF
+Sube tu Excel para cargar todo de una vez y saca reportes en Excel o PDF.||Upload your Excel to load everything at once and get reports in Excel or PDF.||Envie seu Excel para carregar tudo de uma vez e tire relatórios em Excel ou PDF.||Envoie ton Excel pour tout charger d’un coup et sors des rapports en Excel ou PDF.
+Tres pasos para empezar||Three steps to get started||Três passos para começar||Trois étapes pour commencer
+Escoge tu plan y paga||Choose your plan and pay||Escolha seu plano e pague||Choisis ton offre et paie
+Con tarjeta, PSE, Nequi o Bre-B. Inicias sesión con tu cuenta de Google.||With card, PSE, Nequi or Bre-B. You log in with your Google account.||Com cartão, PSE, Nequi ou Bre-B. Você entra com sua conta Google.||Par carte, PSE, Nequi ou Bre-B. Tu te connectes avec ton compte Google.
+Configura tu negocio||Set up your business||Configure seu negócio||Configure ton commerce
+Nombre, tipo de negocio y meta del mes. O sube tu Excel y Vendora carga todo de una vez.||Name, type of business and monthly goal. Or upload your Excel and Vendora loads everything at once.||Nome, tipo de negócio e meta do mês. Ou envie seu Excel e a Vendora carrega tudo de uma vez.||Nom, type de commerce et objectif du mois. Ou envoie ton Excel et Vendora charge tout d’un coup.
+Vende y mira cómo vas||Sell and see how you are doing||Venda e veja como está indo||Vends et regarde où tu en es
+Registra ventas en tres pasos y revisa tu balance con recomendaciones.||Record sales in three steps and check your balance with recommendations.||Registre vendas em três passos e confira seu balanço com recomendações.||Enregistre des ventes en trois étapes et consulte ton bilan avec des recommandations.
+Se conecta con||Connects with||Conecta com||Se connecte avec
+Mensajes a clientes||Messages to customers||Mensagens para clientes||Messages aux clients
+Tu agenda||Your calendar||Sua agenda||Ton agenda
+Carga tus datos||Load your data||Carregue seus dados||Charge tes données
+Tu IA||Your AI||Sua IA||Ton IA
+Claude, ChatGPT u otra||Claude, ChatGPT or another||Claude, ChatGPT ou outra||Claude, ChatGPT ou une autre
+Pronto: Shopify, MercadoLibre y pagos||Coming soon: Shopify, MercadoLibre and payments||Em breve: Shopify, MercadoLibre e pagamentos||Bientôt : Shopify, MercadoLibre et paiements
+¿Cuánta plata se te escapa?||How much money are you missing out on?||Quanto dinheiro está escapando?||Combien d’argent t’échappe ?
+Mueve las barras con los números de tu negocio.||Move the sliders with your business numbers.||Mova as barras com os números do seu negócio.||Déplace les curseurs avec les chiffres de ton commerce.
+Clientes que dejaron de comprarte||Customers who stopped buying from you||Clientes que pararam de comprar||Clients qui ont arrêté d’acheter chez toi
+Si les escribes por WhatsApp, ¿cuántos de cada 10 vuelven?||If you message them on WhatsApp, how many out of 10 come back?||Se você escrever pelo WhatsApp, quantos de cada 10 voltam?||Si tu leur écris sur WhatsApp, combien sur 10 reviennent ?
+Horas a la semana haciendo cuentas a mano||Hours a week doing the math by hand||Horas por semana fazendo contas à mão||Heures par semaine à faire les comptes à la main
+Plata que podrías recuperar al mes||Money you could win back each month||Dinheiro que você poderia recuperar por mês||Argent que tu pourrais récupérer par mois
+Clientes que vuelven||Customers who come back||Clientes que voltam||Clients qui reviennent
+Horas al mes en cuentas||Hours a month on accounts||Horas por mês em contas||Heures par mois sur les comptes
+Eso es {n} veces lo que cuesta el plan Negocio ({} al mes).||That is {} times what the Negocio plan costs ({} a month).||Isso é {} vezes o que custa o plano Negocio ({} por mês).||C’est {} fois le prix de l’offre Negocio ({} par mois).
+Es una cuenta con los números que tú pones, no una promesa.||It is a calculation with the numbers you enter, not a promise.||É uma conta com os números que você coloca, não uma promessa.||C’est un calcul avec les chiffres que tu mets, pas une promesse.
+Mueve las barras para ver tu cuenta.||Move the sliders to see your numbers.||Mova as barras para ver sua conta.||Déplace les curseurs pour voir ton calcul.
+Mira cómo funciona||See how it works||Veja como funciona||Regarde comment ça marche
+Vendora en {n} segundos||Vendora in {} seconds||Vendora em {} segundos||Vendora en {} secondes
+Video: Cómo funciona Vendora||Video: How Vendora works||Vídeo: Como funciona a Vendora||Vidéo : Comment fonctionne Vendora
+Ver el video||Watch the video||Ver o vídeo||Voir la vidéo
+Registra ventas, mira qué se te acaba y escríbeles a tus clientes, todo desde un solo lugar.||Record sales, see what is running out and message your customers, all from one place.||Registre vendas, veja o que está acabando e escreva para seus clientes, tudo em um só lugar.||Enregistre des ventes, vois ce qui s’épuise et écris à tes clients, tout au même endroit.
+Escoge el plan para tu negocio||Choose the plan for your business||Escolha o plano para seu negócio||Choisis l’offre pour ton commerce
+Precios en pesos colombianos, IVA incluido. Pagas al mes o el año completo con 2 meses gratis.||Prices in Colombian pesos, VAT included. Pay monthly or the full year with 2 months free.||Preços em pesos colombianos, impostos incluídos. Pague por mês ou o ano todo com 2 meses grátis.||Prix en pesos colombiens, TVA incluse. Paie au mois ou l’année entière avec 2 mois offerts.
+Vas a comprar:||You are buying:||Você vai comprar:||Tu vas acheter :
+Escoge tu plan||Choose your plan||Escolha seu plano||Choisis ton offre
+Inicia sesión||Log in||Entre||Connecte-toi
+Paga seguro||Pay securely||Pague com segurança||Paie en toute sécurité
+Usa Vendora||Use Vendora||Use a Vendora||Utilise Vendora
+Preguntas frecuentes||Frequently asked questions||Perguntas frequentes||Questions fréquentes
+Lo que más nos preguntan||What people ask us most||O que mais nos perguntam||Ce qu’on nous demande le plus
+Busca tu pregunta: Pago, celular, Excel…||Search your question: Payment, phone, Excel…||Procure sua pergunta: Pagamento, celular, Excel…||Cherche ta question : Paiement, téléphone, Excel…
+Buscar pregunta||Search question||Buscar pergunta||Chercher une question
+Pagos||Payments||Pagamentos||Paiements
+La app||The app||O app||L’app
+Mis datos||My data||Meus dados||Mes données
+¿Cómo pago?||How do I pay?||Como eu pago?||Comment je paie ?
+Ver planes →||See plans →||Ver planos →||Voir les offres →
+¿Te sirvió?||Was this helpful?||Isso ajudou?||Ça t’a aidé ?
+👍 Sí||👍 Yes||👍 Sim||👍 Oui
+👎 No||👎 No||👎 Não||👎 Non
+¿Cuándo puedo entrar a la app?||When can I get into the app?||Quando posso entrar no app?||Quand puis-je entrer dans l’app ?
+Escoger mi plan →||Choose my plan →||Escolher meu plano →||Choisir mon offre →
+¿Funciona en el celular?||Does it work on my phone?||Funciona no celular?||Ça marche sur le téléphone ?
+Sí. Funciona en el navegador del celular, la tablet o el computador. Y si quieres, la instalas como app con su propio ícono, en Android, iPhone o PC.||Yes. It works in the browser on your phone, tablet or computer. And if you want, you can install it as an app with its own icon, on Android, iPhone or PC.||Sim. Funciona no navegador do celular, tablet ou computador. E se quiser, você instala como app com ícone próprio, no Android, iPhone ou PC.||Oui. Ça marche dans le navigateur du téléphone, de la tablette ou de l’ordinateur. Et si tu veux, tu l’installes comme app avec sa propre icône, sur Android, iPhone ou PC.
+¿Puedo subir lo que ya tengo en Excel?||Can I upload what I already have in Excel?||Posso enviar o que já tenho no Excel?||Puis-je importer ce que j’ai déjà sur Excel ?
+Sí. Vendora reconoce tus productos, clientes, ventas, gastos y empleados. También puedes sacar tus datos en Excel o PDF cuando quieras.||Yes. Vendora recognizes your products, customers, sales, expenses and employees. You can also export your data to Excel or PDF whenever you want.||Sim. A Vendora reconhece seus produtos, clientes, vendas, despesas e funcionários. Você também pode tirar seus dados em Excel ou PDF quando quiser.||Oui. Vendora reconnaît tes produits, clients, ventes, dépenses et employés. Tu peux aussi exporter tes données en Excel ou PDF quand tu veux.
+Ver qué hace Vendora →||See what Vendora does →||Ver o que a Vendora faz →||Voir ce que fait Vendora →
+No encontramos esa pregunta.||We could not find that question.||Não encontramos essa pergunta.||Nous n’avons pas trouvé cette question.
+Escríbenos desde tu cuenta||Write to us from your account||Escreva para nós da sua conta||Écris-nous depuis ton compte
+y te ayudamos.||and we will help you.||e a gente ajuda.||et on t’aide.
+Ayuda por WhatsApp:||Help on WhatsApp:||Ajuda pelo WhatsApp:||Aide sur WhatsApp :
+Hecho en Colombia||Made in Colombia||Feito na Colômbia||Fait en Colombie
+Síguenos en Instagram: @fourshipvendora||Follow us on Instagram: @fourshipvendora||Siga a gente no Instagram: @fourshipvendora||Suis-nous sur Instagram : @fourshipvendora
+Síguenos en Instagram||Follow us on Instagram||Siga a gente no Instagram||Suis-nous sur Instagram
+Achicar el botón de Instagram||Shrink the Instagram button||Diminuir o botão do Instagram||Réduire le bouton Instagram
+Cerrar menú||Close menu||Fechar menu||Fermer le menu
+Vendora, ir al inicio||Vendora, go to home||Vendora, ir para o início||Vendora, aller à l’accueil
+Entra a Vendora||Log in to Vendora||Entre na Vendora||Entre dans Vendora
+Maneja las ventas, el inventario y las cuentas de tu negocio.||Manage your business sales, inventory and accounts.||Gerencie as vendas, o estoque e as contas do seu negócio.||Gère les ventes, l’inventaire et les comptes de ton commerce.
+Continuar con Google||Continue with Google||Continuar com Google||Continuer avec Google
+Otras formas de entrar||Other ways to log in||Outras formas de entrar||Autres façons de se connecter
+Continuar con Apple||Continue with Apple||Continuar com Apple||Continuer avec Apple
+Continuar con Microsoft||Continue with Microsoft||Continuar com Microsoft||Continuer avec Microsoft
+Continuar con GitHub||Continue with GitHub||Continuar com GitHub||Continuer avec GitHub
+Entrar con mi correo||Log in with my email||Entrar com meu e-mail||Me connecter avec mon e-mail
+Tus datos son privados: Solo tú ves tu negocio.||Your data is private: Only you see your business.||Seus dados são privados: Só você vê seu negócio.||Tes données sont privées : Toi seul vois ton commerce.
+← Volver al inicio||← Back to home||← Voltar ao início||← Retour à l’accueil
+Inicia sesión para empezar tu prueba gratis de 7 días.||Log in to start your 7-day free trial.||Entre para começar seu teste grátis de 7 dias.||Connecte-toi pour commencer ton essai gratuit de 7 jours.
+Inicia sesión para pagar tu plan {}.||Log in to pay for your {} plan.||Entre para pagar seu plano {}.||Connecte-toi pour payer ton offre {}.
+{} M de {} M||{} M of {} M||{} M de {} M||{} M sur {} M
+Nuevo||New||Novo||Nouveau
+Ocasional||Occasional||Ocasional||Occasionnel
+Nuevo {n}||New {}||Novo {}||Nouveau {}
+Ocasional {n}||Occasional {}||Ocasional {}||Occasionnel {}
+Nuevo · {n}||New · {}||Novo · {}||Nouveau · {}
+Ocasional · {n}||Occasional · {}||Ocasional · {}||Occasionnel · {}
+{n} · sin autorización||{} · no consent||{} · sem autorização||{} · sans autorisation
+Para qué sirve||What it is for||Para que serve||À quoi ça sert
+Cómo se usa||How to use it||Como se usa||Comment l’utiliser
+En Moda Valentina||At Moda Valentina||Na Moda Valentina||Chez Moda Valentina
+Saltar recorrido||Skip tour||Pular passeio||Passer la visite
+Cómo usar {}||How to use {}||Como usar {}||Comment utiliser {}
+Te muestra en una sola mirada cómo va el mes: Cuánto has vendido, cuánto te queda de ganancia y si vas a llegar a tu meta.||It shows you at a glance how the month is going: How much you have sold, how much profit you have left and whether you will reach your goal.||Mostra num só olhar como vai o mês: Quanto você vendeu, quanto sobra de lucro e se vai chegar à meta.||Il te montre d’un coup d’œil comment va le mois : Combien tu as vendu, combien il te reste de bénéfice et si tu vas atteindre ton objectif.
+Ábrelo cada mañana. Mira la barra de la meta, revisa las tareas del día y toca cualquier tarjeta para ver el detalle.||Open it every morning. Look at the goal bar, check the day’s tasks and tap any card to see the details.||Abra toda manhã. Olhe a barra da meta, confira as tarefas do dia e toque em qualquer cartão para ver o detalhe.||Ouvre-le chaque matin. Regarde la barre de l’objectif, vérifie les tâches du jour et touche une carte pour voir le détail.
+Moda Valentina va bien hacia su meta de $12.000.000, y Vendora le recuerda escribirles a las clientas que hace rato no vuelven.||Moda Valentina is on track for its $12,000,000 goal, and Vendora reminds it to message customers who have not been back in a while.||A Moda Valentina vai bem rumo à meta de $12.000.000, e a Vendora lembra de escrever para as clientes que não voltam há tempo.||Moda Valentina est en bonne voie vers son objectif de 12 000 000 $, et Vendora lui rappelle d’écrire aux clientes qui ne reviennent plus depuis un moment.
+Es lo más importante de Vendora: Anotas cada venta en segundos y todo lo demás se actualiza solo: El inventario, el cliente y las cuentas.||It is the most important part of Vendora: You record each sale in seconds and everything else updates by itself: Inventory, the customer and the accounts.||É o mais importante da Vendora: Você anota cada venda em segundos e todo o resto se atualiza sozinho: O estoque, o cliente e as contas.||C’est le plus important de Vendora : Tu notes chaque vente en quelques secondes et tout le reste se met à jour tout seul : L’inventaire, le client et les comptes.
+Son 3 pasos: 1) quién compra (busca al cliente o escribe uno nuevo), 2) qué lleva (toca los productos), 3) cómo paga (efectivo, tarjeta, Nequi…). Luego toca Registrar.||There are 3 steps: 1) who is buying (search for the customer or type a new one), 2) what they take (tap the products), 3) how they pay (cash, card, Nequi…). Then tap Record.||São 3 passos: 1) quem compra (procure o cliente ou escreva um novo), 2) o que leva (toque nos produtos), 3) como paga (dinheiro, cartão, Nequi…). Depois toque em Registrar.||Il y a 3 étapes : 1) qui achète (cherche le client ou écris-en un nouveau), 2) ce qu’il prend (touche les produits), 3) comment il paie (espèces, carte, Nequi…). Puis touche Enregistrer.
+Si Valentina le vende un jean mom a Carolina por Nequi, queda una unidad menos de jean y Carolina suma una compra más.||If Valentina sells a mom jean to Carolina via Nequi, there is one less jean in stock and Carolina adds one more purchase.||Se a Valentina vende uma calça mom para a Carolina pelo Nequi, fica uma unidade a menos e a Carolina soma mais uma compra.||Si Valentina vend un jean mom à Carolina par Nequi, il reste un jean de moins et Carolina compte un achat de plus.
+Guarda a todos tus clientes y los agrupa solos según cuándo y cuánto compran, para que sepas a quién cuidar y a quién recuperar.||It saves all your customers and groups them by when and how much they buy, so you know who to look after and who to win back.||Guarda todos os seus clientes e agrupa sozinho conforme quando e quanto compram, para você saber quem cuidar e quem recuperar.||Il garde tous tes clients et les regroupe selon quand et combien ils achètent, pour que tu saches qui chouchouter et qui récupérer.
+Toca un grupo para filtrar: VIP (los que más compran), Frecuentes, Nuevos, En riesgo (hace rato no vuelven), Perdidos y Ocasionales. Toca un cliente para ver sus compras y escribirle.||Tap a group to filter: VIP (those who buy most), Frequent, New, At risk (have not been back in a while), Lost and Occasional. Tap a customer to see their purchases and message them.||Toque um grupo para filtrar: VIP (os que mais compram), Frequentes, Novos, Em risco (não voltam há tempo), Perdidos e Ocasionais. Toque um cliente para ver as compras e escrever.||Touche un groupe pour filtrer : VIP (ceux qui achètent le plus), Fréquents, Nouveaux, À risque (ne reviennent plus depuis un moment), Perdus et Occasionnels. Touche un client pour voir ses achats et lui écrire.
+Valentina tiene 5 clientas en riesgo: Con un mensaje a tiempo, muchas vuelven a comprar.||Valentina has 5 customers at risk: With a timely message, many come back to buy.||A Valentina tem 5 clientes em risco: Com uma mensagem na hora certa, muitas voltam a comprar.||Valentina a 5 clientes à risque : Avec un message au bon moment, beaucoup reviennent acheter.
+Te dice cuántas unidades te quedan de cada producto y te avisa antes de que se acaben.||It tells you how many units of each product you have left and warns you before they run out.||Diz quantas unidades restam de cada produto e avisa antes de acabarem.||Il te dit combien d’unités il te reste de chaque produit et te prévient avant qu’elles s’épuisent.
+Usa + y − para sumar o restar unidades. Agrega productos con su precio y su costo. Cuando algo diga "por agotarse", toca Pedir y se abre el pedido listo para tu proveedor.||Use + and − to add or remove units. Add products with their price and cost. When something says "running low", tap Order and the order opens ready for your supplier.||Use + e − para somar ou tirar unidades. Adicione produtos com preço e custo. Quando algo disser "acabando", toque em Pedir e abre o pedido pronto para seu fornecedor.||Utilise + et − pour ajouter ou retirer des unités. Ajoute des produits avec leur prix et leur coût. Quand un produit indique "bientôt épuisé", touche Commander et la commande s’ouvre prête pour ton fournisseur.
+A Moda Valentina se le están acabando el jean mom y el vestido negro, y las sandalias trenzadas ya están agotadas.||Moda Valentina is running out of the mom jean and the black dress, and the braided sandals are already sold out.||A Moda Valentina está ficando sem a calça mom e o vestido preto, e as sandálias trançadas já esgotaram.||Moda Valentina est presque à court de jean mom et de robe noire, et les sandales tressées sont déjà épuisées.
+Te dice si estás ganando o perdiendo de verdad: Lo que entra, lo que sale y cuánto necesitas vender para cubrir tus gastos.||It tells you whether you are really making or losing money: What comes in, what goes out and how much you need to sell to cover your expenses.||Diz se você está ganhando ou perdendo de verdade: O que entra, o que sai e quanto precisa vender para cobrir as despesas.||Il te dit si tu gagnes ou perds vraiment de l’argent : Ce qui entre, ce qui sort et combien tu dois vendre pour couvrir tes dépenses.
+Mira la ganancia del mes, el punto de equilibrio (lo mínimo que debes vender para no perder) y cuánto te deja cada producto. Más abajo ves cómo te ha ido los últimos meses.||See the month’s profit, the break-even point (the minimum you must sell not to lose money) and how much each product earns you. Further down you see how the last months went.||Veja o lucro do mês, o ponto de equilíbrio (o mínimo que você deve vender para não perder) e quanto cada produto rende. Mais abaixo vê como foram os últimos meses.||Regarde le bénéfice du mois, le seuil de rentabilité (le minimum à vendre pour ne pas perdre) et combien te rapporte chaque produit. Plus bas tu vois comment se sont passés les derniers mois.
+Valentina ve qué productos le dejan más ganancia y cuánto le falta vender para cubrir el arriendo y el sueldo de su vendedora.||Valentina sees which products earn her the most and how much more she needs to sell to cover rent and her salesperson’s salary.||A Valentina vê quais produtos dão mais lucro e quanto falta vender para cobrir o aluguel e o salário da vendedora.||Valentina voit quels produits lui rapportent le plus et combien il lui reste à vendre pour couvrir le loyer et le salaire de sa vendeuse.
+Te ayuda a que tus clientes vuelvan, con mensajes de WhatsApp ya escritos para cada momento.||It helps your customers come back, with WhatsApp messages already written for every moment.||Ajuda seus clientes a voltarem, com mensagens de WhatsApp já escritas para cada momento.||Il aide tes clients à revenir, avec des messages WhatsApp déjà écrits pour chaque moment.
+Escoge un tipo de mensaje (te extrañamos, VIP, novedades o gracias), revisa el texto y toca Escribir: Se abre WhatsApp con el mensaje listo. Solo salen los clientes que autorizaron mensajes.||Choose a type of message (we miss you, VIP, new arrivals or thank you), check the text and tap Write: WhatsApp opens with the message ready. Only customers who agreed to messages appear.||Escolha um tipo de mensagem (saudades, VIP, novidades ou obrigado), revise o texto e toque em Escrever: O WhatsApp abre com a mensagem pronta. Só aparecem os clientes que autorizaram mensagens.||Choisis un type de message (tu nous manques, VIP, nouveautés ou merci), relis le texte et touche Écrire : WhatsApp s’ouvre avec le message prêt. Seuls les clients qui ont accepté les messages apparaissent.
+Valentina les escribió "te extrañamos" a 4 clientas y una volvió a comprar: Vendora le muestra esa plata recuperada.||Valentina sent "we miss you" to 4 customers and one came back to buy: Vendora shows her that recovered money.||A Valentina escreveu "saudades" para 4 clientes e uma voltou a comprar: A Vendora mostra esse dinheiro recuperado.||Valentina a écrit "tu nous manques" à 4 clientes et l’une est revenue acheter : Vendora lui montre cet argent récupéré.
+Te ayuda a vender por internet y a despachar pedidos sin enredarte: Ves por qué canal vendes más y en qué va cada envío.||It helps you sell online and ship orders without getting tangled up: You see which channel sells most and where each shipment is.||Ajuda a vender pela internet e despachar pedidos sem se enrolar: Você vê por qual canal vende mais e como está cada envio.||Il t’aide à vendre en ligne et à expédier les commandes sans t’emmêler : Tu vois quel canal vend le plus et où en est chaque envoi.
+En "Ventas por canal" comparas tienda, WhatsApp, Instagram y MercadoLibre. En "Envíos" anotas cada pedido con su transportadora y su guía, y lo marcas cuando sale y cuando llega.||In "Sales by channel" you compare store, WhatsApp, Instagram and MercadoLibre. In "Shipping" you record each order with its carrier and tracking number, and mark it when it leaves and when it arrives.||Em "Vendas por canal" você compara loja, WhatsApp, Instagram e MercadoLibre. Em "Envios" anota cada pedido com a transportadora e o código, e marca quando sai e quando chega.||Dans "Ventes par canal" tu compares boutique, WhatsApp, Instagram et MercadoLibre. Dans "Expéditions" tu notes chaque commande avec son transporteur et son numéro de suivi, et tu la marques quand elle part et quand elle arrive.
+Moda Valentina tiene un pedido en camino a Envigado por Coordinadora, y ve que Instagram le trae buenas ventas.||Moda Valentina has an order on its way to Envigado with Coordinadora, and sees that Instagram brings good sales.||A Moda Valentina tem um pedido a caminho de Envigado pela Coordinadora, e vê que o Instagram traz boas vendas.||Moda Valentina a une commande en route vers Envigado avec Coordinadora, et voit qu’Instagram lui apporte de bonnes ventes.
+Conecta Vendora con lo que ya usas, para no hacer el mismo trabajo dos veces. También puedes conectar tu propia IA (Claude, ChatGPT u otra) para preguntarle cómo va tu negocio.||Connect Vendora with what you already use, so you do not do the same work twice. You can also connect your own AI (Claude, ChatGPT or another) to ask it how your business is doing.||Conecte a Vendora com o que você já usa, para não fazer o mesmo trabalho duas vezes. Também pode conectar sua própria IA (Claude, ChatGPT ou outra) para perguntar como vai seu negócio.||Connecte Vendora à ce que tu utilises déjà, pour ne pas faire deux fois le même travail. Tu peux aussi connecter ta propre IA (Claude, ChatGPT ou une autre) pour lui demander où en est ton commerce.
+WhatsApp ya funciona desde Clientes y Mensajes. Vincula tu Google Calendar para ver tus fechas, carga tus datos desde Excel o Google Sheets y guarda tu perfil de Instagram. En “Conecta tu IA” crea una llave, copia el link y pégalo en tu IA: Solo puede mirar, y si borras la llave deja de funcionar.||WhatsApp already works from Customers and Messages. Link your Google Calendar to see your dates, load your data from Excel or Google Sheets and save your Instagram profile. In “Connect your AI” create a key, copy the link and paste it into your AI: It can only look, and if you delete the key it stops working.||O WhatsApp já funciona em Clientes e Mensagens. Vincule seu Google Calendar para ver suas datas, carregue seus dados do Excel ou Google Sheets e salve seu perfil do Instagram. Em “Conecte sua IA” crie uma chave, copie o link e cole na sua IA: Ela só pode olhar, e se você apagar a chave deixa de funcionar.||WhatsApp fonctionne déjà depuis Clients et Messages. Relie ton Google Agenda pour voir tes dates, charge tes données depuis Excel ou Google Sheets et enregistre ton profil Instagram. Dans “Connecte ton IA” crée une clé, copie le lien et colle-le dans ton IA : Elle peut seulement regarder, et si tu supprimes la clé elle ne marche plus.
+Valentina usa WhatsApp para escribirles a sus clientas, ve sus fechas en Google Calendar y le pregunta a su IA cómo va el mes.||Valentina uses WhatsApp to message her customers, sees her dates in Google Calendar and asks her AI how the month is going.||A Valentina usa o WhatsApp para escrever às clientes, vê suas datas no Google Calendar e pergunta à IA como vai o mês.||Valentina utilise WhatsApp pour écrire à ses clientes, voit ses dates dans Google Agenda et demande à son IA comment va le mois.
+¿Te gustó? Configura tu negocio o escoge tu plan.||Did you like it? Set up your business or choose your plan.||Gostou? Configure seu negócio ou escolha seu plano.||Ça t’a plu ? Configure ton commerce ou choisis ton offre.
+Configurar mi negocio||Set up my business||Configurar meu negócio||Configurer mon commerce
+Escoger mi plan||Choose my plan||Escolher meu plano||Choisir mon offre
+Ver el mensaje||See the message||Ver a mensagem||Voir le message
+Pedir todo por WhatsApp||Order everything on WhatsApp||Pedir tudo pelo WhatsApp||Tout commander sur WhatsApp
+Pedir por WhatsApp||Order on WhatsApp||Pedir pelo WhatsApp||Commander sur WhatsApp
+Pedir todo por correo||Order everything by email||Pedir tudo por e-mail||Tout commander par e-mail
+Pedir por correo||Order by email||Pedir por e-mail||Commander par e-mail
+Pedir||Order||Pedir||Commander
+Única||One size||Único||Taille unique
+{} · Llegó del proveedor||{} · Arrived from supplier||{} · Chegou do fornecedor||{} · Arrivé du fournisseur
+Llegó del proveedor||Arrived from supplier||Chegou do fornecedor||Arrivé du fournisseur
+💬 Escríbeles a todos tus compradores antes de {}||💬 Message all your buyers before {}||💬 Escreva para todos os seus compradores antes de {}||💬 Écris à tous tes acheteurs avant {}
+{n} clientes con WhatsApp y autorización. Con un clic se abre el chat de cada uno con el mensaje listo.||{} customers with WhatsApp and consent. With one click each chat opens with the message ready.||{} clientes com WhatsApp e autorização. Com um clique abre o chat de cada um com a mensagem pronta.||{} clients avec WhatsApp et autorisation. En un clic, la conversation de chacun s’ouvre avec le message prêt.
+El arriendo equivale al {n} % de tus ventas.||Rent equals {} % of your sales.||O aluguel equivale a {} % das suas vendas.||Le loyer représente {} % de tes ventes.
+Si sigue así, busca vender más en línea o por WhatsApp sin aumentar el local.||If it stays like this, try selling more online or on WhatsApp without expanding the store.||Se continuar assim, tente vender mais online ou pelo WhatsApp sem aumentar a loja.||Si ça continue, essaie de vendre plus en ligne ou sur WhatsApp sans agrandir la boutique.
+Vas bien:||You are doing well:||Você vai bem:||Tu es sur la bonne voie :
+Después de pagar lo pendiente te quedarían {}. Aparta una parte como reserva para meses bajos.||After paying what is pending you would have {} left. Set some aside as a reserve for slow months.||Depois de pagar o pendente sobrariam {}. Separe uma parte como reserva para meses fracos.||Après avoir payé ce qui reste, il te resterait {}. Mets-en une partie de côté pour les mois creux.
+Igual al promedio||Same as average||Igual à média||Égal à la moyenne
+Guía {}||Tracking {}||Código {}||Suivi {}
+Copiar la guía {}||Copy tracking number {}||Copiar o código {}||Copier le numéro de suivi {}
+Abre el rastreo de la guía {} en {}||Open tracking for {} on {}||Abre o rastreio do código {} na {}||Ouvre le suivi de {} sur {}
+En el demo no se crean llaves: Entra con tu cuenta para conectar tu IA.||Keys are not created in the demo: Log in with your account to connect your AI.||Na demonstração não se criam chaves: Entre com sua conta para conectar sua IA.||Dans la démo, on ne crée pas de clés : Connecte-toi avec ton compte pour relier ton IA.
+Configuración → Conectores → “Agregar conector personalizado”. Ponle un nombre, pega el link y guarda.||Settings → Connectors → “Add custom connector”. Give it a name, paste the link and save.||Configurações → Conectores → “Adicionar conector personalizado”. Dê um nome, cole o link e salve.||Paramètres → Connecteurs → “Ajouter un connecteur personnalisé”. Donne-lui un nom, colle le lien et enregistre.
+Configuración → Aplicaciones y conectores → activa el modo desarrollador y crea un conector. Pega el link y escoge “Sin autenticación”.||Settings → Apps and connectors → turn on developer mode and create a connector. Paste the link and choose “No authentication”.||Configurações → Aplicativos e conectores → ative o modo desenvolvedor e crie um conector. Cole o link e escolha “Sem autenticação”.||Paramètres → Applications et connecteurs → active le mode développeur et crée un connecteur. Colle le lien et choisis “Sans authentification”.
+Otras IA compatibles con MCP:||Other MCP-compatible AIs:||Outras IAs compatíveis com MCP:||Autres IA compatibles MCP :
+Busca “Agregar servidor MCP” o “conector” y pega el link.||Look for “Add MCP server” or “connector” and paste the link.||Procure “Adicionar servidor MCP” ou “conector” e cole o link.||Cherche “Ajouter un serveur MCP” ou “connecteur” et colle le lien.
+· Celular · Correo · Qué le gusta · Autoriza WhatsApp (sí/no)||· Phone · Email · What they like · WhatsApp consent (yes/no)||· Celular · E-mail · Do que gosta · Autoriza WhatsApp (sim/não)||· Téléphone · E-mail · Ce qu’il aime · Accepte WhatsApp (oui/non)
+Fecha · N.º de venta o factura ·||Date · Sale or invoice no. ·||Data · N.º da venda ou nota ·||Date · N° de vente ou facture ·
+· Cantidad · Precio unitario · Total · Cliente · Celular del cliente · Cómo pagó · Canal||· Quantity · Unit price · Total · Customer · Customer phone · How they paid · Channel||· Quantidade · Preço unitário · Total · Cliente · Celular do cliente · Como pagou · Canal||· Quantité · Prix unitaire · Total · Client · Téléphone du client · Moyen de paiement · Canal
+Fecha · Categoría · Descripción ·||Date · Category · Description ·||Data · Categoria · Descrição ·||Date · Catégorie · Description ·
+· Cómo pagó · N.º de recibo o factura · A quién se le pagó||· How it was paid · Receipt or invoice no. · Paid to||· Como pagou · N.º do recibo ou nota · A quem foi pago||· Moyen de paiement · N° de reçu ou facture · Payé à
+· Cédula · Celular · Correo · Cargo · Salario mensual · Fecha de ingreso||· ID · Phone · Email · Position · Monthly salary · Start date||· Documento · Celular · E-mail · Cargo · Salário mensal · Data de admissão||· Pièce d’identité · Téléphone · E-mail · Poste · Salaire mensuel · Date d’entrée
+Arriendo · {}||Rent · {}||Aluguel · {}||Loyer · {}
+Servicios e internet · {}||Utilities and internet · {}||Contas e internet · {}||Factures et internet · {}
+Publicidad · {}||Advertising · {}||Publicidade · {}||Publicité · {}
+Otros · {}||Other · {}||Outros · {}||Autres · {}
+Nómina · {}||Payroll · {}||Folha de pagamento · {}||Salaires · {}
+Mercancía y proveedores · {}||Goods and suppliers · {}||Mercadoria e fornecedores · {}||Marchandise et fournisseurs · {}
+Transporte y envíos · {}||Transport and shipping · {}||Transporte e envios · {}||Transport et expéditions · {}
+Impuestos · {}||Taxes · {}||Impostos · {}||Impôts · {}
+Mantenimiento · {}||Maintenance · {}||Manutenção · {}||Entretien · {}
+Publicidad en Instagram||Instagram advertising||Publicidade no Instagram||Publicité sur Instagram
+Contador||Accountant||Contador||Comptable
+Salario de {} (primera quincena)||{}’s salary (first half of the month)||Salário de {} (primeira quinzena)||Salaire de {} (première quinzaine)
+Salario de {} (segunda quincena)||{}’s salary (second half of the month)||Salário de {} (segunda quinzena)||Salaire de {} (deuxième quinzaine)
+Almacén del centro||Downtown store||Loja do centro||Magasin du centre
+Tienda en Instagram||Instagram shop||Loja no Instagram||Boutique Instagram
+7 días para probar ventas, clientes e inventario. Sin tarjeta.||7 days to try sales, customers and inventory. No card needed.||7 dias para testar vendas, clientes e estoque. Sem cartão.||7 jours pour essayer les ventes, les clients et l’inventaire. Sans carte.
+Empiezas con 7 días gratis para probar ventas, clientes e inventario. Después inicias sesión con Google y pagas con tarjeta de crédito o débito, PSE, Nequi o Bre-B. Puedes pagar mes a mes o el año completo con 2 meses gratis.||You start with 7 free days to try sales, customers and inventory. Then you log in with Google and pay by credit or debit card, PSE, Nequi or Bre-B. You can pay month by month or the full year with 2 months free.||Você começa com 7 dias grátis para testar vendas, clientes e estoque. Depois entra com o Google e paga com cartão de crédito ou débito, PSE, Nequi ou Bre-B. Pode pagar mês a mês ou o ano todo com 2 meses grátis.||Tu commences avec 7 jours gratuits pour essayer les ventes, les clients et l’inventaire. Ensuite tu te connectes avec Google et tu paies par carte de crédit ou de débit, PSE, Nequi ou Bre-B. Tu peux payer au mois ou l’année entière avec 2 mois offerts.
+De una: Empiezas la prueba gratis de 7 días sin tarjeta (con tu cuenta). Cuando termine, pagas el plan Negocio para seguir.||Right away: You start the 7-day free trial without a card (with your account). When it ends, you pay for the Negocio plan to continue.||Na hora: Você começa o teste grátis de 7 dias sem cartão (com sua conta). Quando terminar, paga o plano Negocio para continuar.||Tout de suite : Tu commences l’essai gratuit de 7 jours sans carte (avec ton compte). À la fin, tu paies l’offre Negocio pour continuer.
+Instagram: @fourshipvendora||Instagram: @fourshipvendora||Instagram: @fourshipvendora||Instagram : @fourshipvendora
+Así te encuentran tus clientes. Todo es opcional.||This is how your customers find you. Everything is optional.||Assim seus clientes te encontram. Tudo é opcional.||C’est ainsi que tes clients te trouvent. Tout est facultatif.
+Usuario de Instagram||Instagram username||Usuário do Instagram||Nom d’utilisateur Instagram
+Así, al registrar una venta, te salen primero tus opciones.||That way, when you record a sale, your options show up first.||Assim, ao registrar uma venda, suas opções aparecem primeiro.||Ainsi, quand tu enregistres une vente, tes options apparaissent en premier.
+Es lo que quieres vender en un mes; puedes cambiarla después.||It is what you want to sell in a month; you can change it later.||É o que você quer vender em um mês; pode mudar depois.||C’est ce que tu veux vendre en un mois ; tu peux le changer plus tard.
+Lo que pagas todos los meses aunque no vendas: Arriendo, servicios, internet, publicidad… La nómina va en el paso siguiente.||What you pay every month even if you do not sell: Rent, utilities, internet, advertising… Payroll goes in the next step.||O que você paga todo mês mesmo sem vender: Aluguel, contas, internet, publicidade… A folha de pagamento vai no próximo passo.||Ce que tu paies chaque mois même sans vendre : Loyer, factures, internet, publicité… Les salaires viennent à l’étape suivante.
+Quitar||Remove||Remover||Retirer
+Total al mes:||Total per month:||Total por mês:||Total par mois :
+Nombre del gasto||Expense name||Nome da despesa||Nom de la dépense
+Valor al mes (pesos)||Monthly amount (pesos)||Valor por mês (pesos)||Montant par mois (pesos)
++ Agregar gasto fijo||+ Add fixed expense||+ Adicionar despesa fixa||+ Ajouter une dépense fixe
+No tengo gastos fijos||I have no fixed expenses||Não tenho despesas fixas||Je n’ai pas de dépenses fixes
+¿Tienes empleados? *||Do you have employees? *||Você tem funcionários? *||As-tu des employés ? *
+Cargo||Position||Cargo||Poste
+Salario mensual (pesos) *||Monthly salary (pesos) *||Salário mensal (pesos) *||Salaire mensuel (pesos) *
+¿Les pagas prestaciones y seguridad social? *||Do you pay them benefits and social security? *||Você paga benefícios e seguridade social? *||Leur paies-tu les prestations et la sécurité sociale ? *
+Así Vendora suma ese costo a tu nómina. Confírmalo con tu contador.||That way Vendora adds that cost to your payroll. Confirm it with your accountant.||Assim a Vendora soma esse custo à sua folha. Confirme com seu contador.||Ainsi Vendora ajoute ce coût à ta masse salariale. Vérifie-le avec ton comptable.
+¿Cómo quieres subir tus productos y tus clientes? Puedes hacerlo ahora o después.||How do you want to add your products and customers? You can do it now or later.||Como você quer subir seus produtos e clientes? Pode fazer agora ou depois.||Comment veux-tu ajouter tes produits et tes clients ? Tu peux le faire maintenant ou plus tard.
+Para guardar a un cliente necesitas su autorización de datos (Ley 1581).||To save a customer you need their data consent (Law 1581).||Para salvar um cliente você precisa da autorização de dados (Lei 1581).||Pour enregistrer un client il te faut son autorisation de données (loi 1581).
+Sin llenar||Not filled in||Sem preencher||Non rempli
+Cambiar||Change||Mudar||Modifier
+Revisa que todo esté bien. Puedes cambiarlo ahora o después en Configuración.||Check that everything is right. You can change it now or later in Settings.||Confira se está tudo certo. Pode mudar agora ou depois em Configurações.||Vérifie que tout est correct. Tu peux le changer maintenant ou plus tard dans Paramètres.
+Recibes: {}||You accept: {}||Você recebe: {}||Tu acceptes : {}
+Completa los datos de tu negocio||Complete your business details||Complete os dados do seu negócio||Complète les données de ton commerce
+Nos falta saber cómo vendes. Toma un minuto.||We still need to know how you sell. It takes a minute.||Falta saber como você vende. Leva um minuto.||Il nous manque comment tu vends. Ça prend une minute.
+Atrás||Back||Voltar||Retour
+Tu meta||Your goal||Sua meta||Ton objectif
+Tus gastos fijos||Your fixed expenses||Suas despesas fixas||Tes dépenses fixes
+Tu equipo||Your team||Sua equipe||Ton équipe
+Tus productos y clientes||Your products and customers||Seus produtos e clientes||Tes produits et clients
+Agregar otro gasto fijo||Add another fixed expense||Adicionar outra despesa fixa||Ajouter une autre dépense fixe
+Agrega tu primer gasto fijo||Add your first fixed expense||Adicione sua primeira despesa fixa||Ajoute ta première dépense fixe
+No, trabajo solo||No, I work alone||Não, trabalho sozinho||Non, je travaille seul
+Agregar otro empleado||Add another employee||Adicionar outro funcionário||Ajouter un autre employé
+Agrega a tu primer empleado||Add your first employee||Adicione seu primeiro funcionário||Ajoute ton premier employé
+Importar mi Excel||Import my Excel||Importar meu Excel||Importer mon Excel
+Si ya los tienes en Excel o Google Sheets. Vendora acomoda todo solo.||If you already have them in Excel or Google Sheets. Vendora sorts everything out by itself.||Se você já tem no Excel ou Google Sheets. A Vendora organiza tudo sozinha.||Si tu les as déjà sur Excel ou Google Sheets. Vendora range tout toute seule.
+Agregarlos a mano||Add them by hand||Adicionar à mão||Les ajouter à la main
+Uno por uno: Nombre, categoría, talla, unidades, precio, costo y proveedor.||One by one: Name, category, size, units, price, cost and supplier.||Um por um: Nome, categoria, tamanho, unidades, preço, custo e fornecedor.||Un par un : Nom, catégorie, taille, unités, prix, coût et fournisseur.
+Lo hago después||I will do it later||Faço depois||Je le ferai plus tard
+Empiezas a usar Vendora y los agregas cuando quieras.||You start using Vendora and add them whenever you want.||Você começa a usar a Vendora e adiciona quando quiser.||Tu commences à utiliser Vendora et tu les ajoutes quand tu veux.
+Gastos fijos||Fixed expenses||Despesas fixas||Dépenses fixes
+Productos y clientes||Products and customers||Produtos e clientes||Produits et clients
+Último vistazo||Last look||Última olhada||Dernier coup d’œil
+Revisa y empieza||Review and start||Revise e comece||Vérifie et commence
+{} · {} al mes||{} · {} a month||{} · {} por mês||{} · {} par mois
+Agrega a tus empleados, o escoge "No, trabajo solo".||Add your employees, or choose "No, I work alone".||Adicione seus funcionários, ou escolha "Não, trabalho sozinho".||Ajoute tes employés, ou choisis "Non, je travaille seul".
+Agrega tus gastos fijos o toca "No tengo gastos fijos".||Add your fixed expenses or tap "I have no fixed expenses".||Adicione suas despesas fixas ou toque em "Não tenho despesas fixas".||Ajoute tes dépenses fixes ou touche "Je n’ai pas de dépenses fixes".
+Cuéntanos si les pagas prestaciones y seguridad social.||Tell us whether you pay them benefits and social security.||Conte se você paga benefícios e seguridade social.||Dis-nous si tu leur paies les prestations et la sécurité sociale.
+Cuéntanos si tienes empleados.||Tell us whether you have employees.||Conte se você tem funcionários.||Dis-nous si tu as des employés.
+El WhatsApp debe tener 10 números y empezar por 3.||The WhatsApp number must have 10 digits and start with 3.||O WhatsApp deve ter 10 números e começar com 3.||Le numéro WhatsApp doit avoir 10 chiffres et commencer par 3.
+El celular del empleado debe tener 10 números y empezar por 3.||The employee’s phone must have 10 digits and start with 3.||O celular do funcionário deve ter 10 números e começar com 3.||Le téléphone de l’employé doit avoir 10 chiffres et commencer par 3.
+Escoge cómo quieres subir tus productos y clientes.||Choose how you want to add your products and customers.||Escolha como quer subir seus produtos e clientes.||Choisis comment ajouter tes produits et tes clients.
+Escribe tu meta de ventas del mes, en pesos.||Write your monthly sales goal, in pesos.||Escreva sua meta de vendas do mês, em pesos.||Écris ton objectif de ventes du mois, en pesos.
+Llena los campos con *: nombre del negocio, tipo de negocio, ciudad y tu nombre.||Fill in the fields with *: business name, type of business, city and your name.||Preencha os campos com *: nome do negócio, tipo de negócio, cidade e seu nome.||Remplis les champs avec * : nom du commerce, type de commerce, ville et ton nom.
+Para agregar un empleado escribe su nombre y su salario mensual.||To add an employee write their name and monthly salary.||Para adicionar um funcionário escreva o nome e o salário mensal.||Pour ajouter un employé écris son nom et son salaire mensuel.
+Para agregar un gasto fijo escribe el nombre, escoge la categoría y pon el valor al mes.||To add a fixed expense write the name, choose the category and enter the monthly amount.||Para adicionar uma despesa fixa escreva o nome, escolha a categoria e coloque o valor por mês.||Pour ajouter une dépense fixe écris le nom, choisis la catégorie et mets le montant par mois.
+Revisa el correo: Debe tener @ y un punto, como nombre@dominio.com.||Check the email: It must have @ and a dot, like name@domain.com.||Confira o e-mail: Deve ter @ e um ponto, como nome@dominio.com.||Vérifie l’e-mail : Il doit avoir un @ et un point, comme nom@domaine.com.
+Revisa tu usuario de Instagram: Solo letras, números, punto y guion bajo.||Check your Instagram username: Only letters, numbers, dot and underscore.||Confira seu usuário do Instagram: Só letras, números, ponto e sublinhado.||Vérifie ton nom Instagram : Seulement des lettres, des chiffres, le point et le tiret bas.
+Toca "+ Agregar empleado" para guardar al empleado que escribiste.||Tap "+ Add employee" to save the employee you typed.||Toque em "+ Adicionar funcionário" para salvar o funcionário que você escreveu.||Touche "+ Ajouter un employé" pour enregistrer l’employé que tu as écrit.
+Toca "+ Agregar gasto fijo" para guardar el gasto que escribiste.||Tap "+ Add fixed expense" to save the expense you typed.||Toque em "+ Adicionar despesa fixa" para salvar a despesa que você escreveu.||Touche "+ Ajouter une dépense fixe" pour enregistrer la dépense que tu as écrite.
+No pudimos empezar tu prueba gratis. Revisa tu conexión e intenta de nuevo.||We could not start your free trial. Check your connection and try again.||Não conseguimos começar seu teste grátis. Confira sua conexão e tente de novo.||Nous n’avons pas pu lancer ton essai gratuit. Vérifie ta connexion et réessaie.
+10 números||10 digits||10 números||10 chiffres
+@usuario||@username||@usuario||@utilisateur
 `;

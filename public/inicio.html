@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <script src="/metricas.js"></script>
+<script src="/idioma-datos.js"></script>
+<script src="/idioma.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vendora · Todo tu negocio en un solo lugar</title>
@@ -232,6 +234,8 @@ header .right .btn:active,header .right .btn2:active{transform:translateY(0) sca
 .vid-play svg{width:22px;height:22px}
 .vid-box.jugando .vid-play{display:none}
 .vid-nota{margin:.9em 0 0;color:var(--mut);font-size:.95em}
+.idioma-sel{min-width:5.4em;padding:.4em .6em;min-height:44px;cursor:pointer;font:inherit;font-weight:700;color:inherit}
+@media(max-width:560px){.idioma-sel{padding:.3em .35em}}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#12352B">
@@ -246,7 +250,7 @@ header .right .btn:active,header .right .btn2:active{transform:translateY(0) sca
 <header id="top"><div class="wrap nav">
  <a class="brand" href="/" aria-label="Vendora, inicio"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg>Vendora</a>
  <nav class="menu" aria-label="Menú principal"><a href="#funciones">Funciones</a><a href="#calculadora">Calculadora</a><a href="#video">Video</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
- <div class="right"><a class="btn2 in" href="/entrar">Iniciar sesión</a><a class="btn" href="#precios">Ver planes</a><button class="hamb" type="button" aria-expanded="false" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="hb1" d="M4 7h16"/><path class="hb2" d="M4 12h16"/><path class="hb3" d="M4 17h16"/></svg></button><a class="vadm" href="/app#admin" title="Acceso de administrador" aria-label="Acceso de administrador"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg></a></div>
+ <div class="right"><select class="btn2 idioma-sel" aria-label="Idioma" title="Idioma"><option value="es">🌐 ES</option><option value="en">🌐 EN</option><option value="pt">🌐 PT</option><option value="fr">🌐 FR</option></select><a class="btn2 in" href="/entrar">Iniciar sesión</a><a class="btn" href="#precios">Ver planes</a><button class="hamb" type="button" aria-expanded="false" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="hb1" d="M4 7h16"/><path class="hb2" d="M4 12h16"/><path class="hb3" d="M4 17h16"/></svg></button><a class="vadm" href="/app#admin" title="Acceso de administrador" aria-label="Acceso de administrador"><svg class="logo" viewBox="8 4 104 112" aria-hidden="true"><path class="la" d="M20 26L54 88M40 18L62 60"/><path class="lb" d="M66 102L97 12"/></svg></a></div>
 </div></header>
 
 <main>
@@ -388,7 +392,7 @@ $('#plans').innerHTML=PLANES.map((p,i)=>`<div class="plan rv${p[4]?' rec':''}" s
   const u=e.target.closest('[data-u]');if(u){u.closest('.faq-util').innerHTML=u.dataset.u==='si'?'<span class="faq-gracias">¡Qué bien! Gracias por contarnos 💚</span>':'<span class="faq-gracias">Gracias. Escríbenos desde tu cuenta y te ayudamos con eso.</span>'}});
  box.addEventListener('input',e=>{if(e.target.id==='faqQ'){q=e.target.value;pinta()}});
  pinta()}
-const h1=$('#h1'),h1txt=h1.textContent;h1.innerHTML=h1txt.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ');
+const h1=$('#h1'),h1txt=window.vdIdioma?vdIdioma.t(h1.textContent):h1.textContent;h1.innerHTML=h1txt.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ');
 // cuando terminan de entrar las palabras, el título queda con el mismo brillo del botón
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const ws=h1.querySelectorAll('.w');ws[ws.length-1].addEventListener('animationend',()=>{h1.textContent=h1txt;h1.classList.add('h1-brillo')},{once:true})}
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12}):null;
@@ -412,6 +416,10 @@ pl.addEventListener('pointermove',e=>{const c=e.target.closest('.plan');if(!c)re
 pl.addEventListener('pointerout',e=>{const c=e.target.closest('.plan');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--mx');c.style.removeProperty('--my')}});})();
 </script>
 <!-- Asesora de voz de Vendora (ElevenLabs): ver public/asistente.js -->
+<script>
+// Idioma: el mismo que se escoge en la app (se guarda en este aparato). Al cambiarlo se recarga la página.
+{const sel=document.querySelector('.idioma-sel');if(sel&&window.vdIdioma){const a=vdIdioma.actual();sel.value=['es','en','pt','fr'].includes(a)?a:'en';sel.addEventListener('change',()=>{vdIdioma.poner(sel.value);location.reload()})}}
+</script>
 <script src="/asistente.js" defer></script>
 <!-- Botón de Instagram (@fourshipvendora): ver public/instagram.js -->
 <script src="/instagram.js" defer></script>

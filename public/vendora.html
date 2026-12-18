@@ -982,7 +982,7 @@ const conSesion=()=>!!window.VSES;
 window.alSesion=()=>{let ir=false;try{ir=sessionStorage.getItem('vendora.entrarApp')==='1';sessionStorage.removeItem('vendora.entrarApp')}catch(e){}
  if(ir&&PU.step==='planes'&&PLAN){PU.open=false;if(location.hash==='#planes'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(e){}}route()}else showPay()};
 const nextCobro=P=>{const d=new Date(P.fecha);P.trial?d.setDate(d.getDate()+TRIAL_DIAS):P.ciclo==='anual'?d.setFullYear(d.getFullYear()+1):d.setMonth(d.getMonth()+1);return d.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})};
-const reveal=t=>String(t).split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ');
+const reveal=t=>(window.vdIdioma?vdIdioma.t(String(t)):String(t)).split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ');
 const METODOS=[['tarjeta','Tarjeta','Crédito o débito'],['pse','PSE','Débito desde tu banco'],['nequi','Nequi','Aceptas en tu celular'],['breb','Bre-B','Transferencia con llave']];
 const BANCOS=['Bancolombia','Banco de Bogotá','Davivienda','BBVA','Banco de Occidente','Banco Popular','Scotiabank Colpatria','Banco Caja Social','Banco AV Villas','Banco Agrario','Itaú','Banco Falabella','Banco Pichincha','Lulo Bank','Nu Colombia','Nequi','Daviplata'];
 const metName=k=>(METODOS.find(m=>m[0]===k)||[0,cap(k||'otro')])[1];
@@ -1057,7 +1057,9 @@ function showPay(){const on=PU.open||!appAccess(),el=$('#pay');el.hidden=!on;doc
  if(on){const k=[PU.step,PU.ciclo,PU.plan,PU.met,PLAN?1:0,conSesion()?1:0].join();if(el.dataset.k!==k){el.innerHTML=payHTML();el.dataset.k=k;el.scrollTop=0;const pw=el.firstElementChild;if(pw)[...pw.children].forEach((c,i)=>c.style.setProperty('--i',i))}}else el.dataset.k=''}
 // Métrica del embudo de compra: solo plan, ciclo, valor y tipo de pago (nada de nombres ni correos).
 function vmetPago(){if(window.vmet&&PLAN)vmet('pago_exitoso',{plan:PLAN.plan,ciclo:PLAN.ciclo,valor:PLAN.valor,modo:PLAN.modo})}
-function payDone(extra){PU.step='proc';PU.open=true;showPay();setTimeout(()=>{const pl=PLANES.find(p=>p.id===PU.plan)||PLANES[0];PLAN={plan:pl.id,ciclo:PU.ciclo,valor:planP(pl,PU.ciclo),nom:PU.nom,email:PU.email,neg:PU.neg,met:PU.met,...extra,fecha:new Date().toISOString(),ref:'VND-'+Date.now().toString(36).toUpperCase().slice(-6),modo:'prueba'};store.set(PK,PLAN);vmetPago();PU.step='ok';showPay()},PU.met==='nequi'?2600:1700)}
+// Modo de prueba: avisa al servidor para que llegue el correo de compra a la cuenta que inició sesión.
+function correoCompraPrueba(){if(!PLAN||PAGO.activo||!conSesion())return;fetch('/api/correo/compra',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:PLAN.plan,ciclo:PLAN.ciclo,metodo:PLAN.met,nombre:PLAN.nom,negocio:PLAN.neg,ref:PLAN.ref})}).catch(()=>{})}
+function payDone(extra){PU.step='proc';PU.open=true;showPay();setTimeout(()=>{const pl=PLANES.find(p=>p.id===PU.plan)||PLANES[0];PLAN={plan:pl.id,ciclo:PU.ciclo,valor:planP(pl,PU.ciclo),nom:PU.nom,email:PU.email,neg:PU.neg,met:PU.met,...extra,fecha:new Date().toISOString(),ref:'VND-'+Date.now().toString(36).toUpperCase().slice(-6),modo:'prueba'};store.set(PK,PLAN);vmetPago();correoCompraPrueba();PU.step='ok';showPay()},PU.met==='nequi'?2600:1700)}
 // ---------- pagos: Wompi de verdad (si está activo) y modo de prueba ----------
 const PAGO={activo:false,real:false};let PLAN_SRV=null;let PLAN_REV=false;
 const CANDADO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="margin-right:.35em"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
@@ -1546,6 +1548,8 @@ function render(keepFocus){
  showPay();
 }
 function route(){let h=location.hash.slice(1);if(h==='demo'){try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(e){}entrarDemo('bienvenida');return}if(GUIA.modo==='ayuda')cerrarGuia();if(h==='admin'){PU.skip=true;try{sessionStorage.setItem('vendora.admin','1')}catch(e){}PU.open=false;h='inicio';try{history.replaceState(null,'',location.pathname+location.search+'#inicio')}catch(e){}}if(h==='planes'){PU.open=true;if(PU.step==='ok')PU.step='planes'}const nx=VIEWS[h]?h:'inicio';if(nx!==cur){UI.q='';UI.editP=null;UI.editE=null;UI.editEmp=null}cur=nx;UI.confirmDel=null;UI.confirmReset=false;if(cur!=='venta')UI.ventaOk='';render();animView();window.scrollTo(0,0);if(window.vmet)vmet('pantalla_abierta',{pantalla:cur})}
+// Al cambiar de idioma se vuelve a pintar todo, así los títulos animados también cambian.
+window.addEventListener('vdidioma',()=>{const t=$('#title');if(t)t.dataset.t='';const p=$('#pay');if(p)p.dataset.k='';render();showPay()});
 function animView(){const v=$('#view');[...v.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,10)));v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');clearTimeout(animView.t);animView.t=setTimeout(()=>v.classList.remove('enter'),1400)}
 const commit=(msg)=>{save();render();if(msg)toast(msg)};
 const addMov=(p,d,why)=>{D.movs.unshift({fecha:new Date().toISOString(),pid:p.id,n:p.n+(p.var?' '+p.var:''),d,why});if(d&&(why==='Ajuste manual'||why==='Edición')&&window.vmet)vmet('inventario_ajustado',{cambio:d,motivo:why})};
