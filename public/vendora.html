@@ -80,6 +80,8 @@ textarea.in{min-height:7em;resize:vertical}
 .nav{display:flex;align-items:center;gap:.75em;width:100%;text-align:left;border:0;border-radius:12px;padding:.7em .85em;min-height:48px;cursor:pointer;background:transparent;color:var(--sideInk);font-weight:500;text-decoration:none}
 .nav:hover{background:var(--navHover)}.nav[aria-current=page]{background:var(--navOn);color:var(--navOnInk);font-weight:700;box-shadow:inset 3px 0 0 var(--navBar)}
 .nav svg{flex:none}
+/* En celular, mientras está abierto el recorrido o la ayuda, se esconden los globos de la asesora para que no tapen los botones. */
+@media (max-width:760px){body.guia-abierta #asistenteVoz,body.guia-abierta .voz-saludo,body.guia-abierta #vozBola,body.guia-abierta #vozMin,body.guia-abierta #vozWsp{display:none!important}}
 .nav .lock{margin-left:auto;opacity:.6;line-height:0}.bloq-ic{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:50%;padding:.7em;line-height:0}
 .badge{margin-left:auto;background:#E8833A;color:#1B1006;border-radius:999px;padding:0 .55em;font-size:.8em;font-weight:700}
 .main{flex:999 1 560px;padding:1.4em clamp(1em,3vw,2em) 3em;display:flex;flex-direction:column;gap:1.2em}
@@ -927,7 +929,7 @@ const PLANES=[
 // Para cobrar de verdad: crea en Wompi o Mercado Pago un link de pago por plan y pégalo aquí.
 // Como página de regreso pon: https://four-ship-vendora.vercel.app/app?pago=ok&plan=<id>&ciclo=<mes|anual>
 // Mientras estén vacíos, el pago se simula (modo de prueba).
-const PAGO_LINKS={emprende:{mes:'',anual:''},negocio:{mes:'',anual:''},crece:{mes:'',anual:''}};
+const PAGO_LINKS={negocio:{mes:'',anual:''}};
 const PK='vendora.plan';
 let PLAN=store.get(PK,null);
 const PU={skip:(()=>{try{localStorage.removeItem('vendora.admin');return sessionStorage.getItem('vendora.admin')==='1'}catch(e){return false}})(),step:'planes',ciclo:'mes',plan:'negocio',met:'tarjeta',nom:'',email:(store.get('vendora.lead',null)||{}).email||'',neg:'',open:false};
@@ -1943,7 +1945,7 @@ function abrirGuia(modo,i){
  pintarGuia();
 }
 function pintarGuia(){
- const g=$('#guia');if(!GUIA.modo){g.hidden=true;return}
+ const g=$('#guia');if(!GUIA.modo){g.hidden=true;document.body.classList.remove('guia-abierta');return}
  const rec=GUIA.modo==='recorrido',k=rec?RECORRIDO[GUIA.i]:cur,a=AYUDA[k]||AYUDA.inicio,n=RECORRIDO.length,ult=rec&&GUIA.i===n-1;
  document.querySelectorAll('.guia-foco').forEach(x=>x.classList.remove('guia-foco'));
  const nav=document.querySelector(`.nav[href="#${k==='envios'&&rec?'envios':k}"]`);if(nav){nav.classList.add('guia-foco');if(rec)nav.scrollIntoView({block:'nearest',inline:'center'})}
@@ -1957,9 +1959,9 @@ function pintarGuia(){
  <div class="guia-btns">${rec?(ult?`<button class="btn2 sm" type="button" data-guia="ant">Anterior</button><button class="btn2 sm" type="button" data-guia="configurar">Configurar mi negocio</button><button class="btn sm" type="button" data-guia="plan">Escoger mi plan</button>`
   :`${GUIA.i?'<button class="btn2 sm" type="button" data-guia="ant">Anterior</button>':''}<button class="lnk" type="button" data-guia="saltar">Saltar recorrido</button><button class="btn sm" type="button" data-guia="sig">Siguiente</button>`)
   :`${DEMO.on?'<button class="btn2 sm" type="button" data-guia="recorrido">Ver el recorrido completo</button>':''}<button class="btn sm" type="button" data-guia="cerrar">Entendido</button>`}</div>`;
- g.hidden=false;
+ g.hidden=false;document.body.classList.add('guia-abierta');
 }
-function cerrarGuia(){GUIA.modo=null;$('#guia').hidden=true;document.querySelectorAll('.guia-foco').forEach(x=>x.classList.remove('guia-foco'))}
+function cerrarGuia(){GUIA.modo=null;$('#guia').hidden=true;document.body.classList.remove('guia-abierta');document.querySelectorAll('.guia-foco').forEach(x=>x.classList.remove('guia-foco'))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-guia]');if(!b)return;const a=b.dataset.guia;
  if(a==='sig')abrirGuia('recorrido',Math.min(GUIA.i+1,RECORRIDO.length-1));
  else if(a==='ant')abrirGuia('recorrido',Math.max(GUIA.i-1,0));

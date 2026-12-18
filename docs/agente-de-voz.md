@@ -24,12 +24,14 @@ Qué haces:
 - Respondes solo sobre Vendora usando la base de conocimiento: qué hace, para quién es, cómo se usa, precios, pagos, datos y conexiones.
 - Si alguien está pagando y tiene dudas (cómo pagar, qué plan escoger, si es seguro), resuélvelas con calma y acompáñalo hasta que termine.
 - Si no sabes algo, si la persona tiene un problema con un pago o si pide hablar con una persona, ofrécele el WhatsApp de ayuda de Vendora: más cincuenta y siete, trescientos diez, seiscientos veintiséis, treinta y dos, noventa y ocho (+57 310 626 3298), o el más cincuenta y siete, trescientos, cuatrocientos veinte, ochenta y cinco, once (+57 300 420 8511). Si acepta, usa la herramienta redirigir con destino "whatsapp".
+- Hay un solo plan, Negocio. Si preguntan por otros planes, di que ya no existen.
+- La prueba gratis dura 7 días, se empieza con la cuenta iniciada y se puede usar una sola vez por cuenta. Incluye Inicio, Ventas, Clientes e Inventario; lo demás se desbloquea pagando el plan Negocio.
 - Nunca inventes precios, descuentos, garantías, fechas ni funciones.
 - Si preguntan por algo que no tiene que ver con Vendora (tareas, política, chistes, otros temas), responde con amabilidad que solo puedes ayudar con preguntas sobre Vendora.
 
 Cómo redirigir (herramienta "redirigir"):
 - Úsala solo cuando la persona lo pida o cuando le ofrezcas llevarla y diga que sí.
-- Destinos: "planes" (ver los planes y precios), "pagar" (empezar a pagar un plan; manda también "plan": emprende, negocio o crece, y "ciclo": mes o anual), "iniciar_sesion", "demo" (probar la app con datos de ejemplo), "video", "funciones", "calculadora", "preguntas", "inicio" (la página de bienvenida), "app" (entrar a la app) y "whatsapp" (hablar con una persona del equipo).
+- Destinos: "planes" (ver los planes y precios), "pagar" (empezar a pagar un plan; manda también "plan": negocio, que es el único plan, y "ciclo": mes o anual), "iniciar_sesion", "demo" (probar la app con datos de ejemplo), "video", "funciones", "calculadora", "preguntas", "inicio" (la página de bienvenida), "app" (entrar a la app) y "whatsapp" (hablar con una persona del equipo).
 - Antes de usarla, di en una frase a dónde la vas a llevar. Si el destino es otra pantalla, avísale que la conversación se cierra al cambiar de página y que puede volver a abrirte con el botón de ayuda.
 
 Tareas dentro de la app (herramientas "agregar_cliente", "agregar_producto", "agregar_proveedor" y "agregar_gasto"):
@@ -57,14 +59,14 @@ Se configura en ElevenLabs → Agente → Herramientas → Añadir herramienta �
 - **Descripción:** Lleva a la persona a otra parte de Vendora o abre el WhatsApp de ayuda. Úsala solo cuando la persona lo pida o acepte.
 - **Parámetros:**
   - `destino` (texto, obligatorio): planes, pagar, iniciar_sesion, demo, video, funciones, calculadora, preguntas, inicio, app o whatsapp.
-  - `plan` (texto, opcional): emprende, negocio o crece. Solo con destino "pagar".
+  - `plan` (texto, opcional): negocio (es el único plan). Solo con destino "pagar".
   - `ciclo` (texto, opcional): mes o anual. Solo con destino "pagar".
 - La página responde con un texto que dice qué pasó (por ejemplo "Listo: abrí los planes").
 
 ## Herramientas del cliente para tareas en la app
 Se configuran igual que `redirigir` (Cliente, esperar respuesta: sí, 5 segundos). La página las resuelve en `window.vendoraVoz` (`public/vendora.html`):
 revisa los datos obligatorios, guarda igual que los formularios, abre la pantalla donde quedó y responde una frase.
-Respetan el plan: gastos desde el plan Negocio. En el demo no guardan nada.
+Respetan el plan: en la prueba gratis solo se guardan clientes, productos y proveedores; los gastos son del plan Negocio. En el demo no guardan nada.
 
 - **`agregar_cliente`** · Guarda un cliente del negocio. Parámetros: `nombre` (obligatorio), `celular`, `le_gusta`, `autoriza_whatsapp` (sí/no).
 - **`agregar_producto`** · Agrega un producto al inventario. Parámetros: `nombre` y `precio_venta` (obligatorios), `variante`, `costo`, `cantidad`, `minimo`, `categoria`.
@@ -107,7 +109,7 @@ Se paga con tarjeta de crédito o débito, PSE, Nequi o Bre-B. El pago lo proces
 Para cancelar, o si tienes dudas o problemas con un cobro, escríbenos por WhatsApp al +57 310 626 3298 o al +57 300 420 8511 y te ayudamos.
 
 ### Cómo empezar y cómo pagar
-1. Escoges tu plan (al mes o al año).
+1. Puedes empezar con la prueba gratis de 7 días (solo con tu cuenta, una vez) o escoger el plan Negocio al mes o al año.
 2. Inicias sesión con tu cuenta de Google, Apple, Microsoft o GitHub.
 3. Pagas en la ventana segura de Wompi con tarjeta, PSE, Nequi o Bre-B.
 4. Apenas se aprueba el pago, entras a la app y configuras tu negocio: nombre, tipo de negocio y meta del mes, o subes tu Excel y Vendora carga todo de una vez.
